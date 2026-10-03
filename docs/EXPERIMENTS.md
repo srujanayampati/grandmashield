@@ -89,6 +89,22 @@ Pass/fail: PASS (5/5 rules). Also automated: tests/test_rules.py checks all 17 r
 Interpretation: Rules react only to their intended condition. Measurement note: grep -c counts lines, not findings - JSON output is the precise method.
 Next action: Week 5 - full scan report (text + JSON).
 
+## E05 - Rule engine and reporting (Week 5)
+Experiment ID: E05
+Date: 2026-10-03
+VM / OS: VirtualBox 7.2.20, Ubuntu Server 24.04.5 LTS, 2 vCPU, 3 GB RAM
+Snapshot: S0-clean
+Security state: S0
+Hypothesis: One command produces a complete, coherent assessment (text + JSON) without changing the machine, and reports UNKNOWN instead of false 'secure' when data is missing.
+Change made: none
+Command/configuration: sudo grandmashield scan -t ; sudo grandmashield scan -o results/scan-week5.json ; grandmashield report results/scan-week5.json ; grandmashield scan (non-root)
+Expected result: sorted findings with evidence; JSON re-renders identically; non-root shows unknown checks
+Observed result: Score 76/100. 3 MEDIUM findings (FIREWALL_INACTIVE, SECURITY_UPDATES_PENDING: 10 security / 31 total, SSH_PASSWORD_AUTH), each with evidence. Breakdown -8 x3. Passed 13, Not applicable 1 (FIREWALL_DEFAULT_ALLOW - only evaluated when firewall active). Saved JSON re-rendered by 'report'. Non-root: 'Could not check (2): EMPTY_PASSWORD_ACCOUNT (/etc/shadow not readable), SUDO_NOPASSWD (sudoers not readable)' - 3 findings, 2 unknown.
+Measurements: -
+Pass/fail: PASS
+Interpretation: Rule outcomes are PASS / FAIL / UNKNOWN / NOT_APPLICABLE; missing data never counts as secure. Scan is read-only and useful before any hardening code exists.
+Next action: Week 6 - transparent scoring.
+
 ## Final evaluation table (Week 17) - fill from results/evaluation.csv
 
 | State | Expected | TP | FN | FP | Score before | Remediations | Score after | Notes |
