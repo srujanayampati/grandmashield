@@ -6,17 +6,22 @@ Explainable Linux security assessment with safe, verified and reversible hardeni
 Target: Ubuntu 22.04 / 24.04 (Python 3.10+, standard library only, no pip packages).
 
 ```
-$ sudo grandmashield scan
+$ sudo grandmashield scan        # real output from the project VM (Ubuntu 24.04.5)
 GrandmaShield Security Assessment
 ----------------------------------
-Overall score: 58/100  - Needs attention
+Overall score: 76/100  - Fair - a few things to look at
 
-[HIGH] SSH allows direct root login with a password
-  What we found:  SSH is configured with 'PermitRootLogin yes'.
-  Why it matters: Attackers on the internet constantly try to guess the root password ...
-  What to do:     Block direct root login over SSH; log in as a normal user and use sudo.
-  Automatic fix available: grandmashield harden SSH_ROOT_LOGIN --dry-run
-...
+[MEDIUM] Firewall is not active
+  What we found:  The firewall is switched off.
+  Why it matters: Without a firewall, any program that opens a network port can be reached ...
+  What to do:     Turn on the firewall. GrandmaShield can do this safely and keeps SSH access open.
+  Automatic fix available: grandmashield harden FIREWALL_INACTIVE --dry-run
+
+[MEDIUM] Security updates are waiting to be installed
+  What we found:  10 security update(s) are not installed.
+[MEDIUM] SSH accepts password logins
+  ...
+3 finding(s) require attention.
 ```
 
 ## Project status
