@@ -22,88 +22,88 @@ Next action:
 ---
 
 ## E01 - Baseline stability (Week 1)
-Experiment ID: E01
-Date: 2026-10-03
-VM / OS: VirtualBox 7.2.20, Ubuntu Server 24.04.5 LTS, 2 vCPU, 3 GB RAM
-Snapshot: S0-clean
-Security state: S0
-Hypothesis: Two baselines 60 s apart differ only in volatile fields.
-Change made: none
-Command/configuration: sudo grandmashield baseline -o results/baseline-root-{1,2}.json ; diff (ignoring captured_at|collected_at|duration_ms)
-Expected result: only timestamps and durations differ
-Observed result: Only captured_at, collected_at and duration_ms differ. All security fields identical (filtered diff empty).
-Measurements: services 636/440 ms, updates 422/331 ms, firewall 78/82 ms; all 11 collectors OK as root
-Pass/fail: PASS
-Interpretation: Security state is stable; timestamps and timings are volatile and must be ignored when comparing scans. As non-root, 5 collectors are partial (/etc/shadow, sudoers, ufw status, socket owners, sshd -T) - these require root. Found and fixed bug: sshd -T failed on Ubuntu 24.04 because /run/sshd is missing when SSH is socket-activated (v1.0.1).
-Next action: Week 2 - test collectors individually.
+- **Experiment ID:** E01
+- **Date:** 2026-10-03
+- **VM / OS:** VirtualBox 7.2.20, Ubuntu Server 24.04.5 LTS, 2 vCPU, 3 GB RAM
+- **Snapshot:** S0-clean
+- **Security state:** S0
+- **Hypothesis:** Two baselines 60 s apart differ only in volatile fields.
+- **Change made:** none
+- **Command/configuration:** sudo grandmashield baseline -o results/baseline-root-{1,2}.json ; diff (ignoring captured_at|collected_at|duration_ms)
+- **Expected result:** only timestamps and durations differ
+- **Observed result:** Only captured_at, collected_at and duration_ms differ. All security fields identical (filtered diff empty).
+- **Measurements:** services 636/440 ms, updates 422/331 ms, firewall 78/82 ms; all 11 collectors OK as root
+- **Pass/fail:** PASS
+- **Interpretation:** Security state is stable; timestamps and timings are volatile and must be ignored when comparing scans. As non-root, 5 collectors are partial (/etc/shadow, sudoers, ufw status, socket owners, sshd -T) - these require root. Found and fixed bug: sshd -T failed on Ubuntu 24.04 because /run/sshd is missing when SSH is socket-activated (v1.0.1).
+- **Next action:** Week 2 - test collectors individually.
 
 ## E02 - Collectors tested independently (Week 2)
-Experiment ID: E02
-Date: 2026-10-03
-VM / OS: VirtualBox 7.2.20, Ubuntu Server 24.04.5 LTS, 2 vCPU, 3 GB RAM
-Snapshot: S0-clean
-Security state: S0
-Hypothesis: Each collector returns structured data, reflects controlled changes, and reports permission problems explicitly.
-Change made: (A) created and deleted testuser1; (B) ran firewall collector as non-root; (C) as root; (D) ports collector as root
-Command/configuration: grandmashield collect users | firewall | ports
-Expected result: A) user appears then disappears; B) partial note, no crash; C) runtime state; D) structured sockets with scope
-Observed result: A) testuser1 uid 1001 kind=human can_login=true, then count 0. B) partial: "ufw status: permission - used configured state instead". C) active=false, method=runtime, default_incoming=null (ufw shows no policy while inactive). D) 53 loopback (systemd-resolve), 68 specific (systemd-networkd, DHCP), 22 all (sshd).
-Measurements: -
-Pass/fail: PASS (4/4)
-Interpretation: Collectors return JSON consumed by the rule engine, not printed text. Permission failures are explicit, never silent. Ports collector distinguishes loopback-only services from network-exposed ones, which EXPOSED_PORTS relies on.
-Next action: Week 3 - finding model.
+- **Experiment ID:** E02
+- **Date:** 2026-10-03
+- **VM / OS:** VirtualBox 7.2.20, Ubuntu Server 24.04.5 LTS, 2 vCPU, 3 GB RAM
+- **Snapshot:** S0-clean
+- **Security state:** S0
+- **Hypothesis:** Each collector returns structured data, reflects controlled changes, and reports permission problems explicitly.
+- **Change made:** (A) created and deleted testuser1; (B) ran firewall collector as non-root; (C) as root; (D) ports collector as root
+- **Command/configuration:** grandmashield collect users | firewall | ports
+- **Expected result:** A) user appears then disappears; B) partial note, no crash; C) runtime state; D) structured sockets with scope
+- **Observed result:** A) testuser1 uid 1001 kind=human can_login=true, then count 0. B) partial: "ufw status: permission - used configured state instead". C) active=false, method=runtime, default_incoming=null (ufw shows no policy while inactive). D) 53 loopback (systemd-resolve), 68 specific (systemd-networkd, DHCP), 22 all (sshd).
+- **Measurements:** -
+- **Pass/fail:** PASS (4/4)
+- **Interpretation:** Collectors return JSON consumed by the rule engine, not printed text. Permission failures are explicit, never silent. Ports collector distinguishes loopback-only services from network-exposed ones, which EXPOSED_PORTS relies on.
+- **Next action:** Week 3 - finding model.
 
 ## E03 - Common finding model (Week 3)
-Experiment ID: E03
-Date: 2026-10-03
-VM / OS: VirtualBox 7.2.20, Ubuntu Server 24.04.5 LTS, 2 vCPU, 3 GB RAM
-Snapshot: S0-clean
-Security state: S0
-Hypothesis: All findings share one validated structure; findings without evidence or explanation are rejected.
-Change made: none
-Command/configuration: python3 -m unittest tests.test_model_scoring_profiles -v ; sudo grandmashield scan --json --no-observations
-Expected result: validation tests pass; findings from different categories have identical fields
-Observed result: 15/15 tests OK (rejects_missing_evidence, rejects_missing_explanation, rejects_bad_severity, valid_and_serialisable). 3 findings from 3 categories share one structure: FIREWALL_INACTIVE (network, evidence: tool/active/method), SECURITY_UPDATES_PENDING (updates, evidence: security_updates/all_updates/packages/package_lists_age_days), SSH_PASSWORD_AUTH (ssh, evidence: passwordauthentication/sshd_running).
-Measurements: -
-Pass/fail: PASS
-Interpretation: Observation (evidence) -> Finding -> Risk (why) -> Recommendation (do) -> Remediation (id) are separate fields, so one reporter displays every category. Traceability is enforced in code (validate_finding), not by convention.
-Next action: Week 4 - positive/negative rule tests on the VM.
+- **Experiment ID:** E03
+- **Date:** 2026-10-03
+- **VM / OS:** VirtualBox 7.2.20, Ubuntu Server 24.04.5 LTS, 2 vCPU, 3 GB RAM
+- **Snapshot:** S0-clean
+- **Security state:** S0
+- **Hypothesis:** All findings share one validated structure; findings without evidence or explanation are rejected.
+- **Change made:** none
+- **Command/configuration:** python3 -m unittest tests.test_model_scoring_profiles -v ; sudo grandmashield scan --json --no-observations
+- **Expected result:** validation tests pass; findings from different categories have identical fields
+- **Observed result:** 15/15 tests OK (rejects_missing_evidence, rejects_missing_explanation, rejects_bad_severity, valid_and_serialisable). 3 findings from 3 categories share one structure: FIREWALL_INACTIVE (network, evidence: tool/active/method), SECURITY_UPDATES_PENDING (updates, evidence: security_updates/all_updates/packages/package_lists_age_days), SSH_PASSWORD_AUTH (ssh, evidence: passwordauthentication/sshd_running).
+- **Measurements:** -
+- **Pass/fail:** PASS
+- **Interpretation:** Observation (evidence) -> Finding -> Risk (why) -> Recommendation (do) -> Remediation (id) are separate fields, so one reporter displays every category. Traceability is enforced in code (validate_finding), not by convention.
+- **Next action:** Week 4 - positive/negative rule tests on the VM.
 
 ## E04 - Rules: controlled positive/negative tests (Week 4)
-Experiment ID: E04
-Date: 2026-10-03
-VM / OS: VirtualBox 7.2.20, Ubuntu Server 24.04.5 LTS, 2 vCPU, 3 GB RAM
-Snapshot: S0-clean
-Security state: S0 with temporary controlled changes, each reverted
-Hypothesis: Each rule triggers only when its condition is true and disappears when the condition is removed.
+- **Experiment ID:** E04
+- **Date:** 2026-10-03
+- **VM / OS:** VirtualBox 7.2.20, Ubuntu Server 24.04.5 LTS, 2 vCPU, 3 GB RAM
+- **Snapshot:** S0-clean
+- **Security state:** S0 with temporary controlled changes, each reverted
+- **Hypothesis:** Each rule triggers only when its condition is true and disappears when the condition is removed.
 Change made / Observed (count of matching lines, weakened -> restored):
   1. FIREWALL_INACTIVE: ufw disabled -> enabled : 1 -> 0
   2. SENSITIVE_FILE_PERMS: chmod 644 /etc/shadow -> 640 : 1 -> 0
   3. ASLR_DISABLED: randomize_va_space 0 -> 2 : 2 -> 0 (2 = the word ASLR appears in title and explanation of ONE finding; grep -c counts lines)
   4. TOO_MANY_ADMINS: +2 sudo users (3 admins > threshold 2) -> removed : 1 -> 0
   5. WORLD_WRITABLE_ETC: /etc/gs-test.conf mode 666 -> deleted : 1 -> 0
-Command/configuration: sudo grandmashield scan | grep -c "<finding title>"
-Expected result: finding present when weakened, absent when restored
-Measurements: -
-Pass/fail: PASS (5/5 rules). Also automated: tests/test_rules.py checks all 17 rules positive + negative + no side effects on other rules.
-Interpretation: Rules react only to their intended condition. Measurement note: grep -c counts lines, not findings - JSON output is the precise method.
-Next action: Week 5 - full scan report (text + JSON).
+- **Command/configuration:** sudo grandmashield scan | grep -c "<finding title>"
+- **Expected result:** finding present when weakened, absent when restored
+- **Measurements:** -
+- **Pass/fail:** PASS (5/5 rules). Also automated: tests/test_rules.py checks all 17 rules positive + negative + no side effects on other rules.
+- **Interpretation:** Rules react only to their intended condition. Measurement note: grep -c counts lines, not findings - JSON output is the precise method.
+- **Next action:** Week 5 - full scan report (text + JSON).
 
 ## E05 - Rule engine and reporting (Week 5)
-Experiment ID: E05
-Date: 2026-10-03
-VM / OS: VirtualBox 7.2.20, Ubuntu Server 24.04.5 LTS, 2 vCPU, 3 GB RAM
-Snapshot: S0-clean
-Security state: S0
-Hypothesis: One command produces a complete, coherent assessment (text + JSON) without changing the machine, and reports UNKNOWN instead of false 'secure' when data is missing.
-Change made: none
-Command/configuration: sudo grandmashield scan -t ; sudo grandmashield scan -o results/scan-week5.json ; grandmashield report results/scan-week5.json ; grandmashield scan (non-root)
-Expected result: sorted findings with evidence; JSON re-renders identically; non-root shows unknown checks
-Observed result: Score 76/100. 3 MEDIUM findings (FIREWALL_INACTIVE, SECURITY_UPDATES_PENDING: 10 security / 31 total, SSH_PASSWORD_AUTH), each with evidence. Breakdown -8 x3. Passed 13, Not applicable 1 (FIREWALL_DEFAULT_ALLOW - only evaluated when firewall active). Saved JSON re-rendered by 'report'. Non-root: 'Could not check (2): EMPTY_PASSWORD_ACCOUNT (/etc/shadow not readable), SUDO_NOPASSWD (sudoers not readable)' - 3 findings, 2 unknown.
-Measurements: -
-Pass/fail: PASS
-Interpretation: Rule outcomes are PASS / FAIL / UNKNOWN / NOT_APPLICABLE; missing data never counts as secure. Scan is read-only and useful before any hardening code exists.
-Next action: Week 6 - transparent scoring.
+- **Experiment ID:** E05
+- **Date:** 2026-10-03
+- **VM / OS:** VirtualBox 7.2.20, Ubuntu Server 24.04.5 LTS, 2 vCPU, 3 GB RAM
+- **Snapshot:** S0-clean
+- **Security state:** S0
+- **Hypothesis:** One command produces a complete, coherent assessment (text + JSON) without changing the machine, and reports UNKNOWN instead of false 'secure' when data is missing.
+- **Change made:** none
+- **Command/configuration:** sudo grandmashield scan -t ; sudo grandmashield scan -o results/scan-week5.json ; grandmashield report results/scan-week5.json ; grandmashield scan (non-root)
+- **Expected result:** sorted findings with evidence; JSON re-renders identically; non-root shows unknown checks
+- **Observed result:** Score 76/100. 3 MEDIUM findings (FIREWALL_INACTIVE, SECURITY_UPDATES_PENDING: 10 security / 31 total, SSH_PASSWORD_AUTH), each with evidence. Breakdown -8 x3. Passed 13, Not applicable 1 (FIREWALL_DEFAULT_ALLOW - only evaluated when firewall active). Saved JSON re-rendered by 'report'. Non-root: 'Could not check (2): EMPTY_PASSWORD_ACCOUNT (/etc/shadow not readable), SUDO_NOPASSWD (sudoers not readable)' - 3 findings, 2 unknown.
+- **Measurements:** -
+- **Pass/fail:** PASS
+- **Interpretation:** Rule outcomes are PASS / FAIL / UNKNOWN / NOT_APPLICABLE; missing data never counts as secure. Scan is read-only and useful before any hardening code exists.
+- **Next action:** Week 6 - transparent scoring.
 
 ## Final evaluation table (Week 17) - fill from results/evaluation.csv
 
