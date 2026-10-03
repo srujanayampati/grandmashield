@@ -76,13 +76,13 @@ Next action:
 - **Snapshot:** S0-clean
 - **Security state:** S0 with temporary controlled changes, each reverted
 - **Hypothesis:** Each rule triggers only when its condition is true and disappears when the condition is removed.
-Change made / Observed (count of matching lines, weakened -> restored):
+- **Change made / Observed** (matching lines, weakened → restored):
   1. FIREWALL_INACTIVE: ufw disabled -> enabled : 1 -> 0
   2. SENSITIVE_FILE_PERMS: chmod 644 /etc/shadow -> 640 : 1 -> 0
   3. ASLR_DISABLED: randomize_va_space 0 -> 2 : 2 -> 0 (2 = the word ASLR appears in title and explanation of ONE finding; grep -c counts lines)
   4. TOO_MANY_ADMINS: +2 sudo users (3 admins > threshold 2) -> removed : 1 -> 0
   5. WORLD_WRITABLE_ETC: /etc/gs-test.conf mode 666 -> deleted : 1 -> 0
-- **Command/configuration:** sudo grandmashield scan | grep -c "<finding title>"
+- **Command/configuration:** sudo grandmashield scan | grep -c "FINDING TITLE"
 - **Expected result:** finding present when weakened, absent when restored
 - **Measurements:** -
 - **Pass/fail:** PASS (5/5 rules). Also automated: tests/test_rules.py checks all 17 rules positive + negative + no side effects on other rules.
