@@ -298,7 +298,7 @@ def _ssh_pre():
         checks.append((inc < prl, "Include comes before any PermitRootLogin line (drop-in wins)"
                        if inc < prl else "PermitRootLogin is set before the Include line - "
                                          "drop-in would be ignored"))
-    t = run(["sshd", "-t"])
+    t, _ = C.run_sshd(["-t"])
     checks.append((t.ok, "current sshd configuration is valid" if t.ok
                    else f"current sshd config invalid: {t.stderr.strip()[:200]}"))
     p = C.collect_privileges()
@@ -322,7 +322,7 @@ def _ssh_actions():
 
 
 def _ssh_verify():
-    r = run(["sshd", "-T"])
+    r, _ = C.run_sshd(["-T"])
     if not r.ok:
         return False, [f"sshd -T failed: {r.stderr.strip()[:200]}"]
     v = C.parse_sshd_T(r.stdout).get("permitrootlogin")

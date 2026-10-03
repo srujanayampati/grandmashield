@@ -230,6 +230,27 @@ def parse_sudoers_nopasswd(text: str) -> list:
 # Collectors
 # --------------------------------------------------------------------------
 
+PRIVSEP_DIR = "/run/sshd"
+
+
+def run_sshd(args: list):
+    """Run sshd in test mode (-t / -T).
+
+    On Ubuntu 24.04 sshd is socket-activated: /run/sshd (its privilege
+    separation directory) only exists while ssh.service is running, and
+    'sshd -t/-T' refuses to run without it. If that is the only problem and we
+    are root, create the empty runtime directory exactly as systemd's
+    RuntimeDirectory=sshd would (tmpfs, removed at reboot) and retry.
+    Returns (CmdResult, note or None)."""
+    r = run(["sshd"] + list(args))
+    if not r.ok and "privilege separation directory" in (r.stderr + r.stdout) and is_root():
+        try:
+            os.makedirs(PRIVSEP_DIR, mode=0o755, exist_ok=True)
+        except OSError as e:
+            return r, f"could not create {PRIVSEP_DIR}: {e}"
+        return run(["sshd"] + list(args)), f"created empty runtime dir {PRIVSEP_DIR} (as systemd does)"
+    return r, None
+
 def _obs(name, data=None, source=None, error=None, partial=None, status=None):
     if status is None:
         status = Status.UNKNOWN if (data is None) else Status.OK
@@ -390,18 +411,21 @@ def collect_ssh() -> Observation:
     states = act.stdout.split()
     running = "active" in states if act.returncode is not None and states else None
     data = {"installed": True, "running": running}
-    r = run(["sshd", "-T"])
+    r, note = run_sshd(["-T"])
     if r.ok:
         data["config"] = parse_sshd_T(r.stdout)
         data["method"] = "sshd -T (effective)"
-        return _obs("ssh", data, ["sshd -T", "systemctl is-active ssh"])
+        return _obs("ssh", data, ["sshd -T", "systemctl is-active ssh"],
+                    partial=[note] if note else [])
     cfg, files, unreadable = parse_sshd_config_files()
     if not files:
         return _obs("ssh", None, ["/etc/ssh/sshd_config"],
                     error=f"cannot read sshd config: {'; '.join(unreadable)}")
     data["config"] = cfg
     data["method"] = "config files (approximate)"
-    return _obs("ssh", data, files, partial=[f"sshd -T: {r.error}"] + unreadable)
+    reason = (r.stderr or r.stdout).strip().splitlines()
+    return _obs("ssh", data, files,
+                partial=[f"sshd -T: {r.error}" + (f" ({reason[0][:120]})" if reason else "")] + unreadable)
 
 
 def collect_updates() -> Observation:
