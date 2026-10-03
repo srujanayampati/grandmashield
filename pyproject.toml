@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grandmashield"
+version = "1.0.0"
+description = "Explainable Linux security assessment with safe, reversible hardening"
+requires-python = ">=3.10"
+readme = "README.md"
+
+[project.scripts]
+grandmashield = "grandmashield.cli:main"
+
+[tool.setuptools]
+packages = ["grandmashield"]

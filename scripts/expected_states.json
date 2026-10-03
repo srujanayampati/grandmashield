@@ -1,0 +1,13 @@
+{
+  "_comment": "Findings each lab state must ADD compared with the S0 baseline scan. Anything else new is a false positive.",
+  "S0-baseline": [],
+  "S1-firewall-off": ["FIREWALL_INACTIVE"],
+  "S2-ssh-weak": ["SSH_ROOT_LOGIN", "SSH_PASSWORD_AUTH"],
+  "S3-perms": ["SENSITIVE_FILE_PERMS", "WORLD_WRITABLE_ETC"],
+  "S4-accounts": ["TOO_MANY_ADMINS", "SUDO_NOPASSWD", "EMPTY_PASSWORD_ACCOUNT"],
+  "S5-services": ["RISKY_SERVICE", "EXPOSED_PORTS", "AUTO_UPDATES_DISABLED", "ASLR_DISABLED"],
+  "S6-all-weak": ["FIREWALL_INACTIVE", "SSH_ROOT_LOGIN", "SSH_PASSWORD_AUTH", "SENSITIVE_FILE_PERMS",
+                  "WORLD_WRITABLE_ETC", "TOO_MANY_ADMINS", "SUDO_NOPASSWD", "EMPTY_PASSWORD_ACCOUNT",
+                  "EXTRA_UID0", "RISKY_SERVICE", "EXPOSED_PORTS", "AUTO_UPDATES_DISABLED", "ASLR_DISABLED"],
+  "S7-false-positive": []
+}

@@ -1,0 +1,10 @@
+{
+  "name": "grandma",
+  "description": "Non-technical home user: hides server-oriented checks that only matter when remote access is used.",
+  "enabled_rules": "all",
+  "disabled_rules": ["SSH_PASSWORD_AUTH"],
+  "thresholds": {
+    "max_admins": 2,
+    "allowed_listening_ports": [22, 68, 546, 631, 5353]
+  }
+}

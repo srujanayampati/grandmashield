@@ -1,0 +1,11 @@
+{
+  "name": "default",
+  "description": "Balanced profile for a home desktop/laptop running Ubuntu.",
+  "enabled_rules": "all",
+  "disabled_rules": [],
+  "thresholds": {
+    "max_admins": 2,
+    "max_security_updates": 0,
+    "allowed_listening_ports": [22, 68, 546, 5353]
+  }
+}

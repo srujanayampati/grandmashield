@@ -1,0 +1,15 @@
+{
+  "name": "strict",
+  "description": "Strict profile for an internet-facing server: one admin, nothing listening except SSH, password SSH logins treated as HIGH.",
+  "enabled_rules": "all",
+  "thresholds": {
+    "max_admins": 1,
+    "max_security_updates": 0,
+    "allowed_listening_ports": [22]
+  },
+  "severity_overrides": {
+    "SSH_PASSWORD_AUTH": "HIGH",
+    "AUTO_UPDATES_DISABLED": "MEDIUM",
+    "EXPOSED_PORTS": "MEDIUM"
+  }
+}
