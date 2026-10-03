@@ -1,5 +1,7 @@
 # Experiment notebook
 
+> **Progress note:** VM setup and Weeks 1-5 (E01-E05) were completed in a single session on 3 Oct 2026. Later weeks are recorded on the dates they are carried out. Setup screenshots: [docs/screenshots](screenshots/).
+
 Copy the template for every experiment. Keep entries short but complete.
 
 ```
@@ -36,6 +38,7 @@ Next action:
 - **Pass/fail:** PASS
 - **Interpretation:** Security state is stable; timestamps and timings are volatile and must be ignored when comparing scans. As non-root, 5 collectors are partial (/etc/shadow, sudoers, ufw status, socket owners, sshd -T) - these require root. Found and fixed bug: sshd -T failed on Ubuntu 24.04 because /run/sshd is missing when SSH is socket-activated (v1.0.1).
 - **Next action:** Week 2 - test collectors individually.
+- **Evidence:** [01](screenshots/w1-01-baseline-nonroot-partial.png), [02](screenshots/w1-02-baseline-root-sshd-T-failed-bug.png), [03](screenshots/w1-03-baseline-root-1-after-fix-v1.0.1.png), [04](screenshots/w1-04-baseline-root-2.png), [05](screenshots/w1-05-diff-only-timestamps-durations.png), [06](screenshots/w1-06-diff-filtered-empty-stable.png)
 
 ## E02 - Collectors tested independently (Week 2)
 - **Experiment ID:** E02
@@ -52,6 +55,7 @@ Next action:
 - **Pass/fail:** PASS (4/4)
 - **Interpretation:** Collectors return JSON consumed by the rule engine, not printed text. Permission failures are explicit, never silent. Ports collector distinguishes loopback-only services from network-exposed ones, which EXPOSED_PORTS relies on.
 - **Next action:** Week 3 - finding model.
+- **Evidence:** [01](screenshots/w2-01-test-a-new-user-detected.png), [02](screenshots/w2-02-test-a-user-removed-count-0.png), [03](screenshots/w2-03-test-b-nonroot-firewall-partial.png), [04](screenshots/w2-04-test-c-root-firewall-runtime.png), [05](screenshots/w2-05-test-d-ports-scope.png)
 
 ## E03 - Common finding model (Week 3)
 - **Experiment ID:** E03
@@ -68,6 +72,7 @@ Next action:
 - **Pass/fail:** PASS
 - **Interpretation:** Observation (evidence) -> Finding -> Risk (why) -> Recommendation (do) -> Remediation (id) are separate fields, so one reporter displays every category. Traceability is enforced in code (validate_finding), not by convention.
 - **Next action:** Week 4 - positive/negative rule tests on the VM.
+- **Evidence:** [01](screenshots/w3-01-model-tests-15-ok.png), [02](screenshots/w3-02-finding-json-structure.png), [03](screenshots/w3-03-three-categories-same-structure.png), [04](screenshots/w3-04-model-py-report-class.png)
 
 ## E04 - Rules: controlled positive/negative tests (Week 4)
 - **Experiment ID:** E04
@@ -88,6 +93,7 @@ Next action:
 - **Pass/fail:** PASS (5/5 rules). Also automated: tests/test_rules.py checks all 17 rules positive + negative + no side effects on other rules.
 - **Interpretation:** Rules react only to their intended condition. Measurement note: grep -c counts lines, not findings - JSON output is the precise method.
 - **Next action:** Week 5 - full scan report (text + JSON).
+- **Evidence:** [01](screenshots/w4-01-rule-firewall-1-to-0.png), [02](screenshots/w4-02-rule-file-perms-1-to-0.png), [03](screenshots/w4-03-rule-aslr-2-to-0.png), [04](screenshots/w4-04-rule-too-many-admins-1-to-0.png), [05](screenshots/w4-05-rule-world-writable-1-to-0.png)
 
 ## E05 - Rule engine and reporting (Week 5)
 - **Experiment ID:** E05
@@ -104,6 +110,7 @@ Next action:
 - **Pass/fail:** PASS
 - **Interpretation:** Rule outcomes are PASS / FAIL / UNKNOWN / NOT_APPLICABLE; missing data never counts as secure. Scan is read-only and useful before any hardening code exists.
 - **Next action:** Week 6 - transparent scoring.
+- **Evidence:** [01](screenshots/w5-01-scan-technical-part1.png), [02](screenshots/w5-02-scan-technical-part2-breakdown.png), [03](screenshots/w5-03-scan-saved-json-report.png), [04](screenshots/w5-04-report-from-json.png), [05](screenshots/w5-05-nonroot-could-not-check.png)
 
 ## Final evaluation table (Week 17) - fill from results/evaluation.csv
 
