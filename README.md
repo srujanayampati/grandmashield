@@ -1,5 +1,7 @@
 # GrandmaShield
 
+[![tests](https://github.com/srujanayampati/grandmashield/actions/workflows/tests.yml/badge.svg)](https://github.com/srujanayampati/grandmashield/actions/workflows/tests.yml)
+
 Explainable Linux security assessment with safe, verified and reversible hardening.
 Target: Ubuntu 22.04 / 24.04 (Python 3.10+, standard library only, no pip packages).
 
@@ -16,6 +18,22 @@ Overall score: 58/100  - Needs attention
   Automatic fix available: grandmashield harden SSH_ROOT_LOGIN --dry-run
 ...
 ```
+
+## Project status
+
+| Week | Topic | Status | Notebook |
+|---|---|---|---|
+| 1 | Baseline | Done | [E01](docs/EXPERIMENTS.md) |
+| 2 | Collectors | Done | [E02](docs/EXPERIMENTS.md) |
+| 3 | Finding model | Done | [E03](docs/EXPERIMENTS.md) |
+| 4 | Rules (positive/negative tests) | Done | [E04](docs/EXPERIMENTS.md) |
+| 5 | Rule engine and reporting | Done | [E05](docs/EXPERIMENTS.md) |
+| 6 | Transparent scoring | Next | |
+| 7-10 | Dry-run, remediation, verification, rollback | Planned | |
+| 11-14 | Profiles, explanations, robustness, CLI | Planned | |
+| 15-18 | Measurements, evaluation, release | Planned | |
+
+Evidence screenshots: [docs/screenshots](docs/screenshots/)
 
 ## Install (in the VM)
 
