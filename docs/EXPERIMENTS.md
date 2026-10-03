@@ -23,19 +23,19 @@ Next action:
 
 ## E01 - Baseline stability (Week 1)
 Experiment ID: E01
-Date:
-VM / OS:
+Date: 2026-10-03
+VM / OS: VirtualBox 7.2.20, Ubuntu Server 24.04.5 LTS, 2 vCPU, 3 GB RAM
 Snapshot: S0-clean
 Security state: S0
 Hypothesis: Two baselines 60 s apart differ only in volatile fields.
 Change made: none
-Command/configuration: sudo grandmashield baseline -o results/baseline-root-{1,2}.json ; diff
-Expected result: only collected_at / duration_ms (and possibly ports) differ
-Observed result:
-Measurements:
-Pass/fail:
-Interpretation:
-Next action:
+Command/configuration: sudo grandmashield baseline -o results/baseline-root-{1,2}.json ; diff (ignoring captured_at|collected_at|duration_ms)
+Expected result: only timestamps and durations differ
+Observed result: Only captured_at, collected_at and duration_ms differ. All security fields identical (filtered diff empty).
+Measurements: services 636/440 ms, updates 422/331 ms, firewall 78/82 ms; all 11 collectors OK as root
+Pass/fail: PASS
+Interpretation: Security state is stable; timestamps and timings are volatile and must be ignored when comparing scans. As non-root, 5 collectors are partial (/etc/shadow, sudoers, ufw status, socket owners, sshd -T) - these require root. Found and fixed bug: sshd -T failed on Ubuntu 24.04 because /run/sshd is missing when SSH is socket-activated (v1.0.1).
+Next action: Week 2 - test collectors individually.
 
 ## Final evaluation table (Week 17) - fill from results/evaluation.csv
 

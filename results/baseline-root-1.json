@@ -1,6 +1,6 @@
 {
-  "captured_at": "2026-10-03T15:25:42+00:00",
-  "tool_version": "1.0.0",
+  "captured_at": "2026-10-03T15:32:23+00:00",
+  "tool_version": "1.0.1",
   "running_as_root": true,
   "observations": {
     "os": {
@@ -22,8 +22,8 @@
       ],
       "error": null,
       "partial": [],
-      "collected_at": "2026-10-03T15:25:40+00:00",
-      "duration_ms": 9.7
+      "collected_at": "2026-10-03T15:32:22+00:00",
+      "duration_ms": 6.9
     },
     "users": {
       "name": "users",
@@ -379,8 +379,8 @@
       ],
       "error": null,
       "partial": [],
-      "collected_at": "2026-10-03T15:25:40+00:00",
-      "duration_ms": 0.4
+      "collected_at": "2026-10-03T15:32:22+00:00",
+      "duration_ms": 0.3
     },
     "privileges": {
       "name": "privileges",
@@ -406,8 +406,8 @@
       ],
       "error": null,
       "partial": [],
-      "collected_at": "2026-10-03T15:25:40+00:00",
-      "duration_ms": 0.5
+      "collected_at": "2026-10-03T15:32:22+00:00",
+      "duration_ms": 3.1
     },
     "services": {
       "name": "services",
@@ -1046,8 +1046,8 @@
           },
           "ssh.service": {
             "enabled": "disabled",
-            "active": "inactive",
-            "sub": "dead"
+            "active": "active",
+            "sub": "running"
           },
           "ssl-cert.service": {
             "enabled": "enabled",
@@ -1436,8 +1436,8 @@
           },
           "systemd-timedated.service": {
             "enabled": "static",
-            "active": "active",
-            "sub": "running"
+            "active": "inactive",
+            "sub": "dead"
           },
           "systemd-timesyncd.service": {
             "enabled": "enabled",
@@ -1682,7 +1682,7 @@
           "ssh.socket": {
             "enabled": "enabled",
             "active": "active",
-            "sub": "listening"
+            "sub": "running"
           },
           "syslog.socket": {
             "enabled": "static",
@@ -1938,6 +1938,7 @@
           "snapd.seeded.service",
           "snapd.service",
           "snapd.socket",
+          "ssh.service",
           "ssh.socket",
           "syslog.socket",
           "sysstat.service",
@@ -1960,7 +1961,6 @@
           "systemd-rfkill.socket",
           "systemd-sysctl.service",
           "systemd-sysext.socket",
-          "systemd-timedated.service",
           "systemd-timesyncd.service",
           "systemd-tmpfiles-setup-dev-early.service",
           "systemd-tmpfiles-setup-dev.service",
@@ -1986,8 +1986,8 @@
       ],
       "error": null,
       "partial": [],
-      "collected_at": "2026-10-03T15:25:41+00:00",
-      "duration_ms": 558.8
+      "collected_at": "2026-10-03T15:32:22+00:00",
+      "duration_ms": 636.3
     },
     "ports": {
       "name": "ports",
@@ -2036,8 +2036,8 @@
             "address": "0.0.0.0",
             "port": 22,
             "scope": "all",
-            "process": "systemd",
-            "pid": 1
+            "process": "sshd",
+            "pid": 1187
           },
           {
             "protocol": "tcp",
@@ -2072,8 +2072,8 @@
             "address": "::",
             "port": 22,
             "scope": "all",
-            "process": "systemd",
-            "pid": 1
+            "process": "sshd",
+            "pid": 1187
           }
         ]
       },
@@ -2082,8 +2082,8 @@
       ],
       "error": null,
       "partial": [],
-      "collected_at": "2026-10-03T15:25:41+00:00",
-      "duration_ms": 31.2
+      "collected_at": "2026-10-03T15:32:22+00:00",
+      "duration_ms": 14.7
     },
     "firewall": {
       "name": "firewall",
@@ -2100,8 +2100,8 @@
       ],
       "error": null,
       "partial": [],
-      "collected_at": "2026-10-03T15:25:41+00:00",
-      "duration_ms": 243.3
+      "collected_at": "2026-10-03T15:32:22+00:00",
+      "duration_ms": 78.1
     },
     "ssh": {
       "name": "ssh",
@@ -2110,24 +2110,108 @@
         "installed": true,
         "running": true,
         "config": {
-          "kbdinteractiveauthentication": "no",
+          "port": "22",
+          "addressfamily": "any",
+          "listenaddress": "[::]:22",
           "usepam": "yes",
-          "x11forwarding": "yes",
+          "logingracetime": "120",
+          "x11displayoffset": "10",
+          "maxauthtries": "6",
+          "maxsessions": "10",
+          "clientaliveinterval": "0",
+          "clientalivecountmax": "3",
+          "requiredrsasize": "1024",
+          "streamlocalbindmask": "0177",
+          "unusedconnectiontimeout": "none",
+          "permitrootlogin": "without-password",
+          "ignorerhosts": "yes",
+          "ignoreuserknownhosts": "no",
+          "hostbasedauthentication": "no",
+          "hostbasedusesnamefrompacketonly": "no",
+          "pubkeyauthentication": "yes",
+          "kerberosauthentication": "no",
+          "kerberosorlocalpasswd": "yes",
+          "kerberosticketcleanup": "yes",
+          "gssapiauthentication": "no",
+          "gssapicleanupcredentials": "yes",
+          "gssapikeyexchange": "no",
+          "gssapistrictacceptorcheck": "yes",
+          "gssapistorecredentialsonrekey": "no",
+          "gssapikexalgorithms": "gss-group14-sha256-,gss-group16-sha512-,gss-nistp256-sha256-,gss-curve25519-sha256-,gss-group14-sha1-,gss-gex-sha1-",
+          "passwordauthentication": "yes",
+          "kbdinteractiveauthentication": "no",
           "printmotd": "no",
-          "acceptenv": "lang lc_*",
-          "subsystem": "sftp\t/usr/lib/openssh/sftp-server"
+          "printlastlog": "yes",
+          "x11forwarding": "yes",
+          "x11uselocalhost": "yes",
+          "permittty": "yes",
+          "permituserrc": "yes",
+          "strictmodes": "yes",
+          "tcpkeepalive": "yes",
+          "permitemptypasswords": "no",
+          "compression": "yes",
+          "gatewayports": "no",
+          "usedns": "no",
+          "allowtcpforwarding": "yes",
+          "allowagentforwarding": "yes",
+          "disableforwarding": "no",
+          "allowstreamlocalforwarding": "yes",
+          "streamlocalbindunlink": "no",
+          "fingerprinthash": "SHA256",
+          "exposeauthinfo": "no",
+          "debianbanner": "yes",
+          "pidfile": "/run/sshd.pid",
+          "modulifile": "/etc/ssh/moduli",
+          "xauthlocation": "/usr/bin/xauth",
+          "ciphers": "chacha20-poly1305@openssh.com,aes128-ctr,aes192-ctr,aes256-ctr,aes128-gcm@openssh.com,aes256-gcm@openssh.com",
+          "macs": "umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha1-etm@openssh.com,umac-64@openssh.com,umac-128@openssh.com,hmac-sha2-256,hmac-sha2-512,hmac-sha1",
+          "banner": "none",
+          "forcecommand": "none",
+          "chrootdirectory": "none",
+          "trustedusercakeys": "none",
+          "revokedkeys": "none",
+          "securitykeyprovider": "internal",
+          "authorizedprincipalsfile": "none",
+          "versionaddendum": "none",
+          "authorizedkeyscommand": "none",
+          "authorizedkeyscommanduser": "none",
+          "authorizedprincipalscommand": "none",
+          "authorizedprincipalscommanduser": "none",
+          "hostkeyagent": "none",
+          "kexalgorithms": "sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256",
+          "casignaturealgorithms": "ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256",
+          "hostbasedacceptedalgorithms": "ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256",
+          "hostkeyalgorithms": "ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256",
+          "pubkeyacceptedalgorithms": "ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256",
+          "loglevel": "INFO",
+          "syslogfacility": "AUTH",
+          "authorizedkeysfile": ".ssh/authorized_keys .ssh/authorized_keys2",
+          "hostkey": "/etc/ssh/ssh_host_rsa_key",
+          "acceptenv": "LANG",
+          "authenticationmethods": "any",
+          "channeltimeout": "none",
+          "subsystem": "sftp /usr/lib/openssh/sftp-server",
+          "maxstartups": "10:30:100",
+          "persourcemaxstartups": "none",
+          "persourcenetblocksize": "32:128",
+          "permittunnel": "no",
+          "ipqos": "lowdelay throughput",
+          "rekeylimit": "0 0",
+          "permitopen": "any",
+          "permitlisten": "any",
+          "permituserenvironment": "no",
+          "pubkeyauthoptions": "none"
         },
-        "method": "config files (approximate)"
+        "method": "sshd -T (effective)"
       },
       "source": [
-        "/etc/ssh/sshd_config"
+        "sshd -T",
+        "systemctl is-active ssh"
       ],
       "error": null,
-      "partial": [
-        "sshd -T: failed"
-      ],
-      "collected_at": "2026-10-03T15:25:41+00:00",
-      "duration_ms": 74.1
+      "partial": [],
+      "collected_at": "2026-10-03T15:32:22+00:00",
+      "duration_ms": 23.9
     },
     "updates": {
       "name": "updates",
@@ -2159,8 +2243,8 @@
       ],
       "error": null,
       "partial": [],
-      "collected_at": "2026-10-03T15:25:42+00:00",
-      "duration_ms": 412.9
+      "collected_at": "2026-10-03T15:32:23+00:00",
+      "duration_ms": 422.2
     },
     "file_permissions": {
       "name": "file_permissions",
@@ -2203,8 +2287,8 @@
       ],
       "error": null,
       "partial": [],
-      "collected_at": "2026-10-03T15:25:42+00:00",
-      "duration_ms": 1.2
+      "collected_at": "2026-10-03T15:32:23+00:00",
+      "duration_ms": 0.2
     },
     "world_writable": {
       "name": "world_writable",
@@ -2221,8 +2305,8 @@
       ],
       "error": null,
       "partial": [],
-      "collected_at": "2026-10-03T15:25:42+00:00",
-      "duration_ms": 41.2
+      "collected_at": "2026-10-03T15:32:23+00:00",
+      "duration_ms": 15.5
     },
     "kernel": {
       "name": "kernel",
@@ -2237,8 +2321,8 @@
       ],
       "error": null,
       "partial": [],
-      "collected_at": "2026-10-03T15:25:42+00:00",
-      "duration_ms": 0.2
+      "collected_at": "2026-10-03T15:32:23+00:00",
+      "duration_ms": 0.1
     }
   }
 }
