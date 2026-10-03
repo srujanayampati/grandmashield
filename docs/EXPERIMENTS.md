@@ -1,7 +1,5 @@
 # Experiment notebook
 
-> **Progress note:** VM setup and Weeks 1-5 (E01-E05) were completed in a single session on 3 Oct 2026. Later weeks are recorded on the dates they are carried out. Setup screenshots: [docs/screenshots](screenshots/).
-
 Copy the template for every experiment. Keep entries short but complete.
 
 ```
