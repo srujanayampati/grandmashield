@@ -69,6 +69,26 @@ Pass/fail: PASS
 Interpretation: Observation (evidence) -> Finding -> Risk (why) -> Recommendation (do) -> Remediation (id) are separate fields, so one reporter displays every category. Traceability is enforced in code (validate_finding), not by convention.
 Next action: Week 4 - positive/negative rule tests on the VM.
 
+## E04 - Rules: controlled positive/negative tests (Week 4)
+Experiment ID: E04
+Date: 2026-10-03
+VM / OS: VirtualBox 7.2.20, Ubuntu Server 24.04.5 LTS, 2 vCPU, 3 GB RAM
+Snapshot: S0-clean
+Security state: S0 with temporary controlled changes, each reverted
+Hypothesis: Each rule triggers only when its condition is true and disappears when the condition is removed.
+Change made / Observed (count of matching lines, weakened -> restored):
+  1. FIREWALL_INACTIVE: ufw disabled -> enabled : 1 -> 0
+  2. SENSITIVE_FILE_PERMS: chmod 644 /etc/shadow -> 640 : 1 -> 0
+  3. ASLR_DISABLED: randomize_va_space 0 -> 2 : 2 -> 0 (2 = the word ASLR appears in title and explanation of ONE finding; grep -c counts lines)
+  4. TOO_MANY_ADMINS: +2 sudo users (3 admins > threshold 2) -> removed : 1 -> 0
+  5. WORLD_WRITABLE_ETC: /etc/gs-test.conf mode 666 -> deleted : 1 -> 0
+Command/configuration: sudo grandmashield scan | grep -c "<finding title>"
+Expected result: finding present when weakened, absent when restored
+Measurements: -
+Pass/fail: PASS (5/5 rules). Also automated: tests/test_rules.py checks all 17 rules positive + negative + no side effects on other rules.
+Interpretation: Rules react only to their intended condition. Measurement note: grep -c counts lines, not findings - JSON output is the precise method.
+Next action: Week 5 - full scan report (text + JSON).
+
 ## Final evaluation table (Week 17) - fill from results/evaluation.csv
 
 | State | Expected | TP | FN | FP | Score before | Remediations | Score after | Notes |
