@@ -37,6 +37,22 @@ Pass/fail: PASS
 Interpretation: Security state is stable; timestamps and timings are volatile and must be ignored when comparing scans. As non-root, 5 collectors are partial (/etc/shadow, sudoers, ufw status, socket owners, sshd -T) - these require root. Found and fixed bug: sshd -T failed on Ubuntu 24.04 because /run/sshd is missing when SSH is socket-activated (v1.0.1).
 Next action: Week 2 - test collectors individually.
 
+## E02 - Collectors tested independently (Week 2)
+Experiment ID: E02
+Date: 2026-10-03
+VM / OS: VirtualBox 7.2.20, Ubuntu Server 24.04.5 LTS, 2 vCPU, 3 GB RAM
+Snapshot: S0-clean
+Security state: S0
+Hypothesis: Each collector returns structured data, reflects controlled changes, and reports permission problems explicitly.
+Change made: (A) created and deleted testuser1; (B) ran firewall collector as non-root; (C) as root; (D) ports collector as root
+Command/configuration: grandmashield collect users | firewall | ports
+Expected result: A) user appears then disappears; B) partial note, no crash; C) runtime state; D) structured sockets with scope
+Observed result: A) testuser1 uid 1001 kind=human can_login=true, then count 0. B) partial: "ufw status: permission - used configured state instead". C) active=false, method=runtime, default_incoming=null (ufw shows no policy while inactive). D) 53 loopback (systemd-resolve), 68 specific (systemd-networkd, DHCP), 22 all (sshd).
+Measurements: -
+Pass/fail: PASS (4/4)
+Interpretation: Collectors return JSON consumed by the rule engine, not printed text. Permission failures are explicit, never silent. Ports collector distinguishes loopback-only services from network-exposed ones, which EXPOSED_PORTS relies on.
+Next action: Week 3 - finding model.
+
 ## Final evaluation table (Week 17) - fill from results/evaluation.csv
 
 | State | Expected | TP | FN | FP | Score before | Remediations | Score after | Notes |
