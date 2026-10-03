@@ -53,6 +53,22 @@ Pass/fail: PASS (4/4)
 Interpretation: Collectors return JSON consumed by the rule engine, not printed text. Permission failures are explicit, never silent. Ports collector distinguishes loopback-only services from network-exposed ones, which EXPOSED_PORTS relies on.
 Next action: Week 3 - finding model.
 
+## E03 - Common finding model (Week 3)
+Experiment ID: E03
+Date: 2026-10-03
+VM / OS: VirtualBox 7.2.20, Ubuntu Server 24.04.5 LTS, 2 vCPU, 3 GB RAM
+Snapshot: S0-clean
+Security state: S0
+Hypothesis: All findings share one validated structure; findings without evidence or explanation are rejected.
+Change made: none
+Command/configuration: python3 -m unittest tests.test_model_scoring_profiles -v ; sudo grandmashield scan --json --no-observations
+Expected result: validation tests pass; findings from different categories have identical fields
+Observed result: 15/15 tests OK (rejects_missing_evidence, rejects_missing_explanation, rejects_bad_severity, valid_and_serialisable). 3 findings from 3 categories share one structure: FIREWALL_INACTIVE (network, evidence: tool/active/method), SECURITY_UPDATES_PENDING (updates, evidence: security_updates/all_updates/packages/package_lists_age_days), SSH_PASSWORD_AUTH (ssh, evidence: passwordauthentication/sshd_running).
+Measurements: -
+Pass/fail: PASS
+Interpretation: Observation (evidence) -> Finding -> Risk (why) -> Recommendation (do) -> Remediation (id) are separate fields, so one reporter displays every category. Traceability is enforced in code (validate_finding), not by convention.
+Next action: Week 4 - positive/negative rule tests on the VM.
+
 ## Final evaluation table (Week 17) - fill from results/evaluation.csv
 
 | State | Expected | TP | FN | FP | Score before | Remediations | Score after | Notes |
