@@ -125,7 +125,7 @@ Next action:
 - **Pass/fail:** PASS
 - **Interpretation:** The score is a transparent summary rather than an unexplained security label. Every deduction can be traced to a finding and severity. Profiles can change policy decisions such as severity and thresholds while the underlying collected observations remain the same. The scoring weights are policy choices, not objective measures of security.
 - **Next action:** Week 7 - design and test dry-run hardening, followed by safe firewall remediation with verification and rollback support.
-- **Evidence:** [01](screenshots/E06-01-transparent-score-explanation.png), [02](screenshots/E06-02-default-profile-score.png), [03](screenshots/E06-03-strict-profile-score.png), [04](screenshots/E06-04-scoring-regression-test.png), [05](screenshots/E06-05-full-test-suite.png), [06](screenshots/E06-06-staged-week6-files.png), [07](screenshots/E06-07-staged-diff-check.png), [08](screenshots/E06-08-week6-commit-clean.png), [09](screenshots/E06-09-github-push.png)
+- **Evidence:** [01](screenshots/w6-01-transparent-score-explanation.png), [02](screenshots/w6-02-default-profile-score.png), [03](screenshots/w6-03-strict-profile-score.png), [04](screenshots/w6-04-scoring-regression-test.png), [05](screenshots/w6-05-full-test-suite.png), [06](screenshots/w6-06-staged-week6-files.png)
 
 ## E07 - Dry-run and safe firewall hardening (Week 7)
 - **Experiment ID:** E07
@@ -142,7 +142,7 @@ Next action:
 - **Pass/fail:** PASS
 - **Interpretation:** Dry-run mode is non-mutating and exposes the complete plan before any change. The real remediation uses preconditions, creates a backup/undo record before changes, verifies the resulting OS state independently, and supports rollback. The firewall remediation removed the expected finding and improved the score by 8 points without suppressing the remaining security findings.
 - **Next action:** Week 8 - implement/test additional safe remediations while preserving dry-run, verification, backup and rollback behavior.
-- **Evidence:** [01](screenshots/E07-02-firewall-before-dry-run.png), [02](screenshots/E07-03-firewall-dry-run.png), [03](screenshots/E07-04-firewall-unchanged-after-dry-run.png), [04](screenshots/E07-05-full-test-suite.png), [05](screenshots/E07-06-firewall-hardening-success.png), [06](screenshots/E07-07-firewall-independent-verification.png), [07](screenshots/E07-08-after-firewall-scan.png))
+- **Evidence:** [01](screenshots/w7-02-firewall-before-dry-run.png), [02](screenshots/w7-03-firewall-dry-run.png), [03](screenshots/w7-04-firewall-unchanged-after-dry-run.png), [04](screenshots/w7-05-full-test-suite.png), [05](screenshots/w7-06-firewall-hardening-success.png), [06](screenshots/w7-07-firewall-independent-verification.png), [07](screenshots/w7-08-after-firewall-scan.png)
 
 ## Final evaluation table (Week 17) - fill from results/evaluation.csv
 
