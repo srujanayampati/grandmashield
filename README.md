@@ -33,8 +33,8 @@ Overall score: 76/100  - Fair - a few things to look at
 | 3 | Finding model | Done | [E03](docs/EXPERIMENTS.md) |
 | 4 | Rules (positive/negative tests) | Done | [E04](docs/EXPERIMENTS.md) |
 | 5 | Rule engine and reporting | Done | [E05](docs/EXPERIMENTS.md) |
-| 6 | Transparent scoring | Next | |
-| 7-10 | Dry-run, remediation, verification, rollback | Planned | |
+| 6 | Transparent scoring | Done | [E06](docs/EXPERIMENTS.md) |
+| 7-10 | Dry-run, remediation, verification, rollback | Next | |
 | 11-14 | Profiles, explanations, robustness, CLI | Planned | |
 | 15-18 | Measurements, evaluation, release | Planned | |
 
