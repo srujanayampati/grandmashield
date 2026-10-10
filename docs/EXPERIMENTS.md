@@ -110,6 +110,40 @@ Next action:
 - **Next action:** Week 6 - transparent scoring.
 - **Evidence:** [01](screenshots/w5-01-scan-technical-part1.png), [02](screenshots/w5-02-scan-technical-part2-breakdown.png), [03](screenshots/w5-03-scan-saved-json-report.png), [04](screenshots/w5-04-report-from-json.png), [05](screenshots/w5-05-nonroot-could-not-check.png)
 
+## E06 - Transparent scoring and profile experiments (Week 6)
+- **Experiment ID:** E06
+- **Date:** 2026-10-08
+- **VM / OS:** VirtualBox 7.2.20, Ubuntu Server 24.04.5 LTS, 2 vCPU, 3 GB RAM
+- **Snapshot:** S6-before-scoring
+- **Security state:** S0 / baseline state
+- **Hypothesis:** Severity penalties should produce predictable score changes; the score should explain exactly why points were lost; stricter profiles should be able to change rule severity/thresholds without changing the underlying observations.
+- **Change made:** Added transparent score explanation to the technical report; added regression tests for severity penalties; tested default and strict profiles.
+- **Command/configuration:** `python3 -m unittest tests.test_model_scoring_profiles -v`; `python3 -m unittest discover -s tests -t . -v`; `sudo grandmashield scan -t`; strict-profile scan; saved JSON reports under `results/`
+- **Expected result:** Each severity has a documented penalty; score changes predictably when severity changes; technical output explains deductions; strict profile produces a different result from the default profile when its thresholds/severity overrides apply.
+- **Observed result:** Default profile scored 76/100 with three MEDIUM findings: FIREWALL_INACTIVE, SECURITY_UPDATES_PENDING and SSH_PASSWORD_AUTH. The report explained the score as starting at 100, MEDIUM findings contributing -24, final score 76. Strict profile scored 61/100 because SSH_PASSWORD_AUTH was raised from MEDIUM to HIGH and EXPOSED_PORTS became a finding under the stricter allowed-port threshold. Strict breakdown: -15 HIGH SSH_PASSWORD_AUTH, -8 MEDIUM EXPOSED_PORTS, -8 MEDIUM FIREWALL_INACTIVE, -8 MEDIUM SECURITY_UPDATES_PENDING.
+- **Measurements:** Default penalties: CRITICAL -30, HIGH -15, MEDIUM -8, LOW -3, INFO 0. Regression test confirmed MEDIUM = 92 and HIGH = 85 for a single finding. Scoring/profile test subset: 16 tests passed. Full suite: 51 tests passed.
+- **Pass/fail:** PASS
+- **Interpretation:** The score is a transparent summary rather than an unexplained security label. Every deduction can be traced to a finding and severity. Profiles can change policy decisions such as severity and thresholds while the underlying collected observations remain the same. The scoring weights are policy choices, not objective measures of security.
+- **Next action:** Week 7 - design and test dry-run hardening, followed by safe firewall remediation with verification and rollback support.
+- **Evidence:** [01](screenshots/E06-01-transparent-score-explanation.png), [02](screenshots/E06-02-default-profile-score.png), [03](screenshots/E06-03-strict-profile-score.png), [04](screenshots/E06-04-scoring-regression-test.png), [05](screenshots/E06-05-full-test-suite.png), [06](screenshots/E06-06-staged-week6-files.png), [07](screenshots/E06-07-staged-diff-check.png), [08](screenshots/E06-08-week6-commit-clean.png), [09](screenshots/E06-09-github-push.png)
+
+## E07 - Dry-run and safe firewall hardening (Week 7)
+- **Experiment ID:** E07
+- **Date:** 2026-10-09
+- **VM / OS:** VirtualBox 7.2.20, Ubuntu Server 24.04.5 LTS, 2 vCPU, 3 GB RAM
+- **Snapshot:** S7-before-dry-run
+- **Security state:** S0 with firewall initially inactive
+- **Hypothesis:** A dry-run should show the complete remediation plan without changing the VM; applying the remediation should enable the firewall safely, preserve SSH access, create a backup/undo record, independently verify the result, and support rollback.
+- **Change made:** Tested `FIREWALL_INACTIVE` remediation in dry-run mode, verified that no state changed, then applied the remediation after taking the Week 7 snapshot.
+- **Command/configuration:** `sudo ufw status`; `sudo grandmashield harden FIREWALL_INACTIVE --dry-run`; `sudo ufw status verbose`; `sudo grandmashield harden FIREWALL_INACTIVE --apply`; `sudo grandmashield scan`; `sudo grandmashield scan --output results/week7-after-firewall.json`
+- **Expected result:** Dry-run changes nothing. The apply operation should allow SSH before enabling UFW, enable the firewall with default deny-incoming policy, create a backup/undo record, verify the resulting state, and automatically roll back if application or verification fails.
+- **Observed result:** Initial firewall state was inactive. Dry-run showed the planned commands `ufw allow 22/tcp` followed by `ufw --force enable`, together with undo commands, backup location, verification and rollback information. After the dry-run, the firewall remained inactive. The actual remediation succeeded after confirmation. Verification reported `ufw active = True`, `default incoming = deny`, and `SSH port 22 allowed = True`. A subsequent independent `ufw status verbose` confirmed the firewall was active and SSH was allowed.
+- **Measurements:** Before remediation: 76/100 with 3 MEDIUM findings. After firewall remediation: 84/100 with 2 MEDIUM findings. `FIREWALL_INACTIVE` disappeared; remaining findings were SECURITY_UPDATES_PENDING and SSH_PASSWORD_AUTH. Full test suite: 51 tests passed.
+- **Pass/fail:** PASS
+- **Interpretation:** Dry-run mode is non-mutating and exposes the complete plan before any change. The real remediation uses preconditions, creates a backup/undo record before changes, verifies the resulting OS state independently, and supports rollback. The firewall remediation removed the expected finding and improved the score by 8 points without suppressing the remaining security findings.
+- **Next action:** Week 8 - implement/test additional safe remediations while preserving dry-run, verification, backup and rollback behavior.
+- **Evidence:** [01](screenshots/E07-02-firewall-before-dry-run.png), [02](screenshots/E07-03-firewall-dry-run.png), [03](screenshots/E07-04-firewall-unchanged-after-dry-run.png), [04](screenshots/E07-05-full-test-suite.png), [05](screenshots/E07-06-firewall-hardening-success.png), [06](screenshots/E07-07-firewall-independent-verification.png), [07](screenshots/E07-08-after-firewall-scan.png))
+
 ## Final evaluation table (Week 17) - fill from results/evaluation.csv
 
 | State | Expected | TP | FN | FP | Score before | Remediations | Score after | Notes |
