@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+from .scoring import explain_score
 
 SEV_COLOR = {"CRITICAL": "\033[1;97;41m", "HIGH": "\033[1;31m", "MEDIUM": "\033[33m",
              "LOW": "\033[36m", "INFO": "\033[37m"}
@@ -69,6 +70,14 @@ def render_text(rep: dict, mode: str = "simple", color: bool = False) -> str:
             w(f"  ? {r['rule_id']}: {r['reason']}")
         w("")
     if mode == "technical":
+        by_severity = explain_score(rep["score_breakdown"])
+        w("Why this score:")
+        w("  Starting score: 100")
+        for severity in ("CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO"):
+            if severity in by_severity:
+                w(f"  {severity} findings: -{by_severity[severity]}")
+        w(f"  Final score: {rep['score']}")
+        w("")
         w("Score breakdown:")
         for b in rep["score_breakdown"]:
             w(f"  -{b['penalty']:>3}  {b['severity']:<8} {b['rule_id']}")

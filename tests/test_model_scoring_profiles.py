@@ -42,6 +42,22 @@ class ScoringTests(unittest.TestCase):
         self.assertEqual(s, 100 - 15 - 8 - 3)
         self.assertEqual(sum(b["penalty"] for b in br), 26)
 
+    def test_severity_penalties_are_predictable(self):
+        medium_score, medium_breakdown, _ = calculate_score(
+            [F("SSH_PASSWORD_AUTH", Severity.MEDIUM)]
+        )
+        high_score, high_breakdown, _ = calculate_score(
+            [F("SSH_PASSWORD_AUTH", Severity.HIGH)]
+        )
+
+        self.assertEqual(medium_score, 92)
+        self.assertEqual(medium_breakdown[0]["penalty"], 8)
+
+        self.assertEqual(high_score, 85)
+        self.assertEqual(high_breakdown[0]["penalty"], 15)
+
+        self.assertEqual(medium_score - high_score, 7)
+
     def test_critical_cap(self):
         s, br, note = calculate_score([F("A", Severity.CRITICAL)])
         self.assertEqual(s, CRITICAL_CAP)

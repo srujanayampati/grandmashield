@@ -1,0 +1,2531 @@
+{
+  "tool": "grandmashield",
+  "tool_version": "1.0.1",
+  "profile": "default",
+  "started_at": "2026-10-08T17:21:06+00:00",
+  "finished_at": "2026-10-08T17:21:08+00:00",
+  "host": {
+    "kernel": "6.8.0-146-generic",
+    "hostname": "grandmashield-lab-03",
+    "arch": "x86_64",
+    "pretty_name": "Ubuntu 24.04.5 LTS",
+    "version_id": "24.04",
+    "id": "ubuntu",
+    "virtualization": "oracle"
+  },
+  "running_as_root": true,
+  "score": 76,
+  "score_note": "",
+  "score_breakdown": [
+    {
+      "rule_id": "FIREWALL_INACTIVE",
+      "severity": "MEDIUM",
+      "penalty": 8
+    },
+    {
+      "rule_id": "SECURITY_UPDATES_PENDING",
+      "severity": "MEDIUM",
+      "penalty": 8
+    },
+    {
+      "rule_id": "SSH_PASSWORD_AUTH",
+      "severity": "MEDIUM",
+      "penalty": 8
+    }
+  ],
+  "summary": {
+    "findings": 3,
+    "unknown": 0,
+    "by_severity": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 3,
+      "LOW": 0,
+      "INFO": 0
+    }
+  },
+  "findings": [
+    {
+      "rule_id": "FIREWALL_INACTIVE",
+      "title": "Firewall is not active",
+      "category": "network",
+      "severity": "MEDIUM",
+      "evidence": {
+        "tool": "ufw",
+        "active": false,
+        "method": "runtime"
+      },
+      "what": "The firewall is switched off.",
+      "why": "Without a firewall, any program that opens a network port can be reached by other computers on the same network.",
+      "do": "Turn on the firewall. GrandmaShield can do this safely and keeps SSH access open.",
+      "recommendation": "Enable ufw with a default-deny incoming policy; allow required services (e.g. 'ufw allow OpenSSH') BEFORE enabling.",
+      "remediation": "FIREWALL_ENABLE"
+    },
+    {
+      "rule_id": "SECURITY_UPDATES_PENDING",
+      "title": "Security updates are waiting to be installed",
+      "category": "updates",
+      "severity": "MEDIUM",
+      "evidence": {
+        "security_updates": 7,
+        "all_updates": 24,
+        "packages": [
+          "libarchive13t64",
+          "libfreetype6",
+          "libpng16-16t64",
+          "libsgutils2-1.46-2",
+          "sg3-utils-udev",
+          "sg3-utils",
+          "sudo"
+        ],
+        "package_lists_age_days": 0.1
+      },
+      "what": "7 security update(s) are not installed.",
+      "why": "Security updates fix known weaknesses that attackers already know how to use.",
+      "do": "Install updates (Software Updater, or 'sudo apt update && sudo apt upgrade').",
+      "recommendation": "apt update && apt upgrade; consider enabling unattended-upgrades.",
+      "remediation": null
+    },
+    {
+      "rule_id": "SSH_PASSWORD_AUTH",
+      "title": "SSH accepts password logins",
+      "category": "ssh",
+      "severity": "MEDIUM",
+      "evidence": {
+        "passwordauthentication": "yes",
+        "sshd_running": true
+      },
+      "what": "The SSH server lets people log in with just a password.",
+      "why": "Passwords can be guessed or reused from other sites. SSH keys are much harder to steal or guess.",
+      "do": "Ask a technical helper to set up SSH keys, then turn off password logins. GrandmaShield does not change this automatically, because doing it before keys are set up would lock you out.",
+      "recommendation": "Deploy authorized_keys for every remote user, test key login, then set 'PasswordAuthentication no'. Not auto-remediated (lock-out risk).",
+      "remediation": null
+    }
+  ],
+  "results": [
+    {
+      "rule_id": "FIREWALL_INACTIVE",
+      "outcome": "FAIL",
+      "reason": "",
+      "finding": {
+        "rule_id": "FIREWALL_INACTIVE",
+        "title": "Firewall is not active",
+        "category": "network",
+        "severity": "MEDIUM",
+        "evidence": {
+          "tool": "ufw",
+          "active": false,
+          "method": "runtime"
+        },
+        "what": "The firewall is switched off.",
+        "why": "Without a firewall, any program that opens a network port can be reached by other computers on the same network.",
+        "do": "Turn on the firewall. GrandmaShield can do this safely and keeps SSH access open.",
+        "recommendation": "Enable ufw with a default-deny incoming policy; allow required services (e.g. 'ufw allow OpenSSH') BEFORE enabling.",
+        "remediation": "FIREWALL_ENABLE"
+      }
+    },
+    {
+      "rule_id": "FIREWALL_DEFAULT_ALLOW",
+      "outcome": "NOT_APPLICABLE",
+      "reason": "firewall inactive (covered by FIREWALL_INACTIVE)",
+      "finding": null
+    },
+    {
+      "rule_id": "SSH_ROOT_LOGIN",
+      "outcome": "PASS",
+      "reason": "condition not met",
+      "finding": null
+    },
+    {
+      "rule_id": "SSH_PASSWORD_AUTH",
+      "outcome": "FAIL",
+      "reason": "",
+      "finding": {
+        "rule_id": "SSH_PASSWORD_AUTH",
+        "title": "SSH accepts password logins",
+        "category": "ssh",
+        "severity": "MEDIUM",
+        "evidence": {
+          "passwordauthentication": "yes",
+          "sshd_running": true
+        },
+        "what": "The SSH server lets people log in with just a password.",
+        "why": "Passwords can be guessed or reused from other sites. SSH keys are much harder to steal or guess.",
+        "do": "Ask a technical helper to set up SSH keys, then turn off password logins. GrandmaShield does not change this automatically, because doing it before keys are set up would lock you out.",
+        "recommendation": "Deploy authorized_keys for every remote user, test key login, then set 'PasswordAuthentication no'. Not auto-remediated (lock-out risk).",
+        "remediation": null
+      }
+    },
+    {
+      "rule_id": "SSH_EMPTY_PASSWORDS",
+      "outcome": "PASS",
+      "reason": "condition not met",
+      "finding": null
+    },
+    {
+      "rule_id": "EMPTY_PASSWORD_ACCOUNT",
+      "outcome": "PASS",
+      "reason": "condition not met",
+      "finding": null
+    },
+    {
+      "rule_id": "EXTRA_UID0",
+      "outcome": "PASS",
+      "reason": "condition not met",
+      "finding": null
+    },
+    {
+      "rule_id": "TOO_MANY_ADMINS",
+      "outcome": "PASS",
+      "reason": "condition not met",
+      "finding": null
+    },
+    {
+      "rule_id": "SUDO_NOPASSWD",
+      "outcome": "PASS",
+      "reason": "condition not met",
+      "finding": null
+    },
+    {
+      "rule_id": "SENSITIVE_FILE_PERMS",
+      "outcome": "PASS",
+      "reason": "condition not met",
+      "finding": null
+    },
+    {
+      "rule_id": "WORLD_WRITABLE_ETC",
+      "outcome": "PASS",
+      "reason": "condition not met",
+      "finding": null
+    },
+    {
+      "rule_id": "RISKY_SERVICE",
+      "outcome": "PASS",
+      "reason": "condition not met",
+      "finding": null
+    },
+    {
+      "rule_id": "EXPOSED_PORTS",
+      "outcome": "PASS",
+      "reason": "condition not met",
+      "finding": null
+    },
+    {
+      "rule_id": "SECURITY_UPDATES_PENDING",
+      "outcome": "FAIL",
+      "reason": "",
+      "finding": {
+        "rule_id": "SECURITY_UPDATES_PENDING",
+        "title": "Security updates are waiting to be installed",
+        "category": "updates",
+        "severity": "MEDIUM",
+        "evidence": {
+          "security_updates": 7,
+          "all_updates": 24,
+          "packages": [
+            "libarchive13t64",
+            "libfreetype6",
+            "libpng16-16t64",
+            "libsgutils2-1.46-2",
+            "sg3-utils-udev",
+            "sg3-utils",
+            "sudo"
+          ],
+          "package_lists_age_days": 0.1
+        },
+        "what": "7 security update(s) are not installed.",
+        "why": "Security updates fix known weaknesses that attackers already know how to use.",
+        "do": "Install updates (Software Updater, or 'sudo apt update && sudo apt upgrade').",
+        "recommendation": "apt update && apt upgrade; consider enabling unattended-upgrades.",
+        "remediation": null
+      }
+    },
+    {
+      "rule_id": "AUTO_UPDATES_DISABLED",
+      "outcome": "PASS",
+      "reason": "condition not met",
+      "finding": null
+    },
+    {
+      "rule_id": "REBOOT_REQUIRED",
+      "outcome": "PASS",
+      "reason": "condition not met",
+      "finding": null
+    },
+    {
+      "rule_id": "ASLR_DISABLED",
+      "outcome": "PASS",
+      "reason": "condition not met",
+      "finding": null
+    }
+  ],
+  "observations": {
+    "os": {
+      "name": "os",
+      "status": "OK",
+      "data": {
+        "kernel": "6.8.0-146-generic",
+        "hostname": "grandmashield-lab-03",
+        "arch": "x86_64",
+        "pretty_name": "Ubuntu 24.04.5 LTS",
+        "version_id": "24.04",
+        "id": "ubuntu",
+        "virtualization": "oracle"
+      },
+      "source": [
+        "/etc/os-release",
+        "uname",
+        "systemd-detect-virt"
+      ],
+      "error": null,
+      "partial": [],
+      "collected_at": "2026-10-08T17:21:06+00:00",
+      "duration_ms": 13.2
+    },
+    "users": {
+      "name": "users",
+      "status": "OK",
+      "data": {
+        "users": [
+          {
+            "name": "root",
+            "uid": 0,
+            "gid": 0,
+            "home": "/root",
+            "shell": "/bin/bash",
+            "can_login": true,
+            "kind": "root",
+            "password": "locked"
+          },
+          {
+            "name": "daemon",
+            "uid": 1,
+            "gid": 1,
+            "home": "/usr/sbin",
+            "shell": "/usr/sbin/nologin",
+            "can_login": false,
+            "kind": "system",
+            "password": "locked"
+          },
+          {
+            "name": "bin",
+            "uid": 2,
+            "gid": 2,
+            "home": "/bin",
+            "shell": "/usr/sbin/nologin",
+            "can_login": false,
+            "kind": "system",
+            "password": "locked"
+          },
+          {
+            "name": "sys",
+            "uid": 3,
+            "gid": 3,
+            "home": "/dev",
+            "shell": "/usr/sbin/nologin",
+            "can_login": false,
+            "kind": "system",
+            "password": "locked"
+          },
+          {
+            "name": "sync",
+            "uid": 4,
+            "gid": 65534,
+            "home": "/bin",
+            "shell": "/bin/sync",
+            "can_login": false,
+            "kind": "system",
+            "password": "locked"
+          },
+          {
+            "name": "games",
+            "uid": 5,
+            "gid": 60,
+            "home": "/usr/games",
+            "shell": "/usr/sbin/nologin",
+            "can_login": false,
+            "kind": "system",
+            "password": "locked"
+          },
+          {
+            "name": "man",
+            "uid": 6,
+            "gid": 12,
+            "home": "/var/cache/man",
+            "shell": "/usr/sbin/nologin",
+            "can_login": false,
+            "kind": "system",
+            "password": "locked"
+          },
+          {
+            "name": "lp",
+            "uid": 7,
+            "gid": 7,
+            "home": "/var/spool/lpd",
+            "shell": "/usr/sbin/nologin",
+            "can_login": false,
+            "kind": "system",
+            "password": "locked"
+          },
+          {
+            "name": "mail",
+            "uid": 8,
+            "gid": 8,
+            "home": "/var/mail",
+            "shell": "/usr/sbin/nologin",
+            "can_login": false,
+            "kind": "system",
+            "password": "locked"
+          },
+          {
+            "name": "news",
+            "uid": 9,
+            "gid": 9,
+            "home": "/var/spool/news",
+            "shell": "/usr/sbin/nologin",
+            "can_login": false,
+            "kind": "system",
+            "password": "locked"
+          },
+          {
+            "name": "uucp",
+            "uid": 10,
+            "gid": 10,
+            "home": "/var/spool/uucp",
+            "shell": "/usr/sbin/nologin",
+            "can_login": false,
+            "kind": "system",
+            "password": "locked"
+          },
+          {
+            "name": "proxy",
+            "uid": 13,
+            "gid": 13,
+            "home": "/bin",
+            "shell": "/usr/sbin/nologin",
+            "can_login": false,
+            "kind": "system",
+            "password": "locked"
+          },
+          {
+            "name": "www-data",
+            "uid": 33,
+            "gid": 33,
+            "home": "/var/www",
+            "shell": "/usr/sbin/nologin",
+            "can_login": false,
+            "kind": "system",
+            "password": "locked"
+          },
+          {
+            "name": "backup",
+            "uid": 34,
+            "gid": 34,
+            "home": "/var/backups",
+            "shell": "/usr/sbin/nologin",
+            "can_login": false,
+            "kind": "system",
+            "password": "locked"
+          },
+          {
+            "name": "list",
+            "uid": 38,
+            "gid": 38,
+            "home": "/var/list",
+            "shell": "/usr/sbin/nologin",
+            "can_login": false,
+            "kind": "system",
+            "password": "locked"
+          },
+          {
+            "name": "irc",
+            "uid": 39,
+            "gid": 39,
+            "home": "/run/ircd",
+            "shell": "/usr/sbin/nologin",
+            "can_login": false,
+            "kind": "system",
+            "password": "locked"
+          },
+          {
+            "name": "_apt",
+            "uid": 42,
+            "gid": 65534,
+            "home": "/nonexistent",
+            "shell": "/usr/sbin/nologin",
+            "can_login": false,
+            "kind": "system",
+            "password": "locked"
+          },
+          {
+            "name": "nobody",
+            "uid": 65534,
+            "gid": 65534,
+            "home": "/nonexistent",
+            "shell": "/usr/sbin/nologin",
+            "can_login": false,
+            "kind": "system",
+            "password": "locked"
+          },
+          {
+            "name": "systemd-network",
+            "uid": 998,
+            "gid": 998,
+            "home": "/",
+            "shell": "/usr/sbin/nologin",
+            "can_login": false,
+            "kind": "system",
+            "password": "locked"
+          },
+          {
+            "name": "systemd-timesync",
+            "uid": 997,
+            "gid": 997,
+            "home": "/",
+            "shell": "/usr/sbin/nologin",
+            "can_login": false,
+            "kind": "system",
+            "password": "locked"
+          },
+          {
+            "name": "dhcpcd",
+            "uid": 100,
+            "gid": 65534,
+            "home": "/usr/lib/dhcpcd",
+            "shell": "/bin/false",
+            "can_login": false,
+            "kind": "system",
+            "password": "locked"
+          },
+          {
+            "name": "messagebus",
+            "uid": 101,
+            "gid": 102,
+            "home": "/nonexistent",
+            "shell": "/usr/sbin/nologin",
+            "can_login": false,
+            "kind": "system",
+            "password": "locked"
+          },
+          {
+            "name": "systemd-resolve",
+            "uid": 992,
+            "gid": 992,
+            "home": "/",
+            "shell": "/usr/sbin/nologin",
+            "can_login": false,
+            "kind": "system",
+            "password": "locked"
+          },
+          {
+            "name": "pollinate",
+            "uid": 102,
+            "gid": 1,
+            "home": "/var/cache/pollinate",
+            "shell": "/bin/false",
+            "can_login": false,
+            "kind": "system",
+            "password": "locked"
+          },
+          {
+            "name": "polkitd",
+            "uid": 991,
+            "gid": 991,
+            "home": "/",
+            "shell": "/usr/sbin/nologin",
+            "can_login": false,
+            "kind": "system",
+            "password": "locked"
+          },
+          {
+            "name": "syslog",
+            "uid": 103,
+            "gid": 104,
+            "home": "/nonexistent",
+            "shell": "/usr/sbin/nologin",
+            "can_login": false,
+            "kind": "system",
+            "password": "locked"
+          },
+          {
+            "name": "uuidd",
+            "uid": 104,
+            "gid": 105,
+            "home": "/run/uuidd",
+            "shell": "/usr/sbin/nologin",
+            "can_login": false,
+            "kind": "system",
+            "password": "locked"
+          },
+          {
+            "name": "tcpdump",
+            "uid": 105,
+            "gid": 107,
+            "home": "/nonexistent",
+            "shell": "/usr/sbin/nologin",
+            "can_login": false,
+            "kind": "system",
+            "password": "locked"
+          },
+          {
+            "name": "tss",
+            "uid": 106,
+            "gid": 108,
+            "home": "/var/lib/tpm",
+            "shell": "/bin/false",
+            "can_login": false,
+            "kind": "system",
+            "password": "locked"
+          },
+          {
+            "name": "landscape",
+            "uid": 107,
+            "gid": 109,
+            "home": "/var/lib/landscape",
+            "shell": "/usr/sbin/nologin",
+            "can_login": false,
+            "kind": "system",
+            "password": "locked"
+          },
+          {
+            "name": "fwupd-refresh",
+            "uid": 989,
+            "gid": 989,
+            "home": "/var/lib/fwupd",
+            "shell": "/usr/sbin/nologin",
+            "can_login": false,
+            "kind": "system",
+            "password": "locked"
+          },
+          {
+            "name": "usbmux",
+            "uid": 108,
+            "gid": 46,
+            "home": "/var/lib/usbmux",
+            "shell": "/usr/sbin/nologin",
+            "can_login": false,
+            "kind": "system",
+            "password": "locked"
+          },
+          {
+            "name": "gsadmin",
+            "uid": 1000,
+            "gid": 1000,
+            "home": "/home/gsadmin",
+            "shell": "/bin/bash",
+            "can_login": true,
+            "kind": "human",
+            "password": "set"
+          },
+          {
+            "name": "sshd",
+            "uid": 109,
+            "gid": 65534,
+            "home": "/run/sshd",
+            "shell": "/usr/sbin/nologin",
+            "can_login": false,
+            "kind": "system",
+            "password": "locked"
+          }
+        ],
+        "shadow_readable": true
+      },
+      "source": [
+        "/etc/passwd",
+        "/etc/shadow"
+      ],
+      "error": null,
+      "partial": [],
+      "collected_at": "2026-10-08T17:21:06+00:00",
+      "duration_ms": 2.8
+    },
+    "privileges": {
+      "name": "privileges",
+      "status": "OK",
+      "data": {
+        "admin_groups_present": [
+          "sudo"
+        ],
+        "admin_users": [
+          "gsadmin"
+        ],
+        "uid0_accounts": [
+          "root"
+        ],
+        "sudoers_readable": true,
+        "nopasswd_rules": []
+      },
+      "source": [
+        "/etc/group",
+        "/etc/passwd",
+        "/etc/sudoers",
+        "/etc/sudoers.d/README"
+      ],
+      "error": null,
+      "partial": [],
+      "collected_at": "2026-10-08T17:21:06+00:00",
+      "duration_ms": 3.2
+    },
+    "services": {
+      "name": "services",
+      "status": "OK",
+      "data": {
+        "services": {
+          "apparmor.service": {
+            "enabled": "enabled",
+            "active": "active",
+            "sub": "exited"
+          },
+          "apport-autoreport.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "apport-coredump-hook@.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "apport-forward@.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "apport.service": {
+            "enabled": "enabled",
+            "active": "active",
+            "sub": "exited"
+          },
+          "apt-daily-upgrade.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "apt-daily.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "apt-news.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "autovt@.service": {
+            "enabled": "alias",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "blk-availability.service": {
+            "enabled": "enabled",
+            "active": "active",
+            "sub": "exited"
+          },
+          "bolt.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "cloud-config.service": {
+            "enabled": "enabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "cloud-final.service": {
+            "enabled": "enabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "cloud-init-hotplugd.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "cloud-init-local.service": {
+            "enabled": "enabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "cloud-init.service": {
+            "enabled": "enabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "console-getty.service": {
+            "enabled": "disabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "console-setup.service": {
+            "enabled": "enabled",
+            "active": "active",
+            "sub": "exited"
+          },
+          "container-getty@.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "cron.service": {
+            "enabled": "enabled",
+            "active": "active",
+            "sub": "running"
+          },
+          "cryptdisks-early.service": {
+            "enabled": "masked",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "cryptdisks.service": {
+            "enabled": "masked",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "dbus-org.freedesktop.hostname1.service": {
+            "enabled": "alias",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "dbus-org.freedesktop.locale1.service": {
+            "enabled": "alias",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "dbus-org.freedesktop.login1.service": {
+            "enabled": "alias",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "dbus-org.freedesktop.ModemManager1.service": {
+            "enabled": "alias",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "dbus-org.freedesktop.resolve1.service": {
+            "enabled": "alias",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "dbus-org.freedesktop.thermald.service": {
+            "enabled": "alias",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "dbus-org.freedesktop.timedate1.service": {
+            "enabled": "alias",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "dbus-org.freedesktop.timesync1.service": {
+            "enabled": "alias",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "dbus.service": {
+            "enabled": "static",
+            "active": "active",
+            "sub": "running"
+          },
+          "debug-shell.service": {
+            "enabled": "disabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "dm-event.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "dmesg.service": {
+            "enabled": "enabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "dpkg-db-backup.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "e2scrub@.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "e2scrub_all.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "e2scrub_fail@.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "e2scrub_reap.service": {
+            "enabled": "enabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "emergency.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "esm-cache.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "finalrd.service": {
+            "enabled": "enabled",
+            "active": "active",
+            "sub": "exited"
+          },
+          "friendly-recovery.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "fstrim.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "fwupd-refresh.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "fwupd.service": {
+            "enabled": "static",
+            "active": "active",
+            "sub": "running"
+          },
+          "getty-static.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "getty@.service": {
+            "enabled": "enabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "gpu-manager.service": {
+            "enabled": "enabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "grub-common.service": {
+            "enabled": "enabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "grub-initrd-fallback.service": {
+            "enabled": "enabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "hwclock.service": {
+            "enabled": "masked",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "initrd-cleanup.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "initrd-parse-etc.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "initrd-switch-root.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "initrd-udevadm-cleanup-db.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "iscsi.service": {
+            "enabled": "alias",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "iscsid.service": {
+            "enabled": "disabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "keyboard-setup.service": {
+            "enabled": "enabled",
+            "active": "active",
+            "sub": "exited"
+          },
+          "kmod-static-nodes.service": {
+            "enabled": "static",
+            "active": "active",
+            "sub": "exited"
+          },
+          "kmod.service": {
+            "enabled": "alias",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "ldconfig.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "logrotate.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "lvm2-lvmpolld.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "lvm2-monitor.service": {
+            "enabled": "enabled",
+            "active": "active",
+            "sub": "exited"
+          },
+          "lxd-agent.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "lxd-installer@.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "man-db.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "mdadm-grow-continue@.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "mdadm-last-resort@.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "mdcheck_continue.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "mdcheck_start.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "mdmon@.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "mdmonitor-oneshot.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "mdmonitor.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "ModemManager.service": {
+            "enabled": "enabled",
+            "active": "active",
+            "sub": "running"
+          },
+          "modprobe@.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "motd-news.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "multipath-tools-boot.service": {
+            "enabled": "masked",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "multipath-tools.service": {
+            "enabled": "alias",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "multipathd.service": {
+            "enabled": "enabled",
+            "active": "active",
+            "sub": "running"
+          },
+          "netplan-ovs-cleanup.service": {
+            "enabled": "enabled-runtime",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "networkd-dispatcher.service": {
+            "enabled": "enabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "nftables.service": {
+            "enabled": "disabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "open-iscsi.service": {
+            "enabled": "enabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "open-vm-tools.service": {
+            "enabled": "enabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "packagekit-offline-update.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "packagekit.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "pam_namespace.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "plymouth-halt.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "plymouth-kexec.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "plymouth-log.service": {
+            "enabled": "alias",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "plymouth-poweroff.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "plymouth-quit-wait.service": {
+            "enabled": "static",
+            "active": "active",
+            "sub": "exited"
+          },
+          "plymouth-quit.service": {
+            "enabled": "static",
+            "active": "active",
+            "sub": "exited"
+          },
+          "plymouth-read-write.service": {
+            "enabled": "static",
+            "active": "active",
+            "sub": "exited"
+          },
+          "plymouth-reboot.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "plymouth-start.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "plymouth-switch-root-initramfs.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "plymouth-switch-root.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "plymouth.service": {
+            "enabled": "alias",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "polkit.service": {
+            "enabled": "static",
+            "active": "active",
+            "sub": "running"
+          },
+          "pollinate.service": {
+            "enabled": "enabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "procps.service": {
+            "enabled": "alias",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "quotaon.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "rc-local.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "rescue.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "rsync.service": {
+            "enabled": "disabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "rsyslog.service": {
+            "enabled": "enabled",
+            "active": "active",
+            "sub": "running"
+          },
+          "screen-cleanup.service": {
+            "enabled": "masked",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "secureboot-db.service": {
+            "enabled": "enabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "serial-getty@.service": {
+            "enabled": "disabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "setvtrgb.service": {
+            "enabled": "enabled",
+            "active": "active",
+            "sub": "exited"
+          },
+          "snapd.apparmor.service": {
+            "enabled": "enabled",
+            "active": "active",
+            "sub": "exited"
+          },
+          "snapd.autoimport.service": {
+            "enabled": "enabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "snapd.core-fixup.service": {
+            "enabled": "enabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "snapd.failure.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "snapd.recovery-chooser-trigger.service": {
+            "enabled": "enabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "snapd.seeded.service": {
+            "enabled": "enabled",
+            "active": "active",
+            "sub": "exited"
+          },
+          "snapd.service": {
+            "enabled": "enabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "snapd.snap-repair.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "snapd.system-shutdown.service": {
+            "enabled": "enabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "ssh.service": {
+            "enabled": "enabled",
+            "active": "active",
+            "sub": "running"
+          },
+          "sshd.service": {
+            "enabled": "alias",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "sudo.service": {
+            "enabled": "masked",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "syslog.service": {
+            "enabled": "alias",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "sysstat-collect.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "sysstat-summary.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "sysstat.service": {
+            "enabled": "enabled",
+            "active": "active",
+            "sub": "exited"
+          },
+          "system-update-cleanup.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-ask-password-console.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-ask-password-plymouth.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-ask-password-wall.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-backlight@.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-battery-check.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-binfmt.service": {
+            "enabled": "static",
+            "active": "active",
+            "sub": "exited"
+          },
+          "systemd-boot-check-no-failures.service": {
+            "enabled": "disabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-bsod.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-confext.service": {
+            "enabled": "disabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-exit.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-firstboot.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-fsck-root.service": {
+            "enabled": "enabled-runtime",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-fsck@.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-fsckd.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-growfs-root.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-growfs@.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-halt.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-hibernate-resume.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-hibernate.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-hostnamed.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-hwdb-update.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-hybrid-sleep.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-initctl.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-journal-catalog-update.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-journal-flush.service": {
+            "enabled": "static",
+            "active": "active",
+            "sub": "exited"
+          },
+          "systemd-journald.service": {
+            "enabled": "static",
+            "active": "active",
+            "sub": "running"
+          },
+          "systemd-journald@.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-kexec.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-localed.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-logind.service": {
+            "enabled": "static",
+            "active": "active",
+            "sub": "running"
+          },
+          "systemd-machine-id-commit.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-modules-load.service": {
+            "enabled": "static",
+            "active": "active",
+            "sub": "exited"
+          },
+          "systemd-network-generator.service": {
+            "enabled": "disabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-networkd-wait-online.service": {
+            "enabled": "enabled",
+            "active": "active",
+            "sub": "exited"
+          },
+          "systemd-networkd-wait-online@.service": {
+            "enabled": "disabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-networkd.service": {
+            "enabled": "enabled",
+            "active": "active",
+            "sub": "running"
+          },
+          "systemd-pcrextend@.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-pcrfs-root.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-pcrfs@.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-pcrlock-file-system.service": {
+            "enabled": "disabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-pcrlock-firmware-code.service": {
+            "enabled": "disabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-pcrlock-firmware-config.service": {
+            "enabled": "disabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-pcrlock-machine-id.service": {
+            "enabled": "disabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-pcrlock-make-policy.service": {
+            "enabled": "disabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-pcrlock-secureboot-authority.service": {
+            "enabled": "disabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-pcrlock-secureboot-policy.service": {
+            "enabled": "disabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-pcrmachine.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-pcrphase-initrd.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-pcrphase-sysinit.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-pcrphase.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-poweroff.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-pstore.service": {
+            "enabled": "enabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-quotacheck.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-random-seed.service": {
+            "enabled": "static",
+            "active": "active",
+            "sub": "exited"
+          },
+          "systemd-reboot.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-remount-fs.service": {
+            "enabled": "enabled-runtime",
+            "active": "active",
+            "sub": "exited"
+          },
+          "systemd-repart.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-resolved.service": {
+            "enabled": "enabled",
+            "active": "active",
+            "sub": "running"
+          },
+          "systemd-rfkill.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-soft-reboot.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-storagetm.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-suspend-then-hibernate.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-suspend.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-sysctl.service": {
+            "enabled": "static",
+            "active": "active",
+            "sub": "exited"
+          },
+          "systemd-sysext.service": {
+            "enabled": "disabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-sysext@.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-sysupdate-reboot.service": {
+            "enabled": "indirect",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-sysupdate.service": {
+            "enabled": "indirect",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-sysusers.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-time-wait-sync.service": {
+            "enabled": "disabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-timedated.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-timesyncd.service": {
+            "enabled": "enabled",
+            "active": "active",
+            "sub": "running"
+          },
+          "systemd-tmpfiles-clean.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-tmpfiles-setup-dev-early.service": {
+            "enabled": "static",
+            "active": "active",
+            "sub": "exited"
+          },
+          "systemd-tmpfiles-setup-dev.service": {
+            "enabled": "static",
+            "active": "active",
+            "sub": "exited"
+          },
+          "systemd-tmpfiles-setup.service": {
+            "enabled": "static",
+            "active": "active",
+            "sub": "exited"
+          },
+          "systemd-tpm2-setup-early.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-tpm2-setup.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-udev-settle.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-udev-trigger.service": {
+            "enabled": "static",
+            "active": "active",
+            "sub": "exited"
+          },
+          "systemd-udevd.service": {
+            "enabled": "static",
+            "active": "active",
+            "sub": "running"
+          },
+          "systemd-update-done.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-update-utmp-runlevel.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-update-utmp.service": {
+            "enabled": "static",
+            "active": "active",
+            "sub": "exited"
+          },
+          "systemd-user-sessions.service": {
+            "enabled": "static",
+            "active": "active",
+            "sub": "exited"
+          },
+          "systemd-volatile-root.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "thermald.service": {
+            "enabled": "enabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "tpm-udev.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "ua-reboot-cmds.service": {
+            "enabled": "enabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "ua-timer.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "ubuntu-advantage.service": {
+            "enabled": "enabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "udev.service": {
+            "enabled": "alias",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "udisks2.service": {
+            "enabled": "enabled",
+            "active": "active",
+            "sub": "running"
+          },
+          "ufw.service": {
+            "enabled": "enabled",
+            "active": "active",
+            "sub": "exited"
+          },
+          "unattended-upgrades.service": {
+            "enabled": "enabled",
+            "active": "active",
+            "sub": "running"
+          },
+          "update-notifier-download.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "update-notifier-motd.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "upower.service": {
+            "enabled": "disabled",
+            "active": "active",
+            "sub": "running"
+          },
+          "usb_modeswitch@.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "usbmuxd.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "user-runtime-dir@.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "user@.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "uuidd.service": {
+            "enabled": "indirect",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "vgauth.service": {
+            "enabled": "enabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "vmtoolsd.service": {
+            "enabled": "alias",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "x11-common.service": {
+            "enabled": "masked",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "xfs_scrub@.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "xfs_scrub_all.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "xfs_scrub_fail@.service": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "apport-forward.socket": {
+            "enabled": "enabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "cloud-init-hotplugd.socket": {
+            "enabled": "enabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "dbus.socket": {
+            "enabled": "static",
+            "active": "active",
+            "sub": "running"
+          },
+          "dm-event.socket": {
+            "enabled": "enabled",
+            "active": "active",
+            "sub": "listening"
+          },
+          "iscsid.socket": {
+            "enabled": "enabled",
+            "active": "active",
+            "sub": "listening"
+          },
+          "lvm2-lvmpolld.socket": {
+            "enabled": "enabled",
+            "active": "active",
+            "sub": "listening"
+          },
+          "lxd-installer.socket": {
+            "enabled": "enabled",
+            "active": "active",
+            "sub": "listening"
+          },
+          "multipathd.socket": {
+            "enabled": "enabled",
+            "active": "active",
+            "sub": "running"
+          },
+          "snapd.socket": {
+            "enabled": "enabled",
+            "active": "active",
+            "sub": "listening"
+          },
+          "ssh.socket": {
+            "enabled": "enabled",
+            "active": "active",
+            "sub": "running"
+          },
+          "syslog.socket": {
+            "enabled": "static",
+            "active": "active",
+            "sub": "running"
+          },
+          "systemd-fsckd.socket": {
+            "enabled": "static",
+            "active": "active",
+            "sub": "listening"
+          },
+          "systemd-initctl.socket": {
+            "enabled": "static",
+            "active": "active",
+            "sub": "listening"
+          },
+          "systemd-journald-audit.socket": {
+            "enabled": "disabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-journald-dev-log.socket": {
+            "enabled": "static",
+            "active": "active",
+            "sub": "running"
+          },
+          "systemd-journald-varlink@.socket": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-journald.socket": {
+            "enabled": "static",
+            "active": "active",
+            "sub": "running"
+          },
+          "systemd-journald@.socket": {
+            "enabled": "static",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-networkd.socket": {
+            "enabled": "enabled",
+            "active": "active",
+            "sub": "running"
+          },
+          "systemd-pcrextend.socket": {
+            "enabled": "disabled",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-rfkill.socket": {
+            "enabled": "static",
+            "active": "active",
+            "sub": "listening"
+          },
+          "systemd-sysext.socket": {
+            "enabled": "disabled",
+            "active": "active",
+            "sub": "listening"
+          },
+          "systemd-udevd-control.socket": {
+            "enabled": "static",
+            "active": "active",
+            "sub": "running"
+          },
+          "systemd-udevd-kernel.socket": {
+            "enabled": "static",
+            "active": "active",
+            "sub": "running"
+          },
+          "uuidd.socket": {
+            "enabled": "enabled",
+            "active": "active",
+            "sub": "listening"
+          },
+          "auditd.service": {
+            "enabled": "unknown",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "connman.service": {
+            "enabled": "unknown",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "console-screen.service": {
+            "enabled": "unknown",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "display-manager.service": {
+            "enabled": "unknown",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "fcoe.service": {
+            "enabled": "unknown",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "getty@tty1.service": {
+            "enabled": "unknown",
+            "active": "active",
+            "sub": "running"
+          },
+          "hv_kvp_daemon.service": {
+            "enabled": "unknown",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "iscsi-shutdown.service": {
+            "enabled": "unknown",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "kbd.service": {
+            "enabled": "unknown",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "lvm2-activation-early.service": {
+            "enabled": "unknown",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "modprobe@configfs.service": {
+            "enabled": "unknown",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "modprobe@dm_mod.service": {
+            "enabled": "unknown",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "modprobe@drm.service": {
+            "enabled": "unknown",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "modprobe@efi_pstore.service": {
+            "enabled": "unknown",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "modprobe@fuse.service": {
+            "enabled": "unknown",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "modprobe@loop.service": {
+            "enabled": "unknown",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "modprobe@sd_mod.service": {
+            "enabled": "unknown",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "NetworkManager.service": {
+            "enabled": "unknown",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "ovsdb-server.service": {
+            "enabled": "unknown",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "rbdmap.service": {
+            "enabled": "unknown",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-fsck@dev-disk-by\\x2duuid-87c7e111\\x2d67cd\\x2d4440\\x2d9997\\x2deb1089b835f0.service": {
+            "enabled": "unknown",
+            "active": "active",
+            "sub": "exited"
+          },
+          "systemd-oomd.service": {
+            "enabled": "unknown",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "systemd-vconsole-setup.service": {
+            "enabled": "unknown",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "ua-auto-attach.service": {
+            "enabled": "unknown",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "ubuntu-advantage-cloud-id-shim.service": {
+            "enabled": "unknown",
+            "active": "inactive",
+            "sub": "dead"
+          },
+          "user-runtime-dir@1000.service": {
+            "enabled": "unknown",
+            "active": "active",
+            "sub": "exited"
+          },
+          "user@1000.service": {
+            "enabled": "unknown",
+            "active": "active",
+            "sub": "running"
+          },
+          "zfs-mount.service": {
+            "enabled": "unknown",
+            "active": "inactive",
+            "sub": "dead"
+          }
+        },
+        "active": [
+          "ModemManager.service",
+          "apparmor.service",
+          "apport.service",
+          "blk-availability.service",
+          "console-setup.service",
+          "cron.service",
+          "dbus.service",
+          "dbus.socket",
+          "dm-event.socket",
+          "finalrd.service",
+          "fwupd.service",
+          "getty@tty1.service",
+          "iscsid.socket",
+          "keyboard-setup.service",
+          "kmod-static-nodes.service",
+          "lvm2-lvmpolld.socket",
+          "lvm2-monitor.service",
+          "lxd-installer.socket",
+          "multipathd.service",
+          "multipathd.socket",
+          "plymouth-quit-wait.service",
+          "plymouth-quit.service",
+          "plymouth-read-write.service",
+          "polkit.service",
+          "rsyslog.service",
+          "setvtrgb.service",
+          "snapd.apparmor.service",
+          "snapd.seeded.service",
+          "snapd.socket",
+          "ssh.service",
+          "ssh.socket",
+          "syslog.socket",
+          "sysstat.service",
+          "systemd-binfmt.service",
+          "systemd-fsck@dev-disk-by\\x2duuid-87c7e111\\x2d67cd\\x2d4440\\x2d9997\\x2deb1089b835f0.service",
+          "systemd-fsckd.socket",
+          "systemd-initctl.socket",
+          "systemd-journal-flush.service",
+          "systemd-journald-dev-log.socket",
+          "systemd-journald.service",
+          "systemd-journald.socket",
+          "systemd-logind.service",
+          "systemd-modules-load.service",
+          "systemd-networkd-wait-online.service",
+          "systemd-networkd.service",
+          "systemd-networkd.socket",
+          "systemd-random-seed.service",
+          "systemd-remount-fs.service",
+          "systemd-resolved.service",
+          "systemd-rfkill.socket",
+          "systemd-sysctl.service",
+          "systemd-sysext.socket",
+          "systemd-timesyncd.service",
+          "systemd-tmpfiles-setup-dev-early.service",
+          "systemd-tmpfiles-setup-dev.service",
+          "systemd-tmpfiles-setup.service",
+          "systemd-udev-trigger.service",
+          "systemd-udevd-control.socket",
+          "systemd-udevd-kernel.socket",
+          "systemd-udevd.service",
+          "systemd-update-utmp.service",
+          "systemd-user-sessions.service",
+          "udisks2.service",
+          "ufw.service",
+          "unattended-upgrades.service",
+          "upower.service",
+          "user-runtime-dir@1000.service",
+          "user@1000.service",
+          "uuidd.socket"
+        ]
+      },
+      "source": [
+        "systemctl list-unit-files",
+        "systemctl list-units"
+      ],
+      "error": null,
+      "partial": [],
+      "collected_at": "2026-10-08T17:21:07+00:00",
+      "duration_ms": 908.1
+    },
+    "ports": {
+      "name": "ports",
+      "status": "OK",
+      "data": {
+        "listening": [
+          {
+            "protocol": "udp",
+            "state": "UNCONN",
+            "address": "127.0.0.54",
+            "port": 53,
+            "scope": "loopback",
+            "process": "systemd-resolve",
+            "pid": 539
+          },
+          {
+            "protocol": "udp",
+            "state": "UNCONN",
+            "address": "127.0.0.53",
+            "port": 53,
+            "scope": "loopback",
+            "process": "systemd-resolve",
+            "pid": 539
+          },
+          {
+            "protocol": "udp",
+            "state": "UNCONN",
+            "address": "10.0.2.15",
+            "port": 68,
+            "scope": "specific",
+            "process": "systemd-network",
+            "pid": 503
+          },
+          {
+            "protocol": "tcp",
+            "state": "LISTEN",
+            "address": "0.0.0.0",
+            "port": 22,
+            "scope": "all",
+            "process": "sshd",
+            "pid": 756
+          },
+          {
+            "protocol": "tcp",
+            "state": "LISTEN",
+            "address": "127.0.0.53",
+            "port": 53,
+            "scope": "loopback",
+            "process": "systemd-resolve",
+            "pid": 539
+          },
+          {
+            "protocol": "tcp",
+            "state": "LISTEN",
+            "address": "127.0.0.54",
+            "port": 53,
+            "scope": "loopback",
+            "process": "systemd-resolve",
+            "pid": 539
+          },
+          {
+            "protocol": "tcp",
+            "state": "LISTEN",
+            "address": "::",
+            "port": 22,
+            "scope": "all",
+            "process": "sshd",
+            "pid": 756
+          }
+        ]
+      },
+      "source": [
+        "ss -tulnpH"
+      ],
+      "error": null,
+      "partial": [],
+      "collected_at": "2026-10-08T17:21:07+00:00",
+      "duration_ms": 17.8
+    },
+    "firewall": {
+      "name": "firewall",
+      "status": "OK",
+      "data": {
+        "active": false,
+        "default_incoming": null,
+        "rules": [],
+        "tool": "ufw",
+        "method": "runtime"
+      },
+      "source": [
+        "ufw status verbose"
+      ],
+      "error": null,
+      "partial": [],
+      "collected_at": "2026-10-08T17:21:07+00:00",
+      "duration_ms": 221.7
+    },
+    "ssh": {
+      "name": "ssh",
+      "status": "OK",
+      "data": {
+        "installed": true,
+        "running": true,
+        "config": {
+          "port": "22",
+          "addressfamily": "any",
+          "listenaddress": "[::]:22",
+          "usepam": "yes",
+          "logingracetime": "120",
+          "x11displayoffset": "10",
+          "maxauthtries": "6",
+          "maxsessions": "10",
+          "clientaliveinterval": "0",
+          "clientalivecountmax": "3",
+          "requiredrsasize": "1024",
+          "streamlocalbindmask": "0177",
+          "unusedconnectiontimeout": "none",
+          "permitrootlogin": "without-password",
+          "ignorerhosts": "yes",
+          "ignoreuserknownhosts": "no",
+          "hostbasedauthentication": "no",
+          "hostbasedusesnamefrompacketonly": "no",
+          "pubkeyauthentication": "yes",
+          "kerberosauthentication": "no",
+          "kerberosorlocalpasswd": "yes",
+          "kerberosticketcleanup": "yes",
+          "gssapiauthentication": "no",
+          "gssapicleanupcredentials": "yes",
+          "gssapikeyexchange": "no",
+          "gssapistrictacceptorcheck": "yes",
+          "gssapistorecredentialsonrekey": "no",
+          "gssapikexalgorithms": "gss-group14-sha256-,gss-group16-sha512-,gss-nistp256-sha256-,gss-curve25519-sha256-,gss-group14-sha1-,gss-gex-sha1-",
+          "passwordauthentication": "yes",
+          "kbdinteractiveauthentication": "no",
+          "printmotd": "no",
+          "printlastlog": "yes",
+          "x11forwarding": "yes",
+          "x11uselocalhost": "yes",
+          "permittty": "yes",
+          "permituserrc": "yes",
+          "strictmodes": "yes",
+          "tcpkeepalive": "yes",
+          "permitemptypasswords": "no",
+          "compression": "yes",
+          "gatewayports": "no",
+          "usedns": "no",
+          "allowtcpforwarding": "yes",
+          "allowagentforwarding": "yes",
+          "disableforwarding": "no",
+          "allowstreamlocalforwarding": "yes",
+          "streamlocalbindunlink": "no",
+          "fingerprinthash": "SHA256",
+          "exposeauthinfo": "no",
+          "debianbanner": "yes",
+          "pidfile": "/run/sshd.pid",
+          "modulifile": "/etc/ssh/moduli",
+          "xauthlocation": "/usr/bin/xauth",
+          "ciphers": "chacha20-poly1305@openssh.com,aes128-ctr,aes192-ctr,aes256-ctr,aes128-gcm@openssh.com,aes256-gcm@openssh.com",
+          "macs": "umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha1-etm@openssh.com,umac-64@openssh.com,umac-128@openssh.com,hmac-sha2-256,hmac-sha2-512,hmac-sha1",
+          "banner": "none",
+          "forcecommand": "none",
+          "chrootdirectory": "none",
+          "trustedusercakeys": "none",
+          "revokedkeys": "none",
+          "securitykeyprovider": "internal",
+          "authorizedprincipalsfile": "none",
+          "versionaddendum": "none",
+          "authorizedkeyscommand": "none",
+          "authorizedkeyscommanduser": "none",
+          "authorizedprincipalscommand": "none",
+          "authorizedprincipalscommanduser": "none",
+          "hostkeyagent": "none",
+          "kexalgorithms": "sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256",
+          "casignaturealgorithms": "ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256",
+          "hostbasedacceptedalgorithms": "ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256",
+          "hostkeyalgorithms": "ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256",
+          "pubkeyacceptedalgorithms": "ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,sk-ecdsa-sha2-nistp256-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256",
+          "loglevel": "INFO",
+          "syslogfacility": "AUTH",
+          "authorizedkeysfile": ".ssh/authorized_keys .ssh/authorized_keys2",
+          "hostkey": "/etc/ssh/ssh_host_rsa_key",
+          "acceptenv": "LANG",
+          "authenticationmethods": "any",
+          "channeltimeout": "none",
+          "subsystem": "sftp /usr/lib/openssh/sftp-server",
+          "maxstartups": "10:30:100",
+          "persourcemaxstartups": "none",
+          "persourcenetblocksize": "32:128",
+          "permittunnel": "no",
+          "ipqos": "lowdelay throughput",
+          "rekeylimit": "0 0",
+          "permitopen": "any",
+          "permitlisten": "any",
+          "permituserenvironment": "no",
+          "pubkeyauthoptions": "none"
+        },
+        "method": "sshd -T (effective)"
+      },
+      "source": [
+        "sshd -T",
+        "systemctl is-active ssh"
+      ],
+      "error": null,
+      "partial": [],
+      "collected_at": "2026-10-08T17:21:07+00:00",
+      "duration_ms": 31.2
+    },
+    "updates": {
+      "name": "updates",
+      "status": "OK",
+      "data": {
+        "upgradable": 24,
+        "security": 7,
+        "security_packages": [
+          "libarchive13t64",
+          "libfreetype6",
+          "libpng16-16t64",
+          "libsgutils2-1.46-2",
+          "sg3-utils-udev",
+          "sg3-utils",
+          "sudo"
+        ],
+        "package_lists_age_days": 0.1,
+        "unattended_installed": true,
+        "periodic_update_lists": "1",
+        "periodic_unattended": "1",
+        "reboot_required": false
+      },
+      "source": [
+        "apt list --upgradable",
+        "apt-config dump"
+      ],
+      "error": null,
+      "partial": [],
+      "collected_at": "2026-10-08T17:21:08+00:00",
+      "duration_ms": 435.5
+    },
+    "file_permissions": {
+      "name": "file_permissions",
+      "status": "OK",
+      "data": {
+        "files": {
+          "/etc/passwd": {
+            "mode": "0o644",
+            "owner": "root",
+            "group": "root"
+          },
+          "/etc/group": {
+            "mode": "0o644",
+            "owner": "root",
+            "group": "root"
+          },
+          "/etc/shadow": {
+            "mode": "0o640",
+            "owner": "root",
+            "group": "shadow"
+          },
+          "/etc/gshadow": {
+            "mode": "0o640",
+            "owner": "root",
+            "group": "shadow"
+          },
+          "/etc/sudoers": {
+            "mode": "0o440",
+            "owner": "root",
+            "group": "root"
+          }
+        }
+      },
+      "source": [
+        "/etc/passwd",
+        "/etc/group",
+        "/etc/shadow",
+        "/etc/gshadow",
+        "/etc/sudoers"
+      ],
+      "error": null,
+      "partial": [],
+      "collected_at": "2026-10-08T17:21:08+00:00",
+      "duration_ms": 0.4
+    },
+    "world_writable": {
+      "name": "world_writable",
+      "status": "OK",
+      "data": {
+        "roots": [
+          "/etc"
+        ],
+        "count": 0,
+        "items": []
+      },
+      "source": [
+        "walk /etc"
+      ],
+      "error": null,
+      "partial": [],
+      "collected_at": "2026-10-08T17:21:08+00:00",
+      "duration_ms": 16.5
+    },
+    "kernel": {
+      "name": "kernel",
+      "status": "OK",
+      "data": {
+        "aslr": "2",
+        "ip_forward": "0"
+      },
+      "source": [
+        "/proc/sys/kernel/randomize_va_space",
+        "/proc/sys/net/ipv4/ip_forward"
+      ],
+      "error": null,
+      "partial": [],
+      "collected_at": "2026-10-08T17:21:08+00:00",
+      "duration_ms": 0.3
+    }
+  }
+}
