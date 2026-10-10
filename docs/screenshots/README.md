@@ -17,3 +17,12 @@
 | w5-01..02 | Technical scan, score breakdown | 5 Scoring / 9 Results |
 | w5-03..04 | JSON report saved and re-rendered | 3 Architecture (reporting) |
 | w5-05 | Non-root: "Could not check" (UNKNOWN) | 6 Safety / robustness |
+| w6-01 | Transparent score explanation and default profile score (76/100) | 5 Scoring / 9 Results |
+| w6-02..03 | Default and strict profile results, showing how stricter policy changes the score and findings | 5 Scoring / 9 Results |
+| w6-04..05 | Scoring regression tests and full test suite: 51 tests passed | 5 Scoring / 8 Testing |
+| w6-06 | Week 6 files staged for Git commit | 8 Reproducibility |
+| w7-01..02 | Snapshot before hardening and firewall inactive before dry-run | 8 Testing methodology |
+| w7-03..04 | Firewall dry-run plan and proof that the firewall remained unchanged | 6 Safety / 7 Hardening |
+| w7-05 | Full test suite: 51 tests passed | 8 Testing / 10 Reliability |
+| w7-06..07 | Firewall hardening success and independent verification | 6 Safety / 7 Hardening |
+| w7-08 | Post-firewall scan: 76 → 84 and FIREWALL_INACTIVE removed | 9 Results / 8 Testing |
