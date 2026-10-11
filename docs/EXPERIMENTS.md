@@ -91,7 +91,7 @@ Next action:
 - **Pass/fail:** PASS (5/5 rules). Also automated: tests/test_rules.py checks all 17 rules positive + negative + no side effects on other rules.
 - **Interpretation:** Rules react only to their intended condition. Measurement note: grep -c counts lines, not findings - JSON output is the precise method.
 - **Next action:** Week 5 - full scan report (text + JSON).
-- **Evidence:** [01](screenshots/w4-01-rule-firewall-1-to-0.png), [02](screenshots/w4-02-rule-file-perms-1-to-0.png), [03](screenshots/w4-03-rule-aslr-2-to-0.png), [04](screenshots/w4-04-rule-too-many-admins-1-to-0.png), [05](screenshots/w4-05-rule-world-writable-1-to-0.png)
+- **Evidence:** [01](docs/screenshots/w4_01_Firewall_Insecure_Finding.jpeg), [02](docs/screenshots/w4_02_Firewall_Secure_Passed.jpeg), [03](docs/screenshots/w4_03_Sensitive_Permissions_Insecure.jpeg), [04](docs/screenshots/w4_04_Sensitive_Permissions_Restored_Passed.jpeg), [05](docs/screenshots/w4_05_ASLR_Disabled_Finding.jpeg), [06](docs/screenshots/w4_06_ASLR_Restored_Passed.jpeg), [07](docs/screenshots/w4_07_Too_Many_Admins_Finding.jpeg), [08](docs/screenshots/w4_08_Admins_Restored_Passed.jpeg), [09](docs/screenshots/w4_09_World_Writable_ETC_Finding.jpeg), [10](docs/screenshots/w4_10_World_Writable_ETC_Restored_Passed.jpeg)
 
 ## E05 - Rule engine and reporting (Week 5)
 - **Experiment ID:** E05

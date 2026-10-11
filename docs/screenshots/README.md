@@ -13,7 +13,7 @@
 | w1-05..06 | Diff: only timestamps/durations change | 8 Testing (stable vs volatile) |
 | w2-01..05 | Collectors tested independently | 4 Collectors |
 | w3-01..04 | Finding model: validation tests, JSON structure | 5 Rule model |
-| w4-01..05 | Rules: weakened -> 1, restored -> 0 | 8 Testing (positive/negative) |
+| w4-01..10 | Rules: weakened -> 1, restored -> 0 | 8 Testing (positive/negative) |
 | w5-01..02 | Technical scan, score breakdown | 5 Scoring / 9 Results |
 | w5-03..04 | JSON report saved and re-rendered | 3 Architecture (reporting) |
 | w5-05 | Non-root: "Could not check" (UNKNOWN) | 6 Safety / robustness |
