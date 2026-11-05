@@ -1,0 +1,49 @@
+20261105-173827-ad59-SSH_DISABLE_ROOT_LOGIN   applied_verified     SSH_ROOT_LOGIN
+20261105-174257-4c0c-FIX_FILE_PERMS           rolled_back          SENSITIVE_FILE_PERMS
+20261105-174306-f793-FIX_FILE_PERMS           applied_verified     SENSITIVE_FILE_PERMS
+20261105-175441-8f5d-FIREWALL_ENABLE          applied_verified     FIREWALL_INACTIVE
+20261105-175601-d5c5-SSH_DISABLE_ROOT_LOGIN   applied_verified     SSH_ROOT_LOGIN
+20261105-175924-7fa9-FIX_FILE_PERMS           rolled_back          SENSITIVE_FILE_PERMS
+20261105-175935-d17d-FIX_FILE_PERMS           applied_verified     SENSITIVE_FILE_PERMS
+
+Audit log (last 40):
+  2026-11-05T17:42:57+00:00  apply_failed             20261105-174257-4c0c-FIX_FILE_PERMS      srujana
+  2026-11-05T17:42:57+00:00  rollback_done            20261105-174257-4c0c-FIX_FILE_PERMS      srujana
+  2026-11-05T17:43:06+00:00  plan                     20261105-174306-f793-FIX_FILE_PERMS      srujana
+  2026-11-05T17:43:08+00:00  backup_created           20261105-174306-f793-FIX_FILE_PERMS      srujana
+  2026-11-05T17:43:08+00:00  action_applied           20261105-174306-f793-FIX_FILE_PERMS      srujana
+  2026-11-05T17:43:08+00:00  verified                 20261105-174306-f793-FIX_FILE_PERMS      srujana
+  2026-11-05T17:43:08+00:00  success                  20261105-174306-f793-FIX_FILE_PERMS      srujana
+  2026-11-05T17:44:09+00:00  scan                                                              srujana
+  2026-11-05T17:54:42+00:00  plan                     20261105-175441-8f5d-FIREWALL_ENABLE     srujana
+  2026-11-05T17:54:49+00:00  backup_created           20261105-175441-8f5d-FIREWALL_ENABLE     srujana
+  2026-11-05T17:54:50+00:00  action_applied           20261105-175441-8f5d-FIREWALL_ENABLE     srujana
+  2026-11-05T17:54:54+00:00  action_applied           20261105-175441-8f5d-FIREWALL_ENABLE     srujana
+  2026-11-05T17:54:55+00:00  verified                 20261105-175441-8f5d-FIREWALL_ENABLE     srujana
+  2026-11-05T17:54:55+00:00  success                  20261105-175441-8f5d-FIREWALL_ENABLE     srujana
+  2026-11-05T17:54:59+00:00  verify                                                            srujana
+  2026-11-05T17:55:08+00:00  verify                                                            srujana
+  2026-11-05T17:56:01+00:00  plan                     20261105-175601-d5c5-SSH_DISABLE_ROOT_LOGIN srujana
+  2026-11-05T17:56:01+00:00  backup_created           20261105-175601-d5c5-SSH_DISABLE_ROOT_LOGIN srujana
+  2026-11-05T17:56:01+00:00  action_applied           20261105-175601-d5c5-SSH_DISABLE_ROOT_LOGIN srujana
+  2026-11-05T17:56:01+00:00  action_applied           20261105-175601-d5c5-SSH_DISABLE_ROOT_LOGIN srujana
+  2026-11-05T17:56:02+00:00  action_applied           20261105-175601-d5c5-SSH_DISABLE_ROOT_LOGIN srujana
+  2026-11-05T17:56:02+00:00  verified                 20261105-175601-d5c5-SSH_DISABLE_ROOT_LOGIN srujana
+  2026-11-05T17:56:02+00:00  success                  20261105-175601-d5c5-SSH_DISABLE_ROOT_LOGIN srujana
+  2026-11-05T17:56:08+00:00  verify                                                            srujana
+  2026-11-05T17:56:13+00:00  verify                                                            srujana
+  2026-11-05T17:56:23+00:00  verify                                                            srujana
+  2026-11-05T17:56:33+00:00  verify                                                            srujana
+  2026-11-05T17:57:37+00:00  verify                                                            srujana
+  2026-11-05T17:57:49+00:00  verify                                                            srujana
+  2026-11-05T17:58:06+00:00  verify                                                            srujana
+  2026-11-05T17:59:24+00:00  plan                     20261105-175924-7fa9-FIX_FILE_PERMS      srujana
+  2026-11-05T17:59:24+00:00  backup_created           20261105-175924-7fa9-FIX_FILE_PERMS      srujana
+  2026-11-05T17:59:24+00:00  action_applied           20261105-175924-7fa9-FIX_FILE_PERMS      srujana
+  2026-11-05T17:59:24+00:00  verification_failed      20261105-175924-7fa9-FIX_FILE_PERMS      srujana
+  2026-11-05T17:59:24+00:00  rollback_done            20261105-175924-7fa9-FIX_FILE_PERMS      srujana
+  2026-11-05T17:59:35+00:00  plan                     20261105-175935-d17d-FIX_FILE_PERMS      srujana
+  2026-11-05T17:59:35+00:00  backup_created           20261105-175935-d17d-FIX_FILE_PERMS      srujana
+  2026-11-05T17:59:35+00:00  action_applied           20261105-175935-d17d-FIX_FILE_PERMS      srujana
+  2026-11-05T17:59:35+00:00  verified                 20261105-175935-d17d-FIX_FILE_PERMS      srujana
+  2026-11-05T17:59:35+00:00  success                  20261105-175935-d17d-FIX_FILE_PERMS      srujana

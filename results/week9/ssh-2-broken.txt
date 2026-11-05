@@ -1,0 +1,2 @@
+SSH_DISABLE_ROOT_LOGIN: NOT VERIFIED
+  effective permitrootlogin = yes (sshd -T)

@@ -1,0 +1,18 @@
+GrandmaShield Security Assessment
+----------------------------------
+Computer: grandmashield  (Ubuntu 24.04.5 LTS)
+Profile:  default    Scanned: 2026-11-05T18:00:42+00:00
+
+Overall score: 84/100  - Fair - a few things to look at
+
+[MEDIUM] Security updates are waiting to be installed
+  What we found:  10 security update(s) are not installed.
+  Why it matters: Security updates fix known weaknesses that attackers already know how to use.
+  What to do:     Install updates (Software Updater, or 'sudo apt update && sudo apt upgrade').
+
+[MEDIUM] SSH accepts password logins
+  What we found:  The SSH server lets people log in with just a password.
+  Why it matters: Passwords can be guessed or reused from other sites. SSH keys are much harder to steal or guess.
+  What to do:     Ask a technical helper to set up SSH keys, then turn off password logins. GrandmaShield does not change this automatically, because doing it before keys are set up would lock you out.
+
+2 finding(s) require attention.

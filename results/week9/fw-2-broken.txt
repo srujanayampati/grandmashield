@@ -1,0 +1,4 @@
+FIREWALL_ENABLE: NOT VERIFIED
+  ufw active = False
+  default incoming = None
+  SSH port 22 allowed = False

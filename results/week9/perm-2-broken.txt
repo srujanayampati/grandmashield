@@ -1,0 +1,7 @@
+FIX_FILE_PERMS: NOT VERIFIED
+  /etc/passwd: 0o644 root:root
+  /etc/group: 0o644 root:root
+  /etc/shadow: 0o644 root:shadow
+  /etc/gshadow: 0o640 root:shadow
+  /etc/sudoers: 0o440 root:root
+  still unsafe: /etc/shadow

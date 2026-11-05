@@ -1,0 +1,28 @@
+Remediation: FIREWALL_ENABLE - Enable the ufw firewall
+Fixes rule:  FIREWALL_INACTIVE
+What it does: Allow the SSH port (if SSH is running), then enable ufw with its default deny-incoming policy.
+
+Preconditions:
+  [OK] running as root
+  [OK] ufw is installed
+  [OK] firewall currently inactive
+
+Would change (in this order):
+  1. run: ufw allow 22/tcp   (keep SSH reachable BEFORE enabling - prevents lock-out)
+      undo: ufw delete allow 22/tcp
+  2. run: ufw --force enable
+      undo: ufw disable
+
+Backup: command effects recorded with their undo commands in /var/lib/grandmashield/backups/20261105-175441-8f5d-FIREWALL_ENABLE
+Verification: re-read 'ufw status verbose': active, SSH port allowed
+Rollback: automatic on failure, or: grandmashield rollback 20261105-175441-8f5d-FIREWALL_ENABLE
+
+
+Apply this change? Type 'yes' to continue: 
+Result: SUCCESS   (change id: 20261105-175441-8f5d-FIREWALL_ENABLE)
+  VERIFIED:
+    ufw active = True
+    default incoming = deny
+    SSH port 22 allowed = True
+
+To undo later: sudo grandmashield rollback 20261105-175441-8f5d-FIREWALL_ENABLE
