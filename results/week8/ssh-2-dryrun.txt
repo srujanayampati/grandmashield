@@ -1,0 +1,24 @@
+Remediation: SSH_DISABLE_ROOT_LOGIN - Disable direct SSH root login
+Fixes rule:  SSH_ROOT_LOGIN
+What it does: Add a drop-in file that sets PermitRootLogin no, validate with sshd -t, then reload SSH. Existing sessions are not interrupted.
+
+Preconditions:
+  [OK] running as root
+  [OK] sshd is installed
+  [OK] sshd_config includes sshd_config.d/*.conf
+  [OK] current sshd configuration is valid
+  [OK] non-root admin account(s) exist: srujana
+
+Would change (in this order):
+  1. write /etc/ssh/sshd_config.d/00-grandmashield.conf (mode 0o644):
+      | # Managed by GrandmaShield - remove this file (or run 'grandmashield rollback') to undo.
+      | PermitRootLogin no
+  2. run: sshd -t   (validate new configuration)
+  3. run: systemctl try-reload-or-restart ssh.service   (apply to running SSH server)
+
+Backup: /etc/ssh/sshd_config.d/00-grandmashield.conf copied/recorded in /var/lib/grandmashield/backups/20261105-173608-8ba1-SSH_DISABLE_ROOT_LOGIN
+Verification: 'sshd -T' must report permitrootlogin no
+Rollback: automatic on failure, or: grandmashield rollback 20261105-173608-8ba1-SSH_DISABLE_ROOT_LOGIN
+Note: sshd -T reports the configuration on disk that the reloaded daemon uses.
+
+DRY RUN - nothing was changed.

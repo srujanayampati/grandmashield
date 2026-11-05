@@ -1,0 +1,26 @@
+Remediation: FIX_FILE_PERMS - Restore safe permissions
+Fixes rule:  SENSITIVE_FILE_PERMS
+What it does: Reset mode/owner of flagged files to Ubuntu defaults.
+
+Preconditions:
+  [OK] running as root
+  [OK] files needing repair: /etc/shadow
+
+Would change (in this order):
+  1. set permissions of /etc/shadow to 0o640, owner root:shadow
+
+Backup: /etc/shadow copied/recorded in /var/lib/grandmashield/backups/20261105-174306-f793-FIX_FILE_PERMS
+Verification: stat() each file and re-run the SENSITIVE_FILE_PERMS rule
+Rollback: automatic on failure, or: grandmashield rollback 20261105-174306-f793-FIX_FILE_PERMS
+
+
+Apply this change? Type 'yes' to continue: 
+Result: SUCCESS   (change id: 20261105-174306-f793-FIX_FILE_PERMS)
+  VERIFIED:
+    /etc/passwd: 0o644 root:root
+    /etc/group: 0o644 root:root
+    /etc/shadow: 0o640 root:shadow
+    /etc/gshadow: 0o640 root:shadow
+    /etc/sudoers: 0o440 root:root
+
+To undo later: sudo grandmashield rollback 20261105-174306-f793-FIX_FILE_PERMS

@@ -1,0 +1,30 @@
+GrandmaShield Security Assessment
+----------------------------------
+Computer: grandmashield  (Ubuntu 24.04.5 LTS)
+Profile:  default    Scanned: 2026-11-05T17:41:23+00:00
+
+Overall score: 61/100  - Needs attention
+
+[HIGH] Sensitive system files have unsafe permissions
+  What we found:  1 sensitive file(s) have unsafe permissions: /etc/shadow.
+  Why it matters: Files like /etc/shadow hold password hashes. If ordinary users can read or change them, passwords can be cracked or accounts taken over.
+  What to do:     Restore the standard permissions. GrandmaShield can do this and undo it if needed.
+  Automatic fix available: grandmashield harden SENSITIVE_FILE_PERMS --dry-run
+
+[MEDIUM] Firewall is not active
+  What we found:  The firewall is switched off.
+  Why it matters: Without a firewall, any program that opens a network port can be reached by other computers on the same network.
+  What to do:     Turn on the firewall. GrandmaShield can do this safely and keeps SSH access open.
+  Automatic fix available: grandmashield harden FIREWALL_INACTIVE --dry-run
+
+[MEDIUM] Security updates are waiting to be installed
+  What we found:  10 security update(s) are not installed.
+  Why it matters: Security updates fix known weaknesses that attackers already know how to use.
+  What to do:     Install updates (Software Updater, or 'sudo apt update && sudo apt upgrade').
+
+[MEDIUM] SSH accepts password logins
+  What we found:  The SSH server lets people log in with just a password.
+  Why it matters: Passwords can be guessed or reused from other sites. SSH keys are much harder to steal or guess.
+  What to do:     Ask a technical helper to set up SSH keys, then turn off password logins. GrandmaShield does not change this automatically, because doing it before keys are set up would lock you out.
+
+4 finding(s) require attention.

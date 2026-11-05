@@ -1,0 +1,30 @@
+GrandmaShield Security Assessment
+----------------------------------
+Computer: grandmashield  (Ubuntu 24.04.5 LTS)
+Profile:  default    Scanned: 2026-11-05T17:36:02+00:00
+
+Overall score: 61/100  - Needs attention
+
+[HIGH] SSH allows direct root login with a password
+  What we found:  SSH is configured with 'PermitRootLogin yes'.
+  Why it matters: Attackers on the internet constantly try to guess the root password over SSH. If root can log in directly, one guessed password gives full control.
+  What to do:     Block direct root login over SSH; log in as a normal user and use sudo.
+  Automatic fix available: grandmashield harden SSH_ROOT_LOGIN --dry-run
+
+[MEDIUM] Firewall is not active
+  What we found:  The firewall is switched off.
+  Why it matters: Without a firewall, any program that opens a network port can be reached by other computers on the same network.
+  What to do:     Turn on the firewall. GrandmaShield can do this safely and keeps SSH access open.
+  Automatic fix available: grandmashield harden FIREWALL_INACTIVE --dry-run
+
+[MEDIUM] Security updates are waiting to be installed
+  What we found:  10 security update(s) are not installed.
+  Why it matters: Security updates fix known weaknesses that attackers already know how to use.
+  What to do:     Install updates (Software Updater, or 'sudo apt update && sudo apt upgrade').
+
+[MEDIUM] SSH accepts password logins
+  What we found:  The SSH server lets people log in with just a password.
+  Why it matters: Passwords can be guessed or reused from other sites. SSH keys are much harder to steal or guess.
+  What to do:     Ask a technical helper to set up SSH keys, then turn off password logins. GrandmaShield does not change this automatically, because doing it before keys are set up would lock you out.
+
+4 finding(s) require attention.
