@@ -36,7 +36,8 @@ Overall score: 76/100  - Fair - a few things to look at
 | 6 | Transparent scoring | Done | [E06](docs/EXPERIMENTS.md) |
 | 7 | Dry-run, firewall remediation | Done | [E07](docs/EXPERIMENTS.md) |
 | 8 | SSH + file-permission remediations | Done | [E08](docs/EXPERIMENTS.md) |
-| 9-10 | Verification, rollback | Next | |
+| 9 | Verification | Done | [E09](docs/EXPERIMENTS.md) |
+| 10 | Backup, rollback, failure handling | Next | |
 | 11-14 | Profiles, explanations, robustness, CLI | Planned | |
 | 15-18 | Measurements, evaluation, release | Planned | |
 
