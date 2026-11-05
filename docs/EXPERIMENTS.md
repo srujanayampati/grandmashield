@@ -144,6 +144,26 @@ Next action:
 - **Next action:** Week 8 - implement/test additional safe remediations while preserving dry-run, verification, backup and rollback behavior.
 - **Evidence:** [01](screenshots/w7-02-firewall-before-dry-run.png), [02](screenshots/w7-03-firewall-dry-run.png), [03](screenshots/w7-04-firewall-unchanged-after-dry-run.png), [04](screenshots/w7-05-full-test-suite.png), [05](screenshots/w7-06-firewall-hardening-success.png), [06](screenshots/w7-07-firewall-independent-verification.png), [07](screenshots/w7-08-after-firewall-scan.png)
 
+## E08 - First safe remediations: SSH root login and file permissions (Week 8)
+- **Experiment ID:** E08
+- **Date:** 2026-11-05
+- **VM / OS:** VirtualBox 7.2.20, Ubuntu Server 24.04.5 LTS, 2 vCPU, 3 GB RAM
+- **Snapshot:** S8-before-remediations
+- **Security state:** S0 (score 76/100, firewall inactive on this VM) temporarily weakened with S2-ssh-weak, then with /etc/shadow mode 644
+- **Hypothesis:** Two further remediations (SSH_DISABLE_ROOT_LOGIN, FIX_FILE_PERMS) work end to end: finding -> dry-run (no change) -> apply -> independent verification -> finding disappears; an injected failure during apply is rolled back automatically; SSH access is preserved.
+- **Change made:** `sudo ./scripts/lab_state.sh S2-ssh-weak` (PermitRootLogin yes in 10-lab-weak.conf); `sudo chmod 644 /etc/shadow`
+- **Command/configuration:** `sudo grandmashield scan`; `sudo grandmashield harden SSH_ROOT_LOGIN [--apply]`; `sudo sshd -T | grep permitrootlogin`; `sudo grandmashield harden SENSITIVE_FILE_PERMS [--apply] [--simulate-failure apply]`; `ls -l /etc/shadow`; `sudo grandmashield history`; outputs saved in `results/week8/`
+- **Expected result:** each weakness adds one HIGH finding (-15); dry-run leaves the system unchanged; apply returns SUCCESS + VERIFIED; score returns to 76; simulated failure returns ROLLED_BACK with the original state restored.
+- **Observed result:**
+  - SSH: weakened scan 61/100 with [HIGH] SSH_ROOT_LOGIN. Dry-run: 5/5 preconditions OK (incl. non-root admin srujana), plan = write `00-grandmashield.conf` (PermitRootLogin no) -> `sshd -t` -> reload; afterwards `sshd -T` still showed `permitrootlogin yes`. Apply: SUCCESS, VERIFIED `effective permitrootlogin = no (sshd -T)`; independent `sshd -T` = `no`; scan back to 76/100; a new SSH login from Windows succeeded (no lock-out).
+  - File permissions: weakened scan 61/100 with [HIGH] SENSITIVE_FILE_PERMS (/etc/shadow). Dry-run planned `chmod 0640, root:shadow`; file still `-rw-r--r--` afterwards. Simulated failure (`--simulate-failure apply`): ROLLED_BACK, "undo set_perms /etc/shadow: restored", file back to `-rw-r--r--`. Real apply: SUCCESS, VERIFIED (passwd 644, group 644, shadow 640, gshadow 640, sudoers 440); file `-rw-r-----`; scan back to 76/100.
+  - History: SSH_DISABLE_ROOT_LOGIN applied_verified; FIX_FILE_PERMS rolled_back (simulation); FIX_FILE_PERMS applied_verified.
+- **Measurements:** Score 76 -> 61 -> 76 for each remediation (HIGH = -15). 2/2 remediations SUCCESS + VERIFIED; 1/1 injected failure rolled back and restored.
+- **Pass/fail:** PASS
+- **Interpretation:** Together with the firewall (E07), three remediations now work from finding -> dry-run -> apply -> verify. The 00- prefix makes the GrandmaShield drop-in win over later files because sshd uses the first value read. Only the intended configuration changes; a failure mid-apply leaves no partial change.
+- **Next action:** Week 9 - verification: VERIFIED / NOT VERIFIED against intentionally broken states.
+- **Evidence:** [01](screenshots/w8-01-ssh-weak-scan-61.png), [02](screenshots/w8-02-ssh-dry-run.png), [03](screenshots/w8-03-ssh-unchanged-after-dry-run.png), [04](screenshots/w8-04-ssh-apply-success-verified.png), [05](screenshots/w8-05-ssh-login-still-works.png), [06](screenshots/w8-06-perm-weak-scan-61.png), [07](screenshots/w8-07-perm-dry-run.png), [08](screenshots/w8-08-perm-simulated-failure-rolled-back.png), [09](screenshots/w8-09-perm-apply-success-verified.png), [10](screenshots/w8-10-scan-after-both-fixes-76.png), [11](screenshots/w8-11-history.png)
+
 ## Final evaluation table (Week 17) - fill from results/evaluation.csv
 
 | State | Expected | TP | FN | FP | Score before | Remediations | Score after | Notes |

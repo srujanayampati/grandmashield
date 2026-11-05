@@ -34,7 +34,9 @@ Overall score: 76/100  - Fair - a few things to look at
 | 4 | Rules (positive/negative tests) | Done | [E04](docs/EXPERIMENTS.md) |
 | 5 | Rule engine and reporting | Done | [E05](docs/EXPERIMENTS.md) |
 | 6 | Transparent scoring | Done | [E06](docs/EXPERIMENTS.md) |
-| 7-10 | Dry-run, remediation, verification, rollback | Next | |
+| 7 | Dry-run, firewall remediation | Done | [E07](docs/EXPERIMENTS.md) |
+| 8 | SSH + file-permission remediations | Done | [E08](docs/EXPERIMENTS.md) |
+| 9-10 | Verification, rollback | Next | |
 | 11-14 | Profiles, explanations, robustness, CLI | Planned | |
 | 15-18 | Measurements, evaluation, release | Planned | |
 
