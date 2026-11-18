@@ -1,0 +1,19 @@
+[on ] FIREWALL_INACTIVE          MEDIUM   network      Firewall is not active  [auto-fix: FIREWALL_ENABLE]
+[on ] FIREWALL_DEFAULT_ALLOW     MEDIUM   network      Firewall allows all incoming traffic by default
+[on ] SSH_ROOT_LOGIN             HIGH     ssh          SSH allows direct root login with a password  [auto-fix: SSH_DISABLE_ROOT_LOGIN]
+[off] SSH_PASSWORD_AUTH          MEDIUM   ssh          SSH accepts password logins
+[on ] SSH_EMPTY_PASSWORDS        CRITICAL ssh          SSH permits empty passwords
+[on ] EMPTY_PASSWORD_ACCOUNT     CRITICAL accounts     Account with no password
+[on ] EXTRA_UID0                 CRITICAL accounts     Additional account with root powers (UID 0)
+[on ] TOO_MANY_ADMINS            LOW      accounts     More administrator accounts than expected
+[on ] SUDO_NOPASSWD              MEDIUM   accounts     sudo allowed without a password
+[on ] SENSITIVE_FILE_PERMS       HIGH     permissions  Sensitive system files have unsafe permissions  [auto-fix: FIX_FILE_PERMS]
+[on ] WORLD_WRITABLE_ETC         MEDIUM   permissions  World-writable files in /etc
+[on ] RISKY_SERVICE              HIGH     services     Outdated / insecure network service running
+[on ] EXPOSED_PORTS              LOW      network      Services reachable from the network
+[on ] SECURITY_UPDATES_PENDING   MEDIUM   updates      Security updates are waiting to be installed
+[on ] AUTO_UPDATES_DISABLED      LOW      updates      Automatic security updates are off  [auto-fix: AUTO_UPDATES_ENABLE]
+[on ] REBOOT_REQUIRED            LOW      updates      Restart needed to finish updates
+[on ] ASLR_DISABLED              MEDIUM   kernel       Memory protection (ASLR) is weakened
+
+16/17 rules enabled in profile 'grandma'.

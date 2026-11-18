@@ -1,0 +1,30 @@
+GrandmaShield Security Assessment
+----------------------------------
+Computer: grandmashield-lab-01  (Ubuntu 24.04.5 LTS)
+Profile:  strict    Scanned: 2026-11-18T13:12:44+00:00
+Note: not running as root - some checks could not be completed. Run with sudo for full results.
+
+Overall score: 69/100  - Needs attention
+  (incomplete: 3 check(s) could not be evaluated)
+
+[HIGH] SSH accepts password logins
+  What we found:  The SSH server lets people log in with just a password.
+  Why it matters: Passwords can be guessed or reused from other sites. SSH keys are much harder to steal or guess.
+  What to do:     Ask a technical helper to set up SSH keys, then turn off password logins. GrandmaShield does not change this automatically, because doing it before keys are set up would lock you out.
+
+[MEDIUM] Services reachable from the network
+  What we found:  1 program(s) accept connections from other computers: ? (udp/68).
+  Why it matters: Each program that listens on the network is a possible way in. Programs you don't use should not be listening.
+  What to do:     Check whether you need each listed program; uninstall or restrict the ones you don't.
+
+[MEDIUM] Security updates are waiting to be installed
+  What we found:  1 security update(s) are not installed.
+  Why it matters: Security updates fix known weaknesses that attackers already know how to use.
+  What to do:     Install updates (Software Updater, or 'sudo apt update && sudo apt upgrade').
+
+Could not check (3):
+  ? FIREWALL_DEFAULT_ALLOW: default incoming policy not visible (run as root)
+  ? EMPTY_PASSWORD_ACCOUNT: /etc/shadow not readable - run with sudo
+  ? SUDO_NOPASSWD: sudoers files not readable - run with sudo
+
+3 finding(s) require attention, 3 check(s) unknown.

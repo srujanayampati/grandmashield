@@ -1,0 +1,13 @@
+test_rollback_detects_wrong_permissions (tests.test_hardening.HardeningEngineTests.test_rollback_detects_wrong_permissions)
+Rollback verification must detect incorrect file permissions. ... ok
+test_backup_failure_aborts_without_changes (tests.test_hardening.HardeningEngineTests.test_backup_failure_aborts_without_changes)
+A failed backup must prevent all remediation changes. ... ok
+test_partial_action_failure_restores_original (tests.test_hardening.HardeningEngineTests.test_partial_action_failure_restores_original)
+A partially completed action must be rolled back. ... ok
+test_command_failure_before_execution_skips_undo (tests.test_hardening.HardeningEngineTests.test_command_failure_before_execution_skips_undo)
+Do not run an undo command if execution never started. ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.061s
+
+OK
