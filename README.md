@@ -37,8 +37,9 @@ Overall score: 76/100  - Fair - a few things to look at
 | 7 | Dry-run, firewall remediation | Done | [E07](docs/EXPERIMENTS.md) |
 | 8 | SSH + file-permission remediations | Done | [E08](docs/EXPERIMENTS.md) |
 | 9 | Verification | Done | [E09](docs/EXPERIMENTS.md) |
-| 10 | Backup, rollback, failure handling | Next | |
-| 11-14 | Profiles, explanations, robustness, CLI | Planned | |
+| 10 | Backup, rollback, failure handling | Done | [Week 10](docs/week10-backup-rollback.md) |
+| 11 | Configurable rule profiles | Done | [Week 11](docs/week11-configurable-profiles.md) |
+| 12-14 | Explanations, robustness, CLI | Planned | |
 | 15-18 | Measurements, evaluation, release | Planned | |
 
 Evidence screenshots: [docs/screenshots](docs/screenshots/)
@@ -106,6 +107,18 @@ Deliberately **not** automated: SSH password authentication (it would lock out u
 ## Profiles
 
 `profiles/default.json`, `profiles/strict.json` (server) and `profiles/grandma.json` (home user). A profile can enable or disable rules, set thresholds, override severities and change penalties. Unknown keys are rejected, so a profile cannot switch off backups, confirmation or verification.
+
+### Using profiles
+
+```bash
+python3 -m grandmashield rules --profile default
+python3 -m grandmashield rules --profile grandma
+python3 -m grandmashield scan --profile strict
+```
+
+See [Week 11 — Configurable Rule Profiles](docs/week11-configurable-profiles.md)
+for profile comparisons, threshold testing, invalid configuration
+handling, and automated test results.
 
 ## Tests and experiments
 
