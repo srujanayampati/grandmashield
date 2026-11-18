@@ -39,7 +39,8 @@ Overall score: 76/100  - Fair - a few things to look at
 | 9 | Verification | Done | [E09](docs/EXPERIMENTS.md) |
 | 10 | Backup, rollback, failure handling | Done | [E10](docs/EXPERIMENTS.md#e10---backup-rollback-and-failure-handling-week-10) |
 | 11 | Configurable rule profiles | Done | [E11](docs/EXPERIMENTS.md#e11---configurable-rule-profiles-week-11) |
-| 12-14 | Explanations, robustness, CLI | Planned | |
+| 12-13 | Explanations, robustness, CLI | Done | [E12-E13](docs/EXPERIMENTS.md) |
+| 14 | CLI | Planned | |
 | 15-18 | Measurements, evaluation, release | Planned | |
 
 Evidence screenshots: [docs/screenshots](docs/screenshots/)
