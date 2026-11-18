@@ -37,8 +37,8 @@ Overall score: 76/100  - Fair - a few things to look at
 | 7 | Dry-run, firewall remediation | Done | [E07](docs/EXPERIMENTS.md) |
 | 8 | SSH + file-permission remediations | Done | [E08](docs/EXPERIMENTS.md) |
 | 9 | Verification | Done | [E09](docs/EXPERIMENTS.md) |
-| 10 | Backup, rollback, failure handling | Done | [Week 10](docs/week10-backup-rollback.md) |
-| 11 | Configurable rule profiles | Done | [Week 11](docs/week11-configurable-profiles.md) |
+| 10 | Backup, rollback, failure handling | Done | [E10](docs/week10-backup-rollback.md) |
+| 11 | Configurable rule profiles | Done | [E11](docs/week11-configurable-profiles.md) |
 | 12-14 | Explanations, robustness, CLI | Planned | |
 | 15-18 | Measurements, evaluation, release | Planned | |
 
