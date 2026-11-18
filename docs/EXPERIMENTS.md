@@ -178,6 +178,42 @@ Next action:
 - **Next action:** Week 10 - backup, rollback and failure handling: manual rollback of applied changes and documentation of where rollback is incomplete.
 - **Evidence:** [01](https://github.com/srujanayampati/grandmashield/blob/main/docs/screenshots/w9-01-ssh-verified-then-not-verified.png), [02](https://github.com/srujanayampati/grandmashield/blob/main/docs/screenshots/w9-02-perm-not-verified-then-verified.png), [03](https://github.com/srujanayampati/grandmashield/blob/main/docs/screenshots/w9-03-firewall-not-verified-then-verified.png), [04](https://github.com/srujanayampati/grandmashield/blob/main/docs/screenshots/w9-04-failed-verification-auto-rollback.png), [05](https://github.com/srujanayampati/grandmashield/blob/main/docs/screenshots/w9-05-audit-log.png), [06](https://github.com/srujanayampati/grandmashield/blob/main/docs/screenshots/w9-06-final-scan.png)
 
+## E10 - Backup, rollback and failure handling (Week 10)
+
+- **Experiment ID:** E10
+- **Date:** November 2026 (exact experiment date not recorded)
+- **VM / OS:** VirtualBox 7.2.20, Ubuntu Server 24.04.5 LTS, 2 vCPU, 3 GB RAM
+- **Snapshot:** Not recorded
+- **Security state:** Controlled test environment using temporary files and mocked commands; no live firewall or SSH configuration changes.
+- **Hypothesis:** GrandmaShield should create backups before remediation, restore original file contents and permissions during rollback, safely handle partially completed actions, and prevent unnecessary undo operations when commands never started.
+- **Change made:** Improved rollback verification, backup failure handling, partial-action rollback and command execution failure handling. Added four automated regression tests.
+- **Command/configuration:** `python3 -m unittest discover -s tests -q`; tested rollback verification, backup failure handling, partial file-action failure and command failure before execution.
+- **Expected result:** Rollback restores original file contents and permissions. Backup failures abort remediation before any changes occur. Partially completed file actions are rolled back automatically. Commands that definitely never started are excluded from automatic undo.
+- **Observed result:** Rollback verification was improved to check restored file contents and permissions. Backup failures correctly aborted remediation. Partially completed file actions were included in automatic rollback. Commands known not to have started were excluded from automatic undo. Audit logs recorded failures and rollback outcomes.
+- **Measurements:** Four additional automated tests. Complete test suite: 55 tests passed.
+- **Pass/fail:** PASS (automated tests).
+- **Interpretation:** GrandmaShield's remediation process handles several important failure scenarios without leaving unintended file changes. Backup creation, rollback verification and failure handling improve the safety of automated remediation. Known limitation: a crash before automatic rollback completes may leave an attempted-action count that includes a command that never started. Crash-interruption recovery and real firewall command rollback have not been fully validated.
+- **Next action:** Week 11 - verify configurable rule profiles and policy thresholds.
+- **Evidence:** [01](screenshots/w10-01-backup-manifest.png), [02](screenshots/w10-02-rollback-permissions-test-failed.png), [03](screenshots/w10-03-rollback-verification-fix.png), [04](screenshots/w10-04-rollback-permissions-test-passed.png), [05](screenshots/w10-05-full-test-suite.png), [06](screenshots/w10-06-backup-failure-handling.png), [07](screenshots/w10-07-partial-action-failure-before-fix.png), [08](screenshots/w10-08-partial-action-rollback-after-fix.png), [09](screenshots/w10-09-full-test-suite-after-fixes.png), [10](screenshots/w10-10-command-rollback-before-fix.png), [11](screenshots/w10-11-command-rollback-after-fix.png), [12](screenshots/w10-12-missing-executable-detection.png), [13](screenshots/w10-13-uncertain-command-rollback.png), [14](screenshots/w10-14-final-test-suite.png), [15](screenshots/w10-15-rollback-audit-evidence.png)
+
+## E11 - Configurable rule profiles (Week 11)
+
+- **Experiment ID:** E11
+- **Date:** 2026-11-18
+- **VM / OS:** VirtualBox 7.2.20, Ubuntu Server 24.04.5 LTS, 2 vCPU, 3 GB RAM
+- **Snapshot:** Not recorded
+- **Security state:** Existing Ubuntu VM security configuration; profile scans performed without root privileges. Threshold testing used simulated administrator accounts.
+- **Hypothesis:** Different security profiles should enable different rules and produce different security assessments without modifying the rule engine. Changing a configured threshold should change the corresponding rule outcome, while invalid configurations should be rejected.
+- **Change made:** Verified default, grandma and strict profiles. Tested configurable administrator thresholds using simulated observations. Verified invalid configuration rejection and added three integration tests.
+- **Command/configuration:** `python3 -m grandmashield rules --profile default`; `python3 -m grandmashield rules --profile grandma`; `python3 -m grandmashield scan --profile default`; `python3 -m grandmashield scan --profile strict`; `python3 -m unittest discover -s tests -q`.
+- **Expected result:** The default profile enables all 17 rules. The grandma profile disables SSH_PASSWORD_AUTH. Strict policy settings produce different findings and scoring. Changing the administrator threshold changes the TOO_MANY_ADMINS result. Invalid configurations are rejected.
+- **Observed result:** Default enabled 17/17 rules. Grandma enabled 16/17 rules, disabling SSH_PASSWORD_AUTH. Default scan scored 84/100 with two findings. Strict scan scored 69/100 with three findings. Five simulated administrator accounts produced FAIL when max_admins=2 and PASS when max_admins=100. Unknown configuration keys, unknown rule IDs and invalid threshold types were rejected.
+- **Measurements:** Default score 84/100; strict score 69/100. Threshold outcomes: FAIL at 2, PASS at 100. Three additional integration tests. Complete test suite: 58 tests passed. Three checks were UNKNOWN in non-root scans.
+- **Pass/fail:** PASS
+- **Interpretation:** GrandmaShield supports multiple security policies using configuration rather than changes to the security rules. Profiles control rule selection, thresholds, severities and scoring penalties. The same engine produces different assessments under different policies. Configuration validation prevents unsupported settings from being silently accepted. Non-root scans explicitly report checks that cannot be completed.
+- **Next action:** None within the Week 10–11 scope.
+- **Evidence:** [01](screenshots/w11-01-profile-configurations.png), [02](screenshots/w11-02-default-profile-rules.png), [03](screenshots/w11-03-grandma-profile-rules.png), [04](screenshots/w11-04-threshold-configuration-test.png), [05](screenshots/w11-05-invalid-configuration-rejection.png), [06](screenshots/w11-06-final-test-suite.png), [07](screenshots/w11-07-two-profile-scan-comparison.png)
+
 ## Final evaluation table (Week 17) - fill from results/evaluation.csv
 
 | State | Expected | TP | FN | FP | Score before | Remediations | Score after | Notes |
