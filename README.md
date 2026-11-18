@@ -37,8 +37,8 @@ Overall score: 76/100  - Fair - a few things to look at
 | 7 | Dry-run, firewall remediation | Done | [E07](docs/EXPERIMENTS.md) |
 | 8 | SSH + file-permission remediations | Done | [E08](docs/EXPERIMENTS.md) |
 | 9 | Verification | Done | [E09](docs/EXPERIMENTS.md) |
-| 10 | Backup, rollback, failure handling | Done | [E10](docs/week10-backup-rollback.md) |
-| 11 | Configurable rule profiles | Done | [E11](docs/week11-configurable-profiles.md) |
+| 10 | Backup, rollback, failure handling | Done | [E10](docs/EXPERIMENTS.md#e10---backup-rollback-and-failure-handling-week-10) |
+| 11 | Configurable rule profiles | Done | [E11](docs/EXPERIMENTS.md#e11---configurable-rule-profiles-week-11) |
 | 12-14 | Explanations, robustness, CLI | Planned | |
 | 15-18 | Measurements, evaluation, release | Planned | |
 
@@ -116,7 +116,7 @@ python3 -m grandmashield rules --profile grandma
 python3 -m grandmashield scan --profile strict
 ```
 
-See [Week 11 — Configurable Rule Profiles](docs/week11-configurable-profiles.md)
+See [E11 — Configurable Rule Profiles](docs/EXPERIMENTS.md#e11---configurable-rule-profiles-week-11)
 for profile comparisons, threshold testing, invalid configuration
 handling, and automated test results.
 
