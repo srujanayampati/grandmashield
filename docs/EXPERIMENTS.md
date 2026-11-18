@@ -1,7 +1,5 @@
 # Experiment notebook
 
-Copy the template for every experiment. Keep entries short but complete.
-
 ```
 Experiment ID:
 Date:
@@ -214,6 +212,54 @@ Next action:
 - **Next action:** None within the Week 10–11 scope.
 - **Evidence:** [01](screenshots/w11-01-profile-configurations.png), [02](screenshots/w11-02-default-profile-rules.png), [03](screenshots/w11-03-grandma-profile-rules.png), [04](screenshots/w11-04-threshold-configuration-test.png), [05](screenshots/w11-05-invalid-configuration-rejection.png), [06](screenshots/w11-06-final-test-suite.png), [07](screenshots/w11-07-two-profile-scan-comparison.png)
 
+
+
+## E12 - Plain-language security findings (Week 12)
+
+- **Experiment ID:** E12
+- **Date:** 2026-11-18
+- **VM / OS:** VirtualBox 7.2.20, Ubuntu Server 24.04.5 LTS, 2 vCPU, 3 GB RAM
+- **Snapshot:** Not recorded
+- **Security state:** Existing Ubuntu VM configuration; scans were run without root privileges. No remediation or system configuration changes were made during this experiment.
+- **Hypothesis:** Security findings can be explained in language that a non-technical user can understand while retaining the underlying technical evidence and recommendations for technical review.
+- **Change made:** Revised the user-facing titles, explanations ("why") and suggested actions ("do") for all 17 GrandmaShield rules. Kept the technical evidence and remediation information available in the report. Updated the CLI test expectation for the revised firewall wording.
+- **Command/configuration:** `./grandmashield-run scan --profile grandma`; `./grandmashield-run scan --profile grandma --technical`; `./grandmashield-run rules`; `python3 -m unittest discover -s tests -t . -v`.
+- **Expected result:** All enabled rules should have clear user-facing explanations and suggested actions. Plain-language and technical reports should both render. Checks that cannot be evaluated should be labelled UNKNOWN rather than treated as secure.
+- **Observed result:** The rule listing showed 17/17 rules enabled in the `default` profile. The `grandma` profile scan produced a score of 100/100 and no findings requiring attention, but explicitly reported 4 UNKNOWN checks: `FIREWALL_DEFAULT_ALLOW`, `EMPTY_PASSWORD_ACCOUNT`, `SUDO_NOPASSWD` and `SECURITY_UPDATES_PENDING`. The technical report retained the score breakdown and list of passed checks. Both reports displayed the limitation that the scan was run without root privileges.
+- **Measurements:** All 17 rules had non-empty `why`, `do` and `recommendation` fields. The saved outputs were `results/week12/plain-language-scan.txt`, `results/week12/technical-scan.txt` and `results/week12/rule-status.txt`. The complete test suite at this stage contained 72 tests (the Week 13 full-suite run also covers the final combined codebase).
+- **Pass/fail:** PASS for implementation and report-generation checks. **Independent non-technical tester validation is pending**, so the user-understanding checkpoint is not yet signed off.
+- **Interpretation:** The reports distinguish between findings that require attention and checks that could not be evaluated. The 100/100 score must not be interpreted as proof that every security check passed because four checks were UNKNOWN. The wording changes improve accessibility, but actual comprehension still needs to be checked with an independent non-technical tester.
+- **Next action:** Ask a person unfamiliar with Linux to review at least 10 findings without first explaining them. Ask what the problem is and what action they would take; record their own words, whether they understood, and any wording changes in the non-expert explanation table below.
+- **Evidence:** `results/week12/plain-language-scan.txt`; `results/week12/technical-scan.txt`; `results/week12/rule-status.txt`; screenshots: [01 - plain-language grandma profile scan](screenshots/w12-01-grandma-profile-plain-language-scan.png), [02 - technical scan with score breakdown](screenshots/w12-02-technical-scan-score-breakdown.png).
+
+## E13 - Robustness and safe handling of unexpected states (Week 13)
+
+- **Experiment ID:** E13
+- **Date:** 2026-11-18
+- **VM / OS:** VirtualBox 7.2.20, Ubuntu Server 24.04.5 LTS, 2 vCPU, 3 GB RAM
+- **Snapshot:** Not recorded
+- **Security state:** Tests used mocked command results, temporary files and controlled test fixtures where appropriate. No intentional damage was made to the live Ubuntu system.
+- **Hypothesis:** When required commands, files or permissions are unavailable, commands time out, configuration is malformed, or a collector encounters an unexpected state, GrandmaShield should report an explicit error or UNKNOWN/partial result rather than inventing a security conclusion or silently ignoring the problem.
+- **Change made:** Strengthened command and file error handling in the runner; made collector failures visible as UNKNOWN observations; preserved unexpected service states; added handling and tests for permission errors during collection, including partial results for optional sudoers inspection and world-writable directory traversal. Added a documented robustness test matrix.
+- **Command/configuration:** `python3 -m unittest tests.test_runner tests.test_collector_robustness -v`; `python3 -m unittest discover -s tests -t . -v`; malformed JSON profile test in `tests/test_model_scoring_profiles.py`; matrix documented in `docs/week13-robustness-matrix.md` and copied to `results/week13/robustness-test-matrix.md`.
+- **Expected result:** Missing commands, timeouts, permission errors, missing files, malformed configuration/output and unexpected collector/service states should produce explicit, testable outcomes. The full test suite and focused robustness tests should pass.
+- **Observed result:** The focused runner and collector robustness tests passed 14/14. The full test suite passed 72/72. The 13-scenario robustness matrix records PASS for the tested scenarios, including missing command, timeout, command/file permission errors, malformed JSON profile, malformed UFW output, unexpected service state, unexpected collector exception and partial directory traversal.
+- **Measurements:** Focused robustness tests: 14 passed in 0.116 seconds. Full test suite: 72 passed (latest saved run: 1.897 seconds). Evidence files: `results/week13/focused-robustness-tests.txt`, `results/week13/full-test-suite.txt` and `results/week13/robustness-test-matrix.md`.
+- **Pass/fail:** PASS for the automated robustness test matrix and full test suite.
+- **Interpretation:** GrandmaShield now has explicit failure paths for the tested error conditions. A failed or incomplete check is surfaced rather than silently treated as secure. The test matrix is based on automated tests and controlled fixtures; it does not claim that every failure mode has been induced on a live system.
+- **Next action:** Review the test matrix and evidence files during final project review. The screenshots uploaded with this notebook update show repository setup and Week 12 scan/report evidence; they do not visibly show the Week 13 robustness test execution, so the saved test outputs and matrix remain the primary Week 13 evidence.
+- **Evidence:** `results/week13/focused-robustness-tests.txt`; `results/week13/full-test-suite.txt`; `results/week13/robustness-test-matrix.md`; `docs/week13-robustness-matrix.md`.
+
+
+## Supplementary repository and evidence-sync screenshots
+
+These screenshots document repository access, cloning and the uploaded evidence folder. They are supplementary project-workflow evidence.
+
+- [01 - initial Git authentication issue](screenshots/w12-03-initial-git-authentication-troubleshooting.png)
+- [02 - Git authentication completed](screenshots/w12-04-git-authentication-completed.png)
+- [03 - repository cloned and working tree checked](screenshots/w12-05-repository-clone-and-status.png)
+- [04 - GitHub repository evidence folders and result files](screenshots/w12-06-github-evidence-files.png)
+
 ## Final evaluation table (Week 17) - fill from results/evaluation.csv
 
 | State | Expected | TP | FN | FP | Score before | Remediations | Score after | Notes |
@@ -240,3 +286,13 @@ Next action:
 
 | Finding | Tester's words for "what is wrong" | "What should you do" | Understood? | Wording change |
 |---|---|---|---|---|
+| 1. (complete during tester session) | | | | |
+| 2. | | | | |
+| 3. | | | | |
+| 4. | | | | |
+| 5. | | | | |
+| 6. | | | | |
+| 7. | | | | |
+| 8. | | | | |
+| 9. | | | | |
+| 10. | | | | |
