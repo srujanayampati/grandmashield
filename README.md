@@ -116,7 +116,7 @@ python3 -m grandmashield rules --profile grandma
 python3 -m grandmashield scan --profile strict
 ```
 
-See [E11 — Configurable Rule Profiles](docs/EXPERIMENTS.md#e11---configurable-rule-profiles-week-11)
+See [E11 — Configurable Rule Profiles](docs/EXPERIMENTS.md#L199)
 for profile comparisons, threshold testing, invalid configuration
 handling, and automated test results.
 
