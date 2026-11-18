@@ -1,0 +1,81 @@
+test_harden_unknown_target (tests.test_cli.CliTests.test_harden_unknown_target) ... ok
+test_invalid_argument (tests.test_cli.CliTests.test_invalid_argument) ... ok
+test_no_command_shows_help (tests.test_cli.CliTests.test_no_command_shows_help) ... ok
+test_report_and_diff_from_saved_json (tests.test_cli.CliTests.test_report_and_diff_from_saved_json) ... ok
+test_rules_and_explain (tests.test_cli.CliTests.test_rules_and_explain) ... ok
+test_unknown_profile (tests.test_cli.CliTests.test_unknown_profile) ... ok
+test_group_permission_denied_returns_unknown (tests.test_collector_robustness.CollectorRobustnessTests.test_group_permission_denied_returns_unknown) ... ok
+test_malformed_ufw_output_returns_unknown (tests.test_collector_robustness.CollectorRobustnessTests.test_malformed_ufw_output_returns_unknown) ... ok
+test_port_command_missing_returns_unknown (tests.test_collector_robustness.CollectorRobustnessTests.test_port_command_missing_returns_unknown) ... ok
+test_service_command_failure_returns_unknown (tests.test_collector_robustness.CollectorRobustnessTests.test_service_command_failure_returns_unknown) ... ok
+test_service_unexpected_state_is_preserved (tests.test_collector_robustness.CollectorRobustnessTests.test_service_unexpected_state_is_preserved) ... ok
+test_sudoers_permission_denied_is_reported_as_partial (tests.test_collector_robustness.CollectorRobustnessTests.test_sudoers_permission_denied_is_reported_as_partial) ... ok
+test_unexpected_collector_error_is_visible (tests.test_collector_robustness.CollectorRobustnessTests.test_unexpected_collector_error_is_visible) ... ok
+test_world_writable_directory_permission_error_is_reported (tests.test_collector_robustness.CollectorRobustnessTests.test_world_writable_directory_permission_error_is_reported) ... ok
+test_apply_failure_rolls_back (tests.test_hardening.HardeningEngineTests.test_apply_failure_rolls_back) ... ok
+test_backup_failure_aborts_without_changes (tests.test_hardening.HardeningEngineTests.test_backup_failure_aborts_without_changes)
+A failed backup must prevent all remediation changes. ... ok
+test_command_failure_before_execution_skips_undo (tests.test_hardening.HardeningEngineTests.test_command_failure_before_execution_skips_undo)
+Do not run an undo command if execution never started. ... ok
+test_dry_run_changes_nothing (tests.test_hardening.HardeningEngineTests.test_dry_run_changes_nothing) ... ok
+test_every_real_remediation_maps_to_a_rule (tests.test_hardening.HardeningEngineTests.test_every_real_remediation_maps_to_a_rule) ... ok
+test_new_file_removed_on_undo (tests.test_hardening.HardeningEngineTests.test_new_file_removed_on_undo) ... ok
+test_not_confirmed_aborts (tests.test_hardening.HardeningEngineTests.test_not_confirmed_aborts) ... ok
+test_partial_action_failure_restores_original (tests.test_hardening.HardeningEngineTests.test_partial_action_failure_restores_original)
+A partially completed action must be rolled back. ... ok
+test_precondition_failure_aborts (tests.test_hardening.HardeningEngineTests.test_precondition_failure_aborts) ... ok
+test_rollback_detects_wrong_permissions (tests.test_hardening.HardeningEngineTests.test_rollback_detects_wrong_permissions)
+Rollback verification must detect incorrect file permissions. ... ok
+test_success_then_manual_rollback (tests.test_hardening.HardeningEngineTests.test_success_then_manual_rollback) ... ok
+test_verification_failure_rolls_back (tests.test_hardening.HardeningEngineTests.test_verification_failure_rolls_back) ... ok
+test_rejects_bad_severity (tests.test_model_scoring_profiles.FindingTests.test_rejects_bad_severity) ... ok
+test_rejects_missing_evidence (tests.test_model_scoring_profiles.FindingTests.test_rejects_missing_evidence) ... ok
+test_rejects_missing_explanation (tests.test_model_scoring_profiles.FindingTests.test_rejects_missing_explanation) ... ok
+test_valid_and_serialisable (tests.test_model_scoring_profiles.FindingTests.test_valid_and_serialisable) ... ok
+test_disabled_rules (tests.test_model_scoring_profiles.ProfileTests.test_disabled_rules) ... ok
+test_rejects_bad_json_file (tests.test_model_scoring_profiles.ProfileTests.test_rejects_bad_json_file) ... ok
+test_rejects_unknown_key (tests.test_model_scoring_profiles.ProfileTests.test_rejects_unknown_key) ... ok
+test_rejects_unknown_rule_and_threshold (tests.test_model_scoring_profiles.ProfileTests.test_rejects_unknown_rule_and_threshold) ... ok
+test_shipped_profiles_load (tests.test_model_scoring_profiles.ProfileTests.test_shipped_profiles_load) ... ok
+test_clamped (tests.test_model_scoring_profiles.ScoringTests.test_clamped) ... ok
+test_critical_cap (tests.test_model_scoring_profiles.ScoringTests.test_critical_cap) ... ok
+test_custom_penalties_and_unknown_note (tests.test_model_scoring_profiles.ScoringTests.test_custom_penalties_and_unknown_note) ... ok
+test_deterministic (tests.test_model_scoring_profiles.ScoringTests.test_deterministic) ... ok
+test_no_findings (tests.test_model_scoring_profiles.ScoringTests.test_no_findings) ... ok
+test_penalties_add_up (tests.test_model_scoring_profiles.ScoringTests.test_penalties_add_up) ... ok
+test_severity_penalties_are_predictable (tests.test_model_scoring_profiles.ScoringTests.test_severity_penalties_are_predictable) ... ok
+test_apt (tests.test_parsers.ParserTests.test_apt) ... ok
+test_group (tests.test_parsers.ParserTests.test_group) ... ok
+test_passwd (tests.test_parsers.ParserTests.test_passwd) ... ok
+test_shadow (tests.test_parsers.ParserTests.test_shadow) ... ok
+test_ss (tests.test_parsers.ParserTests.test_ss) ... ok
+test_sshd_T (tests.test_parsers.ParserTests.test_sshd_T) ... ok
+test_sudoers (tests.test_parsers.ParserTests.test_sudoers) ... ok
+test_ufw (tests.test_parsers.ParserTests.test_ufw) ... ok
+test_default_and_grandma_select_different_rules (tests.test_profiles_integration.ProfileIntegrationTests.test_default_and_grandma_select_different_rules) ... ok
+test_rejects_negative_threshold (tests.test_profiles_integration.ProfileIntegrationTests.test_rejects_negative_threshold) ... ok
+test_threshold_changes_security_result (tests.test_profiles_integration.ProfileIntegrationTests.test_threshold_changes_security_result) ... ok
+test_each_rule_triggers_only_on_its_condition (tests.test_rules.RuleTests.test_each_rule_triggers_only_on_its_condition) ... ok
+test_every_rule_has_a_trigger_test (tests.test_rules.RuleTests.test_every_rule_has_a_trigger_test) ... ok
+test_exposed_ports_raised_when_firewall_off (tests.test_rules.RuleTests.test_exposed_ports_raised_when_firewall_off) ... ok
+test_hardened_state_passes_everything (tests.test_rules.RuleTests.test_hardened_state_passes_everything) ... ok
+test_malformed_observation_gives_unknown (tests.test_rules.RuleTests.test_malformed_observation_gives_unknown) ... ok
+test_missing_observation_gives_unknown_not_pass (tests.test_rules.RuleTests.test_missing_observation_gives_unknown_not_pass) ... ok
+test_prohibit_password_is_acceptable (tests.test_rules.RuleTests.test_prohibit_password_is_acceptable) ... ok
+test_scan_with_injected_observations_is_sorted (tests.test_rules.RuleTests.test_scan_with_injected_observations_is_sorted) ... ok
+test_severity_override (tests.test_rules.RuleTests.test_severity_override) ... ok
+test_shadow_unreadable_is_unknown (tests.test_rules.RuleTests.test_shadow_unreadable_is_unknown) ... ok
+test_ssh_rules_not_applicable_without_sshd (tests.test_rules.RuleTests.test_ssh_rules_not_applicable_without_sshd) ... ok
+test_stale_apt_lists_unknown (tests.test_rules.RuleTests.test_stale_apt_lists_unknown) ... ok
+test_threshold_from_profile (tests.test_rules.RuleTests.test_threshold_from_profile) ... ok
+test_command_timeout (tests.test_runner.RunnerRobustnessTests.test_command_timeout) ... ok
+test_missing_command (tests.test_runner.RunnerRobustnessTests.test_missing_command) ... ok
+test_permission_denied (tests.test_runner.RunnerRobustnessTests.test_permission_denied) ... ok
+test_read_file_missing (tests.test_runner.RunnerRobustnessTests.test_read_file_missing) ... ok
+test_read_file_permission_error (tests.test_runner.RunnerRobustnessTests.test_read_file_permission_error) ... ok
+test_unexpected_os_error (tests.test_runner.RunnerRobustnessTests.test_unexpected_os_error) ... ok
+
+----------------------------------------------------------------------
+Ran 72 tests in 1.897s
+
+OK

@@ -1,0 +1,17 @@
+GrandmaShield Security Assessment
+----------------------------------
+Computer: grandmashield-lab-03  (Ubuntu 24.04.5 LTS)
+Profile:  grandma    Scanned: 2026-11-18T16:50:19+00:00
+Note: not running as root - some checks could not be completed. Run with sudo for full results.
+
+Overall score: 100/100  - Good
+  (incomplete: 4 check(s) could not be evaluated)
+
+No problems found by the enabled checks.
+Could not check (4):
+  ? FIREWALL_DEFAULT_ALLOW: default incoming policy not visible (run as root)
+  ? EMPTY_PASSWORD_ACCOUNT: /etc/shadow not readable - run with sudo
+  ? SUDO_NOPASSWD: sudoers files not readable - run with sudo
+  ? SECURITY_UPDATES_PENDING: package lists are 40.4 days old - run 'apt update' for a reliable answer
+
+0 finding(s) require attention, 4 check(s) unknown.

@@ -1,0 +1,19 @@
+[on ] FIREWALL_INACTIVE          MEDIUM   network      Firewall is turned off  [auto-fix: FIREWALL_ENABLE]
+[on ] FIREWALL_DEFAULT_ALLOW     MEDIUM   network      Firewall allows all incoming connections
+[on ] SSH_ROOT_LOGIN             HIGH     ssh          Direct remote login to the main administrator account is allowed  [auto-fix: SSH_DISABLE_ROOT_LOGIN]
+[on ] SSH_PASSWORD_AUTH          MEDIUM   ssh          Remote access allows password login
+[on ] SSH_EMPTY_PASSWORDS        CRITICAL ssh          SSH permits empty passwords
+[on ] EMPTY_PASSWORD_ACCOUNT     CRITICAL accounts     A user account has no password
+[on ] EXTRA_UID0                 CRITICAL accounts     An extra account has full administrator control
+[on ] TOO_MANY_ADMINS            LOW      accounts     More accounts have administrator access than expected
+[on ] SUDO_NOPASSWD              MEDIUM   accounts     Administrator tasks may not require a password
+[on ] SENSITIVE_FILE_PERMS       HIGH     permissions  Important system files are not properly protected  [auto-fix: FIX_FILE_PERMS]
+[on ] WORLD_WRITABLE_ETC         MEDIUM   permissions  System settings files can be changed by any user
+[on ] RISKY_SERVICE              HIGH     services     An insecure network service is running
+[on ] EXPOSED_PORTS              LOW      network      Programs are accepting connections from other computers
+[on ] SECURITY_UPDATES_PENDING   MEDIUM   updates      Important security updates are waiting to be installed
+[on ] AUTO_UPDATES_DISABLED      LOW      updates      Automatic security updates are turned off  [auto-fix: AUTO_UPDATES_ENABLE]
+[on ] REBOOT_REQUIRED            LOW      updates      The computer needs a restart to finish updates
+[on ] ASLR_DISABLED              MEDIUM   kernel       A built-in memory protection feature is turned off
+
+17/17 rules enabled in profile 'default'.

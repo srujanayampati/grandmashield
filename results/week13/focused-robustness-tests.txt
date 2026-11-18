@@ -1,0 +1,19 @@
+test_command_timeout (tests.test_runner.RunnerRobustnessTests.test_command_timeout) ... ok
+test_missing_command (tests.test_runner.RunnerRobustnessTests.test_missing_command) ... ok
+test_permission_denied (tests.test_runner.RunnerRobustnessTests.test_permission_denied) ... ok
+test_read_file_missing (tests.test_runner.RunnerRobustnessTests.test_read_file_missing) ... ok
+test_read_file_permission_error (tests.test_runner.RunnerRobustnessTests.test_read_file_permission_error) ... ok
+test_unexpected_os_error (tests.test_runner.RunnerRobustnessTests.test_unexpected_os_error) ... ok
+test_group_permission_denied_returns_unknown (tests.test_collector_robustness.CollectorRobustnessTests.test_group_permission_denied_returns_unknown) ... ok
+test_malformed_ufw_output_returns_unknown (tests.test_collector_robustness.CollectorRobustnessTests.test_malformed_ufw_output_returns_unknown) ... ok
+test_port_command_missing_returns_unknown (tests.test_collector_robustness.CollectorRobustnessTests.test_port_command_missing_returns_unknown) ... ok
+test_service_command_failure_returns_unknown (tests.test_collector_robustness.CollectorRobustnessTests.test_service_command_failure_returns_unknown) ... ok
+test_service_unexpected_state_is_preserved (tests.test_collector_robustness.CollectorRobustnessTests.test_service_unexpected_state_is_preserved) ... ok
+test_sudoers_permission_denied_is_reported_as_partial (tests.test_collector_robustness.CollectorRobustnessTests.test_sudoers_permission_denied_is_reported_as_partial) ... ok
+test_unexpected_collector_error_is_visible (tests.test_collector_robustness.CollectorRobustnessTests.test_unexpected_collector_error_is_visible) ... ok
+test_world_writable_directory_permission_error_is_reported (tests.test_collector_robustness.CollectorRobustnessTests.test_world_writable_directory_permission_error_is_reported) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.116s
+
+OK
