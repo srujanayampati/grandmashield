@@ -56,7 +56,7 @@ class CliTests(unittest.TestCase):
             with open(p, "w") as f:
                 json.dump(r, f, default=str)
         code, out, _ = run_cli("report", pb)
-        self.assertIn("Firewall is not active", out)
+        self.assertIn("Firewall is turned off", out)
         code, out, _ = run_cli("diff", pa, pb)
         self.assertEqual(code, 1)
         self.assertIn("FIREWALL_INACTIVE", out)

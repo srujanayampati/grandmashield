@@ -493,8 +493,13 @@ def collect_file_permissions(paths: dict | None = None) -> Observation:
 
 def collect_world_writable(roots=("/etc",), limit=50) -> Observation:
     found, errors = [], 0
+
+    def record_walk_error(exc):
+        nonlocal errors
+        errors += 1
+
     for root in roots:
-        for dirpath, dirnames, filenames in os.walk(root, onerror=lambda e: None):
+        for dirpath, dirnames, filenames in os.walk(root, onerror=record_walk_error):
             for name in dirnames + filenames:
                 p = os.path.join(dirpath, name)
                 try:
@@ -510,7 +515,8 @@ def collect_world_writable(roots=("/etc",), limit=50) -> Observation:
     return _obs("world_writable", {"roots": list(roots), "count": len(found),
                                    "items": found[:limit]},
                 [f"walk {r}" for r in roots],
-                partial=[f"{errors} entries could not be inspected"] if errors else [])
+                partial=[f"{errors} entries or directories could not be inspected"]
+                if errors else [])
 
 
 def collect_kernel() -> Observation:

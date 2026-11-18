@@ -79,10 +79,9 @@ def _ssh_applicable(obs):
 
 
 # ------------------------------------------------------------------ firewall
-@rule("FIREWALL_INACTIVE", "Firewall is not active", "network", "MEDIUM", ["firewall"],
-      why="Without a firewall, any program that opens a network port can be reached by "
-          "other computers on the same network.",
-      do="Turn on the firewall. GrandmaShield can do this safely and keeps SSH access open.",
+@rule("FIREWALL_INACTIVE", 'Firewall is turned off', "network", "MEDIUM", ["firewall"],
+      why='A firewall helps block unwanted connections from other computers. Without it, programs on your computer may be easier for others on the network to reach.',
+      do='Turn on the firewall. GrandmaShield can enable it while keeping your current remote connection allowed.',
       recommendation="Enable ufw with a default-deny incoming policy; allow required services "
                      "(e.g. 'ufw allow OpenSSH') BEFORE enabling.",
       remediation="FIREWALL_ENABLE",
@@ -97,11 +96,10 @@ def check_firewall_inactive(obs, t):
     return None
 
 
-@rule("FIREWALL_DEFAULT_ALLOW", "Firewall allows all incoming traffic by default", "network",
+@rule("FIREWALL_DEFAULT_ALLOW", 'Firewall allows all incoming connections', "network",
       "MEDIUM", ["firewall"],
-      why="The firewall is on, but it lets every incoming connection through unless told "
-          "otherwise, so it gives little protection.",
-      do="Change the default for incoming connections to 'deny' and allow only what you need.",
+      why='Your firewall is switched on, but it allows incoming connections unless they are specifically blocked. This means it may not protect your computer as well as expected.',
+      do='Set the firewall to block incoming connections by default, then allow only the connections you actually need. Ask a technical helper if you are unsure.',
       recommendation="ufw default deny incoming (after adding allow rules for needed services).",
       rationale="A permissive default policy defeats the purpose of an active firewall.")
 def check_firewall_default(obs, t):
@@ -117,10 +115,9 @@ def check_firewall_default(obs, t):
 
 
 # ----------------------------------------------------------------------- ssh
-@rule("SSH_ROOT_LOGIN", "SSH allows direct root login with a password", "ssh", "HIGH", ["ssh"],
-      why="Attackers on the internet constantly try to guess the root password over SSH. "
-          "If root can log in directly, one guessed password gives full control.",
-      do="Block direct root login over SSH; log in as a normal user and use sudo.",
+@rule("SSH_ROOT_LOGIN", 'Direct remote login to the main administrator account is allowed', "ssh", "HIGH", ["ssh"],
+      why='The main administrator account has full control of the computer. Allowing someone to access it directly from another computer gives an attacker a valuable target.',
+      do='Block direct remote login to the main administrator account. Sign in with your regular account and use administrator access only when needed.',
       recommendation="Set 'PermitRootLogin no' (or 'prohibit-password') in sshd configuration "
                      "and reload sshd.",
       remediation="SSH_DISABLE_ROOT_LOGIN",
@@ -137,12 +134,9 @@ def check_ssh_root(obs, t):
     return None
 
 
-@rule("SSH_PASSWORD_AUTH", "SSH accepts password logins", "ssh", "MEDIUM", ["ssh"],
-      why="Passwords can be guessed or reused from other sites. SSH keys are much harder "
-          "to steal or guess.",
-      do="Ask a technical helper to set up SSH keys, then turn off password logins. "
-         "GrandmaShield does not change this automatically, because doing it before keys "
-         "are set up would lock you out.",
+@rule("SSH_PASSWORD_AUTH", 'Remote access allows password login', "ssh", "MEDIUM", ["ssh"],
+      why='Someone trying to access your computer remotely may guess or use a stolen password. A separate digital login key can provide stronger protection.',
+      do='Ask a technical helper to set up and test secure login keys before turning off password login. Do not switch it off before the keys work, or you could lose remote access.',
       recommendation="Deploy authorized_keys for every remote user, test key login, then set "
                      "'PasswordAuthentication no'. Not auto-remediated (lock-out risk).",
       rationale="Only relevant when sshd is running. MEDIUM: depends on password strength "
@@ -176,10 +170,9 @@ def check_ssh_empty(obs, t):
 
 
 # --------------------------------------------------------------- accounts
-@rule("EMPTY_PASSWORD_ACCOUNT", "Account with no password", "accounts", "CRITICAL", ["users"],
-      why="An account with an empty password can be used by anyone who can reach a login "
-          "prompt.",
-      do="Set a password for the account, or lock it if nobody uses it.",
+@rule("EMPTY_PASSWORD_ACCOUNT", 'A user account has no password', "accounts", "CRITICAL", ["users"],
+      why="This account has no password set. Depending on the computer's login settings, someone may be able to access it without entering a password.",
+      do='Set a strong password for this account, or lock the account if nobody needs to use it. Ask a technical helper if you do not recognise the account.',
       recommendation="passwd <user>  or  passwd -l <user>",
       rationale="Authentication is completely absent for that account.")
 def check_empty_password(obs, t):
@@ -193,11 +186,10 @@ def check_empty_password(obs, t):
     return None
 
 
-@rule("EXTRA_UID0", "Additional account with root powers (UID 0)", "accounts", "CRITICAL",
+@rule("EXTRA_UID0", 'An extra account has full administrator control', "accounts", "CRITICAL",
       ["privileges"],
-      why="Any account with user ID 0 is effectively 'root'. Extra ones are a common sign of "
-          "a backdoor.",
-      do="Have a technical helper check this account urgently.",
+      why='This account has the same complete control over the computer as the main administrator account. An unexpected extra account with this level of access could indicate unauthorised access.',
+      do='Ask a technical helper to identify this account and confirm why it has full administrator control. Do not remove it until it has been investigated.',
       recommendation="Investigate; remove or change the UID of any non-root account with UID 0.",
       rationale="Hidden full-privilege access; classic persistence technique.")
 def check_uid0(obs, t):
@@ -208,11 +200,10 @@ def check_uid0(obs, t):
     return None
 
 
-@rule("TOO_MANY_ADMINS", "More administrator accounts than expected", "accounts", "LOW",
+@rule("TOO_MANY_ADMINS", 'More accounts have administrator access than expected', "accounts", "LOW",
       ["privileges"],
-      why="Every administrator account is a way to take full control of the computer. "
-          "Fewer is safer.",
-      do="Check that every person in the list really needs administrator rights.",
+      why='Administrator accounts can make major changes to the computer, including changing security settings. Every unnecessary administrator account creates another way for someone to gain control.',
+      do='Check whether each listed person really needs administrator access. Remove access from accounts that do not need it.',
       recommendation="Remove unneeded users from the sudo/admin group: gpasswd -d <user> sudo",
       rationale="Least privilege. LOW: having admins is normal; the threshold is policy.",
       thresholds={"max_admins": 2})
@@ -225,10 +216,9 @@ def check_admins(obs, t):
     return None
 
 
-@rule("SUDO_NOPASSWD", "sudo allowed without a password", "accounts", "MEDIUM", ["privileges"],
-      why="Normally sudo asks for your password before doing admin tasks. With NOPASSWD, any "
-          "program running as that user can silently become administrator.",
-      do="Remove the NOPASSWD rule unless a specific automated task needs it.",
+@rule("SUDO_NOPASSWD", 'Administrator tasks may not require a password', "accounts", "MEDIUM", ["privileges"],
+      why="The setting NOPASSWD means 'No Password Required'. It can allow certain programs or commands to perform administrator tasks without asking for a password first.",
+      do='Ask a technical helper to review these password-free administrator permissions and remove any that are not genuinely needed.',
       recommendation="Edit with 'visudo' / remove the file in /etc/sudoers.d containing NOPASSWD.",
       rationale="Turns any compromise of the user into a root compromise.")
 def check_nopasswd(obs, t):
@@ -242,11 +232,10 @@ def check_nopasswd(obs, t):
 
 
 # ------------------------------------------------------------ permissions
-@rule("SENSITIVE_FILE_PERMS", "Sensitive system files have unsafe permissions", "permissions",
+@rule("SENSITIVE_FILE_PERMS", 'Important system files are not properly protected', "permissions",
       "HIGH", ["file_permissions"],
-      why="Files like /etc/shadow hold password hashes. If ordinary users can read or change "
-          "them, passwords can be cracked or accounts taken over.",
-      do="Restore the standard permissions. GrandmaShield can do this and undo it if needed.",
+      why="Some important files contain password information and security settings. If ordinary users can view or change these files, someone could steal information or weaken your computer's security.",
+      do='Restore the correct protection for these files. GrandmaShield can do this and can undo the change if needed.',
       recommendation="chmod/chown to Ubuntu defaults: passwd/group 644 root:root, "
                      "shadow/gshadow 640 root:shadow, sudoers 440 root:root.",
       remediation="FIX_FILE_PERMS",
@@ -274,11 +263,10 @@ def check_file_perms(obs, t):
     return None
 
 
-@rule("WORLD_WRITABLE_ETC", "World-writable files in /etc", "permissions", "MEDIUM",
+@rule("WORLD_WRITABLE_ETC", 'System settings files can be changed by any user', "permissions", "MEDIUM",
       ["world_writable"],
-      why="Files in /etc control how the system behaves. If any user can change them, a normal "
-          "user could change system settings or plant malicious code.",
-      do="Have a technical helper remove 'write for everyone' from these files.",
+      why='Your computer stores important settings in system files. Some of these files can currently be changed by any user, even someone without administrator access. This could allow unwanted changes to your computer.',
+      do='Ask a technical helper to check the listed files and remove permission for everyone to change them.',
       recommendation="chmod o-w <path> for each listed file (review first).",
       rationale="System configuration should only be writable by root.")
 def check_world_writable(obs, t):
@@ -290,11 +278,10 @@ def check_world_writable(obs, t):
 
 
 # ---------------------------------------------------------------- services
-@rule("RISKY_SERVICE", "Outdated / insecure network service running", "services", "HIGH",
+@rule("RISKY_SERVICE", 'An insecure network service is running', "services", "HIGH",
       ["services"],
-      why="Services like telnet or FTP send passwords over the network unencrypted, so anyone "
-          "on the network can read them.",
-      do="Stop and disable the service unless you know you need it; use SSH/SFTP instead.",
+      why='Some older ways of connecting to computers send passwords and other information without protecting them. Someone on the same network may be able to read that information.',
+      do='Ask a technical helper whether the listed service is needed. If it is not, stop it and prevent it from starting again. Use a secure alternative when necessary.',
       recommendation="systemctl disable --now <service>; apt purge <package>",
       rationale="Clear-text protocols and legacy daemons with poor security history.",
       thresholds={"risky_services": ["telnet", "telnetd", "inetd", "xinetd", "openbsd-inetd",
@@ -313,10 +300,9 @@ def check_risky_services(obs, t):
     return None
 
 
-@rule("EXPOSED_PORTS", "Services reachable from the network", "network", "LOW", ["ports"],
-      why="Each program that listens on the network is a possible way in. Programs you don't "
-          "use should not be listening.",
-      do="Check whether you need each listed program; uninstall or restrict the ones you don't.",
+@rule("EXPOSED_PORTS", 'Programs are accepting connections from other computers', "network", "LOW", ["ports"],
+      why='Some programs are waiting for other computers to connect to them. Every unnecessary connection creates another possible way for someone to reach your computer.',
+      do='Review the listed programs. Keep only the connections you need, and ask a technical helper to restrict or disable the others.',
       recommendation="Bind services to 127.0.0.1 or disable them; restrict with the firewall.",
       rationale="Attack-surface awareness. LOW (raised to MEDIUM when firewall is off), because "
                 "listening is not itself a vulnerability.",
@@ -345,10 +331,10 @@ def check_exposed(obs, t):
 
 
 # ----------------------------------------------------------------- updates
-@rule("SECURITY_UPDATES_PENDING", "Security updates are waiting to be installed", "updates",
+@rule("SECURITY_UPDATES_PENDING", 'Important security updates are waiting to be installed', "updates",
       "MEDIUM", ["updates"],
-      why="Security updates fix known weaknesses that attackers already know how to use.",
-      do="Install updates (Software Updater, or 'sudo apt update && sudo apt upgrade').",
+      why='Software updates often fix security problems that attackers may already know about. Until the updates are installed, your computer may remain exposed to those problems.',
+      do="Install the available updates using Ubuntu's Software Updater, or ask a technical helper to update the computer.",
       recommendation="apt update && apt upgrade; consider enabling unattended-upgrades.",
       rationale="Known, published vulnerabilities. Count depends on freshness of apt lists.",
       thresholds={"max_security_updates": 0})
@@ -366,11 +352,10 @@ def check_security_updates(obs, t):
     return None
 
 
-@rule("AUTO_UPDATES_DISABLED", "Automatic security updates are off", "updates", "LOW",
+@rule("AUTO_UPDATES_DISABLED", 'Automatic security updates are turned off', "updates", "LOW",
       ["updates"],
-      why="If updates are not installed automatically, the computer stays vulnerable until "
-          "someone remembers to update it.",
-      do="Turn on automatic security updates. GrandmaShield can do this for you.",
+      why='When automatic security updates are off, important fixes may not be installed until someone updates the computer manually. This can leave known security problems unfixed.',
+      do='Turn on automatic security updates so important fixes can be installed regularly. GrandmaShield can help enable this.',
       recommendation="Install unattended-upgrades and set APT::Periodic::Unattended-Upgrade \"1\".",
       remediation="AUTO_UPDATES_ENABLE",
       rationale="Shortens exposure window for non-expert users who do not patch manually.")
@@ -386,9 +371,9 @@ def check_auto_updates(obs, t):
     return None
 
 
-@rule("REBOOT_REQUIRED", "Restart needed to finish updates", "updates", "LOW", ["updates"],
-      why="Some updates (like the kernel) only protect you after the computer restarts.",
-      do="Restart the computer when convenient.",
+@rule("REBOOT_REQUIRED", 'The computer needs a restart to finish updates', "updates", "LOW", ["updates"],
+      why='Some important updates do not take effect until the computer restarts. Until then, the computer may still be using the older version.',
+      do='Save your work and restart the computer when convenient so the updates can take effect.',
       recommendation="Reboot; see /var/run/reboot-required.pkgs for the packages involved.",
       rationale="Installed-but-inactive patches.")
 def check_reboot(obs, t):
@@ -399,10 +384,9 @@ def check_reboot(obs, t):
 
 
 # ------------------------------------------------------------------ kernel
-@rule("ASLR_DISABLED", "Memory protection (ASLR) is weakened", "kernel", "MEDIUM", ["kernel"],
-      why="ASLR makes it harder for attackers to exploit bugs in programs. Turning it off makes "
-          "attacks more reliable.",
-      do="Have a technical helper restore the default setting (2).",
+@rule("ASLR_DISABLED", 'A built-in memory protection feature is turned off', "kernel", "MEDIUM", ["kernel"],
+      why='Your computer has a protection feature called Address Space Layout Randomization (ASLR). It makes the locations of parts of a program less predictable, which makes some attacks harder. This protection is currently weakened.',
+      do="Ask a technical helper to restore the computer's normal memory protection setting.",
       recommendation="sysctl -w kernel.randomize_va_space=2 and remove overrides in "
                      "/etc/sysctl.conf /etc/sysctl.d.",
       rationale="Exploit mitigation; default on Ubuntu is 2 (full).")
