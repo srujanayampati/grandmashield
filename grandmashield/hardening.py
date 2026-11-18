@@ -67,6 +67,11 @@ class ActionError(RuntimeError):
     pass
 
 
+class CommandNotStartedError(ActionError):
+    """A command definitely did not begin execution."""
+    pass
+
+
 def _sha256(path):
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -136,7 +141,20 @@ class WriteFile(Action):
 
     def check_undone(self, rec):
         if rec["existed"]:
-            return os.path.exists(self.path) and _sha256(self.path) == rec["sha256"]
+            if not os.path.isfile(self.path):
+                return False
+
+            st = os.stat(self.path)
+
+            return (
+                _sha256(self.path) == rec["sha256"]
+                and stat.S_IMODE(st.st_mode) == rec["mode"]
+                and (not is_root() or (
+                    st.st_uid == rec["uid"]
+                    and st.st_gid == rec["gid"]
+                ))
+            )
+
         return not os.path.lexists(self.path)
 
 
@@ -190,8 +208,17 @@ class Command(Action):
     def apply(self):
         r = run(self.argv, timeout=60)
         if not r.ok:
-            raise ActionError(f"'{' '.join(self.argv)}' failed ({r.error}): "
-                              f"{(r.stderr or r.stdout).strip()[:300]}")
+            message = (
+                f"'{' '.join(self.argv)}' failed ({r.error}): "
+                f"{(r.stderr or r.stdout).strip()[:300]}"
+            )
+
+            # A missing executable definitely never started.
+            if r.error == "missing":
+                raise CommandNotStartedError(message)
+
+            # Other failures may have caused partial system changes.
+            raise ActionError(message)
 
     def undo(self, rec):
         if self.undo_argv:
@@ -579,16 +606,41 @@ def safe_apply(plan: ChangePlan, confirm: Callable[[], bool], simulate_failure: 
     applied = 0
     try:
         for a in plan.actions:
-            a.apply()
+            # Record the action before execution so a partial failure
+            # is included in automatic and subsequent manual rollback.
             applied += 1
             manifest["applied"] = applied
             _save_manifest(cid, manifest)
+
+            a.apply()
             audit("action_applied", cid, action=a.describe())
             if simulate_failure == "apply":
                 raise ActionError("simulated failure after first action (--simulate-failure apply)")
     except Exception as e:
         audit("apply_failed", cid, error=str(e), applied=applied)
-        ok, msgs = _undo(plan.actions[:applied], records[:applied], rem.after_rollback, cid)
+
+        undo_count = applied
+
+        # Only a known pre-execution command failure is safe to skip.
+        if (
+            isinstance(e, CommandNotStartedError)
+            and applied > 0
+            and isinstance(plan.actions[applied - 1], Command)
+        ):
+            undo_count -= 1
+            audit(
+                "command_undo_skipped",
+                cid,
+                reason="command executable was not found"
+            )
+
+        ok, msgs = _undo(
+            plan.actions[:undo_count],
+            records[:undo_count],
+            rem.after_rollback,
+            cid
+        )
+
         manifest["status"] = "rolled_back" if ok else "rollback_failed"
         manifest["error"] = str(e)
         _save_manifest(cid, manifest)

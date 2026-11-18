@@ -101,6 +101,83 @@ class HardeningEngineTests(unittest.TestCase):
             self.assertIn(r.rule_id, REGISTRY)
             self.assertEqual(REGISTRY[r.rule_id].remediation, r.id)
 
+    def test_rollback_detects_wrong_permissions(self):
+        """Rollback verification must detect incorrect file permissions."""
+        a = H.WriteFile(self.cfg, "Insecure no\n", 0o600)
+
+        rec = a.backup(self.tmp.name)
+        a.apply()
+        a.undo(rec)
+
+        # Simulate incorrect permissions after restoration.
+        os.chmod(self.cfg, 0o777)
+
+        # Verification must reject the incorrectly restored permissions.
+        self.assertFalse(a.check_undone(rec))
+
+    def test_backup_failure_aborts_without_changes(self):
+        """A failed backup must prevent all remediation changes."""
+        from unittest.mock import patch
+
+        before = self.state()
+        plan = H.plan_remediation(self.rem())
+
+        with patch.object(H.WriteFile, "backup",
+                          side_effect=OSError("Simulated backup failure")):
+            result = H.safe_apply(plan, confirm=lambda: True)
+
+        self.assertEqual(result.status, "ABORTED")
+        self.assertEqual(self.state(), before)
+
+        events = [record["event"] for record in H.read_audit()]
+        self.assertIn("aborted_backup_failed", events)
+
+    def test_partial_action_failure_restores_original(self):
+        """A partially completed action must be rolled back."""
+        from unittest.mock import patch
+
+        before = self.state()
+        plan = H.plan_remediation(self.rem())
+
+        original_apply = H.WriteFile.apply
+
+        def fail_after_write(action):
+            original_apply(action)
+            raise H.ActionError("Simulated failure after file modification")
+
+        with patch.object(H.WriteFile, "apply", fail_after_write):
+            result = H.safe_apply(plan, confirm=lambda: True)
+
+        self.assertEqual(result.status, "ROLLED_BACK")
+        self.assertEqual(self.state(), before)
+
+    def test_command_failure_before_execution_skips_undo(self):
+            """Do not run an undo command if execution never started."""
+            from unittest.mock import patch
+            command = H.Command(
+                ["simulated-apply"],
+                undo_argv=["simulated-undo"],
+                label="test command"
+            )
+            remediation = H.Remediation(
+                "TEST_COMMAND",
+                "TEST_RULE",
+                "test command",
+                "test command failure",
+                preconditions=lambda: [(True, "ready")],
+                build_actions=lambda: [command],
+                verify=lambda: (True, ["checked"]),
+                verification_plan="mocked command"
+            )
+            plan = H.plan_remediation(remediation)
+            with patch.object(
+                H.Command,
+                "apply",
+                side_effect=H.CommandNotStartedError("Failed before execution")
+            ), patch.object(H.Command, "undo") as mock_undo:
+                result = H.safe_apply(plan, confirm=lambda: True)
+            self.assertEqual(result.status, "ROLLED_BACK")
+            mock_undo.assert_not_called()
 
 if __name__ == "__main__":
     unittest.main()
