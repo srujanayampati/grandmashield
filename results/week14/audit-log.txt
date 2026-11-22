@@ -1,0 +1,24 @@
+20261122-063508-165e-FIREWALL_ENABLE          rolled_back_manual   FIREWALL_INACTIVE
+20261122-152330-b1e3-FIREWALL_ENABLE          applied_verified     FIREWALL_INACTIVE
+
+Audit log (last 20):
+  2026-11-22T06:06:50+00:00  scan                                                              gsadmin
+  2026-11-22T06:23:12+00:00  dry_run                  20261122-062312-70c0-FIREWALL_ENABLE     gsadmin
+  2026-11-22T06:34:01+00:00  dry_run                  20261122-063401-edbd-FIREWALL_ENABLE     gsadmin
+  2026-11-22T06:35:08+00:00  plan                     20261122-063508-165e-FIREWALL_ENABLE     gsadmin
+  2026-11-22T06:35:39+00:00  backup_created           20261122-063508-165e-FIREWALL_ENABLE     gsadmin
+  2026-11-22T06:35:39+00:00  action_applied           20261122-063508-165e-FIREWALL_ENABLE     gsadmin
+  2026-11-22T06:35:40+00:00  action_applied           20261122-063508-165e-FIREWALL_ENABLE     gsadmin
+  2026-11-22T06:35:40+00:00  verified                 20261122-063508-165e-FIREWALL_ENABLE     gsadmin
+  2026-11-22T06:35:40+00:00  success                  20261122-063508-165e-FIREWALL_ENABLE     gsadmin
+  2026-11-22T06:44:40+00:00  rollback_requested       20261122-063508-165e-FIREWALL_ENABLE     gsadmin
+  2026-11-22T06:44:41+00:00  rollback_done            20261122-063508-165e-FIREWALL_ENABLE     gsadmin
+  2026-11-22T06:46:56+00:00  scan                                                              gsadmin
+  2026-11-22T13:42:38+00:00  verify                                                            gsadmin
+  2026-11-22T15:10:01+00:00  dry_run                  20261122-151001-411d-FIREWALL_ENABLE     gsadmin
+  2026-11-22T15:23:30+00:00  plan                     20261122-152330-b1e3-FIREWALL_ENABLE     gsadmin
+  2026-11-22T15:23:55+00:00  backup_created           20261122-152330-b1e3-FIREWALL_ENABLE     gsadmin
+  2026-11-22T15:23:55+00:00  action_applied           20261122-152330-b1e3-FIREWALL_ENABLE     gsadmin
+  2026-11-22T15:23:56+00:00  action_applied           20261122-152330-b1e3-FIREWALL_ENABLE     gsadmin
+  2026-11-22T15:23:56+00:00  verified                 20261122-152330-b1e3-FIREWALL_ENABLE     gsadmin
+  2026-11-22T15:23:56+00:00  success                  20261122-152330-b1e3-FIREWALL_ENABLE     gsadmin

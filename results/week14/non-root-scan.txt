@@ -1,0 +1,30 @@
+GrandmaShield Security Assessment
+----------------------------------
+Computer: grandmasheild-lab-04  (Ubuntu 24.04.5 LTS)
+Profile:  default    Scanned: 2026-11-22T14:13:52+00:00
+Note: not running as root - some checks could not be completed. Run with sudo for full results.
+
+Overall score: 76/100  - Fair - a few things to look at
+  (incomplete: 2 check(s) could not be evaluated)
+
+[MEDIUM] Firewall is turned off
+  What we found:  The firewall is switched off.
+  Why it matters: A firewall helps block unwanted connections from other computers. Without it, programs on your computer may be easier for others on the network to reach.
+  What to do:     Turn on the firewall. GrandmaShield can enable it while keeping your current remote connection allowed.
+  Automatic fix available: grandmashield harden FIREWALL_INACTIVE --dry-run
+
+[MEDIUM] Important security updates are waiting to be installed
+  What we found:  53 security update(s) are not installed.
+  Why it matters: Software updates often fix security problems that attackers may already know about. Until the updates are installed, your computer may remain exposed to those problems.
+  What to do:     Install the available updates using Ubuntu's Software Updater, or ask a technical helper to update the computer.
+
+[MEDIUM] Remote access allows password login
+  What we found:  The SSH server lets people log in with just a password.
+  Why it matters: Someone trying to access your computer remotely may guess or use a stolen password. A separate digital login key can provide stronger protection.
+  What to do:     Ask a technical helper to set up and test secure login keys before turning off password login. Do not switch it off before the keys work, or you could lose remote access.
+
+Could not check (2):
+  ? EMPTY_PASSWORD_ACCOUNT: /etc/shadow not readable - run with sudo
+  ? SUDO_NOPASSWD: sudoers files not readable - run with sudo
+
+3 finding(s) require attention, 2 check(s) unknown.

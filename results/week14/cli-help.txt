@@ -1,0 +1,25 @@
+usage: grandmashield [-h] [--version] COMMAND ...
+
+Explainable Linux security assessment with safe, reversible hardening.
+
+positional arguments:
+  COMMAND
+    scan      assess the machine (never changes anything)
+    baseline  capture raw observations (week 1 baseline)
+    collect   run individual collectors and print their data
+    rules     list rules and whether the profile enables them
+    explain   explain one rule in plain language
+    harden    plan (default: dry-run) or apply a remediation
+    verify    check whether a remediation's intended state holds now
+    rollback  undo an applied change ('last' for the latest)
+    history   list applied changes (and audit log)
+    report    render a saved JSON report
+    diff      compare conclusions of two JSON reports
+
+options:
+  -h, --help  show this help message and exit
+  --version   show program's version number and exit
+
+Typical use: sudo grandmashield scan | sudo grandmashield harden
+FIREWALL_INACTIVE --dry-run | sudo grandmashield harden FIREWALL_INACTIVE
+--apply
