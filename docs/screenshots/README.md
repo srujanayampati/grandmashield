@@ -26,3 +26,9 @@
 | w7-05 | Full test suite: 51 tests passed | 8 Testing / 10 Reliability |
 | w7-06..07 | Firewall hardening success and independent verification | 6 Safety / 7 Hardening |
 | w7-08 | Post-firewall scan: 76 → 84 and FIREWALL_INACTIVE removed | 9 Results / 8 Testing |
+| w14-01 | CLI help and available commands | 3 CLI |
+| w14-02 | Invalid command handling | 8 Testing |
+| w14-03 | Non-root scan and incomplete checks | 6 Safety / robustness |
+| w14-04 | SSH hardening dry-run and preconditions | 7 Hardening |
+| w14-05 | Audit log and action history | 8 Testing / 9 Results |
+| w14-06 | Security scan and generated report (84/100) | 5 Scoring / 9 Results |
