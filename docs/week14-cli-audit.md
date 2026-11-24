@@ -144,3 +144,34 @@ SSH root-login hardening and firewall configuration were independently verified.
 The repeated rollback check was safely rejected because the selected change had already been rolled back.
 
 These checks provide evidence that GrandmaShield offers command-line security assessment, hardening, verification, reporting and audit capabilities.
+
+## Clean VM verification (24 November 2026)
+
+The project was cloned from the `week14-cli-audit` branch into a fresh
+GrandmaShield Clean VM to check that the CLI and tests work in a separate
+environment.
+
+The following checks were performed:
+
+- The complete unittest suite ran successfully: 72 tests passed.
+- The CLI help command displayed the available commands.
+- The rules command displayed 17 enabled security rules.
+- A privileged security scan completed with a score of 92/100 (Good).
+  One medium finding was reported: remote access allows password login.
+- A non-root scan completed and correctly reported three incomplete checks
+  due to permission limitations.
+- An invalid command was rejected with usage information.
+- The report command successfully displayed the existing saved report.
+  This report showed 84/100; it was an existing report from the original
+  project results, not a newly generated Clean VM report.
+- The audit history command displayed recorded security and audit events.
+- A firewall hardening dry-run was attempted. It was safely rejected
+  because the firewall was already active, so no unnecessary changes
+  were made.
+
+The firewall was independently checked and found active, with incoming
+traffic denied by default and SSH port 22 allowed.
+
+Screenshots of the Clean VM test suite, security scan, saved report output,
+and audit history are stored in `docs/screenshots/` as Week 14 evidence.
+
