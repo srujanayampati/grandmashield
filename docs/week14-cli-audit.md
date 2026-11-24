@@ -175,3 +175,12 @@ traffic denied by default and SSH port 22 allowed.
 Screenshots of the Clean VM test suite, security scan, saved report output,
 and audit history are stored in `docs/screenshots/` as Week 14 evidence.
 
+
+### Fresh audit event confirmation
+
+A fresh security scan was performed on the Clean VM. The subsequent
+audit history check (`sudo python3 -m grandmashield history --audit 5`)
+showed a new `scan` event at `2026-11-24T03:39:34+00:00`, confirming
+that the Clean VM recorded the scan in its audit log.
+
+Screenshot evidence: `docs/screenshots/w14-11-clean-vm-fresh-audit-event.png`.
