@@ -42,7 +42,9 @@ Overall score: 76/100  - Fair - a few things to look at
 | 12-13 | Explanations, robustness, CLI | Done | [E12-E13](docs/EXPERIMENTS.md) |
 | 14 | CLI | Done | [E14](docs/EXPERIMENTS.md#e14-cli-and-audit-verification-week-14) |
 | 15 | Measurements | Done | [E15](docs/EXPERIMENTS.md#e15-performance-measurement-and-repeatability-week-15) |
-| 16-18 | Evaluation, release | Planned | |
+| 16 | Integrated improvement (parallel collectors) | Done | [E16](docs/EXPERIMENTS.md#e16---integrated-improvement-parallel-collectors-week-16) |
+| 17 | Final evaluation (S0-S7) | Done | [E17](docs/EXPERIMENTS.md#e17---final-evaluation-across-security-states-week-17) |
+| 18 | Release | Planned | |
 
 Evidence screenshots: [docs/screenshots](docs/screenshots/)
 
