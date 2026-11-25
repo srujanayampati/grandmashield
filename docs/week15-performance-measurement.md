@@ -43,7 +43,7 @@ Results:
 - CPU load workers: 0
 - Mean wall time: 0.360 seconds
 - Mean CPU time: 0.193 seconds
-- Mean peak RSS: 80.963 MB
+- Mean peak RSS: 80.97 MB
 - Security score: 89
 - Identical rule outcomes: 10/10
 - Identical findings: 10/10
@@ -65,7 +65,7 @@ Results:
 - CPU load workers: 1
 - Mean wall time: 0.398 seconds
 - Mean CPU time: 0.205 seconds
-- Mean peak RSS: 80.975 MB
+- Mean peak RSS: 80.98 MB
 - Security score: 89
 - Identical rule outcomes: 10/10
 - Identical findings: 10/10
@@ -79,7 +79,7 @@ The moderately loaded condition took longer than the idle condition.
 
 - Wall time increased from 0.360 seconds to 0.398 seconds.
 - CPU time increased from 0.193 seconds to 0.205 seconds.
-- Peak RSS remained approximately 81 MB.
+- Peak RSS remained effectively unchanged, increasing from 80.97 MB to 80.98 MB (0.01 MB).
 - The security score remained 89 in both conditions.
 - Rule outcomes and findings were identical across all 10 runs in each condition.
 
