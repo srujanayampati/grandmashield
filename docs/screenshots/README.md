@@ -32,3 +32,13 @@
 | w14-04 | SSH hardening dry-run and preconditions | 7 Hardening |
 | w14-05 | Audit log and action history | 8 Testing / 9 Results |
 | w14-06 | Security scan and generated report (84/100) | 5 Scoring / 9 Results |
+| w15-01 | Final report memory measurement figures correction | 9 Results |
+| w15-02 | Idle-condition measurement results | 9 Results / 10 Reliability |
+| w15-03 | Ubuntu VM configuration used for measurements | 8 Testing methodology |
+| w15-04 | Moderate-load measurement results | 9 Results / 10 Reliability |
+| w15-05 | Collector performance comparison | 9 Results |
+| w15-06 | Idle versus moderate-load impact percentages | 9 Results / 10 Reliability |
+| w15-07 | Week 15 final report: methodology and measurements (part 1) | 9 Results |
+| w15-08 | Week 15 final report: repeatability and conclusions (part 2) | 9 Results / 10 Reliability |
+| w15-09 | Full test suite results (part 1) | 8 Testing / 10 Reliability |
+| w15-10 | Full test suite results (part 2) | 8 Testing / 10 Reliability |
