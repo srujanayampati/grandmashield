@@ -275,17 +275,17 @@ Next action:
 - **Date:** 2026-11-25
 - **VM / OS:** Ubuntu Server 24.04.5 LTS, Linux kernel 6.8.0-149-generic, aarch64 architecture, 2 CPUs, 3.8 GiB RAM, 2.1 GiB swap
 - **Snapshot:** Not recorded
-- **Security state:** Security scans were measured under idle and moderately loaded conditions. One background CPU worker was used for the moderately loaded condition. No fixed CPU-utilization percentage was calibrated.
+- **Security state:** Sequential and parallel security scans were measured under idle and moderately loaded conditions. One background CPU worker was used for each moderately loaded condition. No fixed CPU-utilization percentage was calibrated.
 - **Hypothesis:** GrandmaShield security assessments should have measurable execution overhead and should produce consistent security scores, rule outcomes and findings across repeated scans under idle and moderately loaded conditions.
-- **Change made:** Used and reviewed `scripts/measure.py` to measure wall-clock execution time, CPU time, peak resident memory, security scores, findings and individual collector execution times. Added warm-up handling, recorded VM configuration, collected 10 measured scans under each condition, and documented the results.
-- **Command/configuration:** `sudo python3 scripts/measure.py --runs 10 --warmup 1`; `sudo python3 scripts/measure.py --runs 10 --moderate-load --warmup 1`; `python3 -m unittest discover -s tests -t . -v`.
+- **Change made:** Used and reviewed `scripts/measure.py` to measure wall-clock execution time, CPU time, peak resident memory, security scores, findings and individual collector execution times. Added warm-up handling, recorded VM configuration, collected 10 measured scans for each of four configurations (sequential idle, sequential moderate load, parallel idle and parallel moderate load), and documented the results.
+- **Command/configuration:** Sequential idle: `sudo python3 scripts/measure.py --runs 10 --warmup 1`; sequential moderate load: `sudo python3 scripts/measure.py --runs 10 --moderate-load --warmup 1`; parallel idle: `sudo python3 scripts/measure.py --runs 10 --parallel --warmup 1`; parallel moderate load: `sudo python3 scripts/measure.py --runs 10 --parallel --moderate-load --warmup 1`; full test suite: `python3 -m unittest discover -s tests -t . -v`.
 - **Expected result:** The measurement process should record scan overhead under both conditions, account for startup noise through a discarded warm-up scan, and allow security findings and rule outcomes to be compared across at least 10 measured runs per condition.
-- **Observed result:** Both measurement conditions completed 10 measured scans after one discarded warm-up scan. The idle condition recorded a mean wall time of 0.360 seconds, mean CPU time of 0.193 seconds and mean peak RSS of 80.97 MB. The moderately loaded condition recorded a mean wall time of 0.398 seconds, mean CPU time of 0.205 seconds and mean peak RSS of 80.98 MB. Both conditions retained a security score of 89. Rule outcomes and findings were identical across all 10 runs in each condition.
-- **Measurements:** Wall time increased by approximately 10.55% under moderate load, and CPU time increased by approximately 6.07%. Peak RSS increased by 0.01 MB and remained effectively unchanged. The findings pattern was consistent across the measured runs: `REBOOT_REQUIRED` and `SSH_PASSWORD_AUTH`. The complete project test suite passed 72 tests.
-- **Pass/fail:** PASS for the two 10-run measurement sets and the recorded repeatability comparisons. The full unittest suite also passed 72/72.
-- **Interpretation:** The measurements show that GrandmaShield has measurable scan overhead. The security score, rule outcomes and findings remained stable across the 10 measured runs in each condition. The moderate-load result represents one background CPU worker and is not a calibrated utilization benchmark.
+- **Observed result:** All four configurations completed 10 measured scans after one discarded warm-up scan each. Sequential idle recorded 0.3601 ± 0.0052 seconds wall time, 0.193 seconds CPU time and 80.97 MB peak RSS. Sequential moderate load recorded 0.3981 ± 0.0039 seconds wall time, 0.205 seconds CPU time and 80.98 MB peak RSS. Parallel idle recorded 0.2189 ± 0.0051 seconds wall time, 0.210 seconds CPU time and 81.32 MB peak RSS. Parallel moderate load recorded 0.2936 ± 0.0206 seconds wall time, 0.209 seconds CPU time and 81.34 MB peak RSS. Sequential scans retained a score of 89 with findings `REBOOT_REQUIRED` and `SSH_PASSWORD_AUTH`; parallel scans retained a score of 92 with finding `SSH_PASSWORD_AUTH`. Rule outcomes and findings were identical across all 10 runs within each configuration.
+- **Measurements:** Within the sequential configuration, wall time increased by approximately 10.55% under moderate load and CPU time increased by approximately 6.07%; peak RSS increased by 0.01 MB. Within the parallel configuration, wall time increased from 0.2189 to 0.2936 seconds under moderate load. Peak RSS changed from 81.32 to 81.34 MB. All four configurations achieved 10/10 repeatability for rule outcomes and findings. The complete project test suite passed 72 tests.
+- **Pass/fail:** PASS for all four 10-run measurement sets and their recorded repeatability comparisons. The full unittest suite also passed 72/72.
+- **Interpretation:** The measurements show that GrandmaShield has measurable scan overhead under sequential and parallel execution. Security scores, rule outcomes and findings remained stable across the 10 measured runs within each configuration. Moderate load used one background CPU worker and was not a calibrated utilization benchmark.
 - **Next action:** Use the measurement results as input to the final project evaluation and release work.
-- **Evidence:** `scripts/measure.py`; `results/measure-sequential-idle.csv`; `results/measure-sequential-moderate.csv`; `results/week15-vm-config.txt`; `docs/week15-performance-measurement.md`; Week 15 screenshots in `docs/screenshots/`.
+- **Evidence:** `scripts/measure.py`; `results/measure-sequential-idle.csv`; `results/measure-sequential-moderate.csv`; `results/measure-parallel-idle.csv`; `results/measure-parallel-moderate.csv`; `results/week15-vm-config.txt`; `docs/week15-performance-measurement.md`; Week 15 screenshots in `docs/screenshots/`.
 
 ## Supplementary repository and evidence-sync screenshots
 
@@ -315,8 +315,8 @@ These screenshots document repository access, cloning and the uploaded evidence 
 |---|---|---|---|---|---|
 | sequential, idle | 10 | 0.3601 ± 0.0052 | 0.193 | 80.97 | 10/10 |
 | sequential, load | 10 | 0.3981 ± 0.0039 | 0.205 | 80.98 | 10/10 |
-| parallel, idle | 10 | | | | /10 |
-| parallel, load | 10 | | | | /10 |
+| parallel, idle | 10 | 0.2189 ± 0.0051 | 0.210 | 81.32 | 10/10 |
+| parallel, load | 10 | 0.2936 ± 0.0206 | 0.209 | 81.34 | 10/10 |
 
 ## Non-expert explanation test (Week 12)
 
