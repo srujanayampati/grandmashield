@@ -63,6 +63,7 @@ Results:
 - Measured scans: 10
 - Warm-up scans: 1
 - CPU load workers: 1
+- Load limitation: One background CPU worker was used; CPU utilization was not calibrated to a fixed percentage.
 - Mean wall time: 0.398 seconds
 - Mean CPU time: 0.205 seconds
 - Mean peak RSS: 80.98 MB
