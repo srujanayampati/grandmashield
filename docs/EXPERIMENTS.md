@@ -251,6 +251,42 @@ Next action:
 - **Evidence:** `results/week13/focused-robustness-tests.txt`; `results/week13/full-test-suite.txt`; `results/week13/robustness-test-matrix.md`; `docs/week13-robustness-matrix.md`.
 
 
+## E14 - CLI and audit verification (Week 14)
+
+- **Experiment ID:** E14
+- **Date:** 2026-11-24
+- **VM / OS:** VirtualBox 7.2.20, Ubuntu Server 24.04.5 LTS, 2 vCPU, 3 GB RAM
+- **Snapshot:** Not recorded
+- **Security state:** CLI and security checks were performed on the original project VM and a separate clean Ubuntu VM. SSH root-login and firewall hardening were verified on the original VM. The clean VM already had its firewall active, so no additional firewall changes were made during its verification.
+- **Hypothesis:** GrandmaShield should provide a usable command-line interface for security assessment and hardening, reject invalid commands safely, report incomplete checks when privileges are unavailable, independently verify remediation results, and record security actions in its audit history.
+- **Change made:** Verified CLI help and available commands, invalid-command handling, non-root scan behaviour, rule listing, scan and report commands, SSH root-login remediation, firewall configuration, rollback rejection for an already-rolled-back change, and audit history. Repeated the CLI and test-suite checks in a separate clean VM.
+- **Command/configuration:** `python3 -m unittest discover -s tests -t . -v`; `sudo python3 -m grandmashield scan --technical --output results/week14/week14-scan.json`; `sudo python3 -m grandmashield report results/week14/week14-scan.json`; `sudo python3 -m grandmashield verify SSH_DISABLE_ROOT_LOGIN`; `sudo python3 -m grandmashield verify FIREWALL_INACTIVE`; `sudo python3 -m grandmashield history --audit 20`.
+- **Expected result:** CLI commands should display correct usage, invalid input should be rejected, non-root scans should identify unavailable checks as UNKNOWN, hardening should satisfy its preconditions, independent verification should confirm the effective settings, and audit history should record security actions.
+- **Observed result:** The CLI displayed its available commands and rejected an invalid command. The rules command displayed 17 enabled rules. The original VM scan scored 84/100 (Fair), with two medium findings and 15 passed rules. SSH root-login verification reported VERIFIED with `permitrootlogin=no`. Firewall verification confirmed UFW active, default incoming traffic denied, and SSH port 22 allowed. The repeated rollback request returned ABORTED because the selected change had already been rolled back. In the clean VM, all 72 tests passed, the privileged scan scored 92/100 (Good), and the non-root scan reported three incomplete checks. A fresh scan event was confirmed in the clean VM audit history.
+- **Measurements:** Original VM scan: 84/100, two medium findings, 15 passed rules. Clean VM scan: 92/100, one medium finding. Clean VM full test suite: 72 tests passed. The previously saved 84/100 report was an original VM report, not a newly generated clean VM report.
+- **Pass/fail:** PASS for the documented CLI, hardening verification, audit checks and clean VM test-suite checks. The repeated rollback check safely returned ABORTED; it did not test a fresh rollback of an applied change.
+- **Interpretation:** GrandmaShield provides command-line assessment, reporting, hardening, verification and audit capabilities. The clean VM checks demonstrate that the project and its test suite also work in a separate environment. The scan scores describe the respective VM states and should not be treated as directly interchangeable.
+- **Next action:** Continue with performance measurement, repeatability analysis and final project evaluation.
+- **Evidence:** `docs/week14-cli-audit.md`; `results/week14/week14-scan.json`; `results/week14/audit-log.txt`; `results/week14/cli-help.txt`; `results/week14/invalid-command.txt`; `results/week14/non-root-scan.txt`; `docs/screenshots/w14-01-cli-help-commands.png` through `docs/screenshots/w14-11-clean-vm-fresh-audit-event.png`.
+
+## E15 - Performance measurement and repeatability (Week 15)
+
+- **Experiment ID:** E15
+- **Date:** 2026-11-25
+- **VM / OS:** Ubuntu Server 24.04.5 LTS, Linux kernel 6.8.0-149-generic, aarch64 architecture, 2 CPUs, 3.8 GiB RAM, 2.1 GiB swap
+- **Snapshot:** Not recorded
+- **Security state:** Security scans were measured under idle and moderately loaded conditions. One background CPU worker was used for the moderately loaded condition. No fixed CPU-utilization percentage was calibrated.
+- **Hypothesis:** GrandmaShield security assessments should have measurable execution overhead and should produce consistent security scores, rule outcomes and findings across repeated scans under idle and moderately loaded conditions.
+- **Change made:** Used and reviewed `scripts/measure.py` to measure wall-clock execution time, CPU time, peak resident memory, security scores, findings and individual collector execution times. Added warm-up handling, recorded VM configuration, collected 10 measured scans under each condition, and documented the results.
+- **Command/configuration:** `sudo python3 scripts/measure.py --runs 10 --warmup 1`; `sudo python3 scripts/measure.py --runs 10 --moderate-load --warmup 1`; `python3 -m unittest discover -s tests -t . -v`.
+- **Expected result:** The measurement process should record scan overhead under both conditions, account for startup noise through a discarded warm-up scan, and allow security findings and rule outcomes to be compared across at least 10 measured runs per condition.
+- **Observed result:** Both measurement conditions completed 10 measured scans after one discarded warm-up scan. The idle condition recorded a mean wall time of 0.360 seconds, mean CPU time of 0.193 seconds and mean peak RSS of 80.97 MB. The moderately loaded condition recorded a mean wall time of 0.398 seconds, mean CPU time of 0.205 seconds and mean peak RSS of 80.98 MB. Both conditions retained a security score of 89. Rule outcomes and findings were identical across all 10 runs in each condition.
+- **Measurements:** Wall time increased by approximately 10.55% under moderate load, and CPU time increased by approximately 6.07%. Peak RSS increased by 0.01 MB and remained effectively unchanged. The findings pattern was consistent across the measured runs: `REBOOT_REQUIRED` and `SSH_PASSWORD_AUTH`. The complete project test suite passed 72 tests.
+- **Pass/fail:** PASS for the two 10-run measurement sets and the recorded repeatability comparisons. The full unittest suite also passed 72/72.
+- **Interpretation:** The measurements show that GrandmaShield has measurable scan overhead. The security score, rule outcomes and findings remained stable across the 10 measured runs in each condition. The moderate-load result represents one background CPU worker and is not a calibrated utilization benchmark.
+- **Next action:** Use the measurement results as input to the final project evaluation and release work.
+- **Evidence:** `scripts/measure.py`; `results/measure-sequential-idle.csv`; `results/measure-sequential-moderate.csv`; `results/week15-vm-config.txt`; `docs/week15-performance-measurement.md`; Week 15 screenshots in `docs/screenshots/`.
+
 ## Supplementary repository and evidence-sync screenshots
 
 These screenshots document repository access, cloning and the uploaded evidence folder. They are supplementary project-workflow evidence.
