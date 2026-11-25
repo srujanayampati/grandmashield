@@ -313,8 +313,8 @@ These screenshots document repository access, cloning and the uploaded evidence 
 
 | Configuration | Runs | Wall mean ± sd (s) | CPU mean (s) | Peak RSS (MB) | Repeatability |
 |---|---|---|---|---|---|
-| sequential, idle | 10 | | | | /10 |
-| sequential, load | 10 | | | | /10 |
+| sequential, idle | 10 | 0.3601 ± 0.0052 | 0.193 | 80.97 | 10/10 |
+| sequential, load | 10 | 0.3981 ± 0.0039 | 0.205 | 80.98 | 10/10 |
 | parallel, idle | 10 | | | | /10 |
 | parallel, load | 10 | | | | /10 |
 
