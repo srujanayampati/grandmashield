@@ -1,0 +1,3 @@
+timestamp,state,expected,tp,fn,fp,missed,false_alarms,unknown,score_before,remediations,score_after,remaining_findings
+2026-11-25T16:43:16+00:00,S0-baseline,0,0,0,0,,,,92,,,
+2026-11-25T17:02:44+00:00,S4-accounts,3,3,0,0,,,,40,,40,EMPTY_PASSWORD_ACCOUNT SSH_PASSWORD_AUTH SUDO_NOPASSWD TOO_MANY_ADMINS
