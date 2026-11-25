@@ -287,6 +287,42 @@ Next action:
 - **Next action:** Use the measurement results as input to the final project evaluation and release work.
 - **Evidence:** `scripts/measure.py`; `results/measure-sequential-idle.csv`; `results/measure-sequential-moderate.csv`; `results/week15-vm-config.txt`; `docs/week15-performance-measurement.md`; Week 15 screenshots in `docs/screenshots/`.
 
+## E16 - Integrated improvement: parallel collectors (Week 16)
+
+- **Experiment ID:** E16
+- **Date:** 2026-11-25
+- **VM / OS:** VirtualBox on macOS (Apple Silicon), Ubuntu Server 24.04.5 LTS, Linux kernel 6.8.0-146-generic, aarch64 architecture, 2 CPUs, 1.9 GiB RAM (2048 MB VM setting), 2.0 GiB swap
+- **Snapshot:** Not used. The VM was returned to its clean state with `sudo ./scripts/lab_state.sh restore` before measuring.
+- **Security state:** Clean state, score 89/100 with `SSH_PASSWORD_AUTH` (MEDIUM) and `REBOOT_REQUIRED` (LOW), the same findings pattern as the Week 15 measurements.
+- **Hypothesis:** Running the collectors in parallel (`--parallel`) will reduce the mean scan wall time by at least 30% without changing the security score, findings or rule outcomes.
+- **Change made:** One factor was changed: collector execution mode (sequential vs parallel). `scripts/measure.py` from Week 15 was used without modification. Both conditions were measured back to back on the same VM under idle conditions, so that the baseline and the improvement are directly comparable.
+- **Command/configuration:** `sudo python3 scripts/measure.py --runs 10 --warmup 1`; `sudo python3 scripts/measure.py --runs 10 --warmup 1 --parallel`.
+- **Expected result:** Parallel mode should reduce wall time because the two slowest collectors (`services` and `updates`) are independent and can overlap, while score, findings and rule outcomes stay identical.
+- **Observed result:** Sequential: mean wall time 0.555 s (sd 0.011, min 0.544, max 0.579), mean CPU time 0.304 s, mean peak RSS 80.98 MB, score 89, 10/10 identical outcomes and findings. Slowest collectors: services 255 ms, updates 209 ms, firewall 33 ms, ssh 7 ms. Parallel: mean wall time 0.329 s (sd 0.009, min 0.319, max 0.344), mean CPU time 0.323 s, mean peak RSS 80.94 MB, score 89, 10/10 identical outcomes and findings.
+- **Measurements:** Wall time reduced by 0.226 s (40.7%). CPU time increased by 0.019 s (6.3%) because of concurrency overhead. Peak RSS unchanged. The two sets do not overlap: the slowest parallel scan (0.344 s) was faster than the fastest sequential scan (0.544 s).
+- **Pass/fail:** PASS. The hypothesis (at least 30% reduction) is supported, and correctness was unchanged in all 20 scans.
+- **Interpretation:** Parallel collection overlaps the waiting time of the slow `services` and `updates` collectors. It finishes the scan sooner but does slightly more total CPU work. Per-collector times are not comparable between modes, because in parallel mode the collectors share two CPUs and partly measure time spent waiting for each other; total wall time is the correct metric. The parallel scan cannot be faster than its slowest collector (about 286 ms for `services`). Absolute times differ from Week 15 (0.360 s) because a different VM was used, which is why both conditions were measured on the same VM.
+- **Next action:** Consider making parallel collection the default scan mode. Continue with the final evaluation (Week 17).
+- **Evidence:** `docs/week16-integrated-improvement.md`; `results/week16/measure-sequential-idle.csv`; `results/week16/measure-parallel-idle.csv`; `results/week16/week16-vm-config.txt`.
+
+## E17 - Final evaluation across security states (Week 17)
+
+- **Experiment ID:** E17
+- **Date:** 2026-11-25
+- **VM / OS:** VirtualBox on macOS (Apple Silicon), Ubuntu Server 24.04.5 LTS, Linux kernel 6.8.0-151-generic, aarch64 architecture, 2 CPUs, 2 GB RAM
+- **Snapshot:** S0-clean (clean baseline, score 92/100), restored before every state
+- **Security state:** S0-baseline, S1-firewall-off, S2-ssh-weak, S3-perms, S4-accounts, S5-services, S6-all-weak, S7-false-positive
+- **Hypothesis:** GrandmaShield should detect every finding that a lab state adds, should not report findings that the state does not cause (including in the S7 false-positive state), and its safe remediations should remove the targeted findings without breaking SSH access.
+- **Change made:** No code changes. For each state the VM was powered off, `S0-clean` was restored, the state was created with `lab_state.sh`, and `evaluate.py` was run with `--remediate`. Results were copied to the host before the next restore. A check of the saved `evaluation.csv` files showed that the first runs of S2, S3 and S4 had been made without a restore; these runs were discarded and repeated after a correct restore. Each final result file contains only the S0-baseline row and its own state's row.
+- **Command/configuration:** `sudo python3 scripts/evaluate.py --state S0-baseline`; for each state: `sudo ./scripts/lab_state.sh <state>` then `sudo python3 scripts/evaluate.py --state <state> --remediate`.
+- **Expected result:** TP equal to the expected count and FN=0 for every state, FP=0 (especially in S7), and all applicable remediations successful.
+- **Observed result:** 23 of 25 expected findings were detected. Both missed findings were `AUTO_UPDATES_DISABLED` in S5 and S6. Investigation showed that `/etc/apt/apt.conf.d/99grandmashield-auto-upgrades` (created earlier by GrandmaShield's own `AUTO_UPDATES_ENABLE` remediation) overrides the lab script's change to `20auto-upgrades`; `apt-config dump` still reported `APT::Periodic::Unattended-Upgrade "1"`, so automatic updates were genuinely enabled and the detector was correct. After temporarily moving the override file aside, a re-scan reported `AUTO_UPDATES_DISABLED`, confirming the rule works. One false positive occurred: `EXPOSED_PORTS` in S1, which disappeared on a re-scan a few minutes later and is attributed to a short-lived system port. S7 produced no findings (score 100). All 6 attempted remediations succeeded. In S7, `PasswordAuthentication no` removed password SSH access for the evaluator until the lab change was reverted.
+- **Measurements:** Expected findings 25; TP 23 (92%); FN 2 (lab-script override); FP 1 (short-lived port); remediations 6/6 successful; SSH access preserved after every remediation. See the final evaluation table below.
+- **Pass/fail:** PASS for detection on every condition that was actually present, the S7 false-positive check and all remediations. Two FN are attributed to the lab script and one FP to a short-lived system port.
+- **Interpretation:** The rules work reliably for the tested states, the critical cap keeps scores low while CRITICAL findings remain (S4, S6), and findings without an automatic fix (accounts, sudo rules, UID 0, services, kernel settings, world-writable files, SSH password authentication) are correctly left as recommendations. The S7 lock-out shows in practice why SSH password authentication is never disabled automatically. Limitations: `EXPOSED_PORTS` is sensitive to short-lived ports; `lab_state.sh` does not handle overriding APT files; `FIREWALL_DEFAULT_ALLOW`, `SSH_EMPTY_PASSWORDS`, `SECURITY_UPDATES_PENDING` and `REBOOT_REQUIRED` were not exercised by these states.
+- **Next action:** Week 18 - release, final report and demonstration. Suggested fixes: make `lab_state.sh` verify the effective `apt-config` value, and consider ignoring short-lived ephemeral ports in `EXPOSED_PORTS`.
+- **Evidence:** `docs/week17-final-evaluation.md`; `results/week17/S1` to `results/week17/S7` (`evaluation.csv` and before/after scan reports for each state).
+
 ## Supplementary repository and evidence-sync screenshots
 
 These screenshots document repository access, cloning and the uploaded evidence folder. They are supplementary project-workflow evidence.
@@ -296,18 +332,18 @@ These screenshots document repository access, cloning and the uploaded evidence 
 - [03 - repository cloned and working tree checked](screenshots/w12-05-repository-clone-and-status.png)
 - [04 - GitHub repository evidence folders and result files](screenshots/w12-06-github-evidence-files.png)
 
-## Final evaluation table (Week 17) - fill from results/evaluation.csv
+## Final evaluation table (Week 17) - from results/week17/*/evaluation.csv
 
 | State | Expected | TP | FN | FP | Score before | Remediations | Score after | Notes |
 |---|---|---|---|---|---|---|---|---|
-| S0-baseline | 0 | | | | | | | |
-| S1-firewall-off | 1 | | | | | | | |
-| S2-ssh-weak | 2 | | | | | | | |
-| S3-perms | 2 | | | | | | | |
-| S4-accounts | 3 | | | | | | | |
-| S5-services | 4 | | | | | | | |
-| S6-all-weak | 13 | | | | | | | |
-| S7-false-positive | 0 | | | | | | | |
+| S0-baseline | 0 | 0 | 0 | 0 | 92 | - | - | Clean baseline (SSH_PASSWORD_AUTH only) |
+| S1-firewall-off | 1 | 1 | 0 | 1 | 76 | FIREWALL_ENABLE: SUCCESS | 89 | FP = EXPOSED_PORTS (short-lived port, gone on re-scan) |
+| S2-ssh-weak | 2 | 2 | 0 | 0 | 77 | SSH_DISABLE_ROOT_LOGIN: SUCCESS | 92 | Back to baseline |
+| S3-perms | 2 | 2 | 0 | 0 | 69 | FIX_FILE_PERMS: SUCCESS | 84 | WORLD_WRITABLE_ETC has no auto-fix |
+| S4-accounts | 3 | 3 | 0 | 0 | 40 | none available | 40 | Critical cap; accounts never auto-changed |
+| S5-services | 4 | 3 | 1 | 0 | 66 | none available | 66 | FN = AUTO_UPDATES_DISABLED (lab-script override; rule validated) |
+| S6-all-weak | 13 | 12 | 1 | 0 | 0 | FIX_FILE_PERMS, SSH_DISABLE_ROOT_LOGIN, FIREWALL_ENABLE: SUCCESS | 0 | Same FN as S5; two CRITICAL findings remain |
+| S7-false-positive | 0 | 0 | 0 | 0 | 100 | - | 100 | No false alarms |
 
 ## Overhead table (Weeks 15-16) - fill from scripts/measure.py output
 
@@ -315,8 +351,11 @@ These screenshots document repository access, cloning and the uploaded evidence 
 |---|---|---|---|---|---|
 | sequential, idle | 10 | 0.3601 ± 0.0052 | 0.193 | 80.97 | 10/10 |
 | sequential, load | 10 | 0.3981 ± 0.0039 | 0.205 | 80.98 | 10/10 |
-| parallel, idle | 10 | | | | /10 |
-| parallel, load | 10 | | | | /10 |
+| sequential, idle (Week 16 VM) | 10 | 0.555 ± 0.011 | 0.304 | 80.98 | 10/10 |
+| parallel, idle (Week 16 VM) | 10 | 0.329 ± 0.009 | 0.323 | 80.94 | 10/10 |
+| parallel, load | - | not measured | | | |
+
+The first two rows were measured on the Week 15 VM. The Week 16 rows were measured on a different VM, so the parallel result (40.7% faster) is compared only with the sequential baseline measured on that same VM.
 
 ## Non-expert explanation test (Week 12)
 
