@@ -1,0 +1,9 @@
+GrandmaShield Week 16 - VM Configuration
+2026-11-25T16:17:13+00:00
+Ubuntu 24.04.5 LTS
+6.8.0-146-generic
+aarch64
+CPU count: 2
+               total        used        free      shared  buff/cache   available
+Mem:           1.9Gi       283Mi       508Mi       828Ki       1.2Gi       1.6Gi
+Swap:          2.0Gi       780Ki       2.0Gi
