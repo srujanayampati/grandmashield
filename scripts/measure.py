@@ -1,13 +1,7 @@
 #!/usr/bin/env python3
-"""Overhead and repeatability measurement (weeks 15-16).
 
-  sudo ./scripts/measure.py --runs 10                  # idle, sequential collectors
-  sudo ./scripts/measure.py --runs 10 --load           # with CPU load on all cores
-  sudo ./scripts/measure.py --runs 10 --parallel       # week-16 improvement candidate
+"""Overhead and repeatability measurement for GrandmaShield."""
 
-Each scan runs as a separate process; os.wait4() gives that process's own CPU
-time and peak memory. Results: results/measure-<label>.csv + printed summary.
-"""
 import argparse
 import csv
 import json
@@ -28,72 +22,239 @@ def burn(stop):
 
 
 def one_scan(args):
-    cmd = [sys.executable, "-m", "grandmashield", "scan", "--json", "--profile", args.profile]
+    cmd = [
+        sys.executable, "-m", "grandmashield", "scan",
+        "--json", "--profile", args.profile
+    ]
+
     if args.parallel:
         cmd.append("--parallel")
+
     env = dict(os.environ, PYTHONPATH=ROOT)
     t0 = time.perf_counter()
-    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=env)
+
+    p = subprocess.Popen(
+        cmd,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+        env=env
+    )
+
     out = p.stdout.read()
-    _, status, ru = os.wait4(p.pid, 0)
+    _, status, usage = os.wait4(p.pid, 0)
     wall = time.perf_counter() - t0
-    rep = json.loads(out)
-    coll = {k: v["duration_ms"] for k, v in rep["observations"].items()}
-    return {"wall_s": wall, "cpu_s": ru.ru_utime + ru.ru_stime, "maxrss_mb": ru.ru_maxrss / 1024,
-            "score": rep["score"], "findings": sorted(f["rule_id"] for f in rep["findings"]),
-            "outcomes": {r["rule_id"]: r["outcome"] for r in rep["results"]}, "collectors": coll}
+    exit_code = os.waitstatus_to_exitcode(status)
+
+    if exit_code not in ( 0,1):
+        raise RuntimeError(
+            f"Scan failed with exit code {exit_code}"
+        )
+
+    try:
+        report = json.loads(out)
+    except json.JSONDecodeError as exc:
+        raise RuntimeError("Scan returned invalid JSON") from exc
+
+    required = {"score", "findings", "results", "observations"}
+    missing = required - report.keys()
+
+    if missing:
+        raise RuntimeError(
+            f"Scan JSON is missing fields: {sorted(missing)}"
+        )
+
+    findings = sorted(
+        finding["rule_id"] for finding in report["findings"]
+    )
+
+    outcomes = {
+        result["rule_id"]: result["outcome"]
+        for result in report["results"]
+    }
+
+    collectors = {
+        name: observation["duration_ms"]
+        for name, observation in report["observations"].items()
+    }
+
+    return {
+        "wall_s": wall,
+        "cpu_s": usage.ru_utime + usage.ru_stime,
+        "maxrss_mb": usage.ru_maxrss / 1024,
+        "score": report["score"],
+        "findings": findings,
+        "outcomes": outcomes,
+        "collectors": collectors
+    }
 
 
-def summary(xs):
-    return f"mean {st.mean(xs):.3f}  sd {st.pstdev(xs):.3f}  min {min(xs):.3f}  max {max(xs):.3f}"
+def summary(values):
+    return (
+        f"mean {st.mean(values):.3f}  "
+        f"sd {st.pstdev(values):.3f}  "
+        f"min {min(values):.3f}  "
+        f"max {max(values):.3f}"
+    )
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--runs", type=int, default=10)
-    ap.add_argument("--profile", default="default")
-    ap.add_argument("--parallel", action="store_true")
-    ap.add_argument("--load", action="store_true", help="busy-loop on every CPU core while measuring")
-    ap.add_argument("--warmup", type=int, default=1, help="discarded warm-up runs (startup noise)")
-    a = ap.parse_args()
-    label = ("parallel" if a.parallel else "sequential") + ("-load" if a.load else "-idle")
+    parser = argparse.ArgumentParser(
+        description="Measure GrandmaShield scan overhead and repeatability."
+    )
 
-    stop, workers = mp.Event(), []
-    if a.load:
-        workers = [mp.Process(target=burn, args=(stop,), daemon=True) for _ in range(os.cpu_count() or 1)]
-        for w in workers:
-            w.start()
+    parser.add_argument("--runs", type=int, default=10)
+    parser.add_argument("--profile", default="default")
+    parser.add_argument("--parallel", action="store_true")
+
+    load_group = parser.add_mutually_exclusive_group()
+    load_group.add_argument(
+        "--load",
+        action="store_true",
+        help="Run a CPU worker on every available core."
+    )
+    load_group.add_argument(
+        "--moderate-load",
+        action="store_true",
+        help="Run one background CPU worker."
+    )
+
+    parser.add_argument(
+        "--warmup",
+        type=int,
+        default=1,
+        help="Number of discarded warm-up scans."
+    )
+
+    args = parser.parse_args()
+
+    if args.runs < 1:
+        parser.error("--runs must be at least 1")
+
+    if args.warmup < 0:
+        parser.error("--warmup cannot be negative")
+
+    if args.load:
+        load_label = "load"
+        worker_count = os.cpu_count() or 1
+    elif args.moderate_load:
+        load_label = "moderate"
+        worker_count = 1
+    else:
+        load_label = "idle"
+        worker_count = 0
+
+    scan_label = "parallel" if args.parallel else "sequential"
+    label = f"{scan_label}-{load_label}"
+
+    stop = mp.Event()
+    workers = []
+
     try:
-        for _ in range(a.warmup):
-            one_scan(a)
-        runs = [one_scan(a) for _ in range(a.runs)]
+        for _ in range(worker_count):
+            worker = mp.Process(
+                target=burn,
+                args=(stop,),
+                daemon=True
+            )
+            worker.start()
+            workers.append(worker)
+
+        for _ in range(args.warmup):
+            one_scan(args)
+
+        runs = [one_scan(args) for _ in range(args.runs)]
+
     finally:
         stop.set()
-        for w in workers:
-            w.join(timeout=2)
+        for worker in workers:
+            worker.join(timeout=2)
 
     os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
-    path = os.path.join(ROOT, "results", f"measure-{label}.csv")
-    coll_names = sorted(runs[0]["collectors"])
-    with open(path, "w", newline="") as f:
-        w = csv.writer(f)
-        w.writerow(["run", "wall_s", "cpu_s", "maxrss_mb", "score", "findings"] + [f"ms_{c}" for c in coll_names])
-        for i, r in enumerate(runs, 1):
-            w.writerow([i, f"{r['wall_s']:.4f}", f"{r['cpu_s']:.4f}", f"{r['maxrss_mb']:.1f}", r["score"],
-                        " ".join(r["findings"])] + [r["collectors"].get(c, "") for c in coll_names])
 
-    ref = runs[0]["outcomes"]
-    identical = sum(1 for r in runs if r["outcomes"] == ref)
-    differing = sorted({k for r in runs for k in r["outcomes"] if r["outcomes"][k] != ref.get(k)})
-    print(f"Configuration: {label}, {a.runs} runs (+{a.warmup} warm-up), profile {a.profile}")
-    print(f"  wall time (s): {summary([r['wall_s'] for r in runs])}")
-    print(f"  CPU time  (s): {summary([r['cpu_s'] for r in runs])}")
-    print(f"  peak RSS (MB): {summary([r['maxrss_mb'] for r in runs])}")
-    print(f"  scores: {sorted(set(r['score'] for r in runs))}")
-    print(f"  repeatability: {identical}/{len(runs)} runs reached identical rule outcomes"
-          + (f"; differing rules: {differing}" if differing else ""))
-    slow = sorted(((st.mean(r["collectors"][c] for r in runs), c) for c in coll_names), reverse=True)[:4]
-    print("  slowest collectors (mean ms): " + ", ".join(f"{c} {m:.0f}" for m, c in slow))
+    path = os.path.join(ROOT, "results", f"measure-{label}.csv")
+    collector_names = sorted(runs[0]["collectors"])
+
+    with open(path, "w", newline="") as output:
+        writer = csv.writer(output)
+
+        writer.writerow(
+            ["run", "wall_s", "cpu_s", "maxrss_mb", "score", "findings"]
+            + [f"ms_{name}" for name in collector_names]
+        )
+
+        for index, result in enumerate(runs, 1):
+            writer.writerow([
+                index,
+                f"{result['wall_s']:.4f}",
+                f"{result['cpu_s']:.4f}",
+                f"{result['maxrss_mb']:.1f}",
+                result["score"],
+                " ".join(result["findings"])
+            ] + [
+                result["collectors"].get(name, "")
+                for name in collector_names
+            ])
+
+    reference_outcomes = runs[0]["outcomes"]
+    reference_findings = runs[0]["findings"]
+
+    identical_outcomes = sum(
+        result["outcomes"] == reference_outcomes
+        for result in runs
+    )
+
+    identical_findings = sum(
+        result["findings"] == reference_findings
+        for result in runs
+    )
+
+    identical_both = sum(
+        result["outcomes"] == reference_outcomes
+        and result["findings"] == reference_findings
+        for result in runs
+    )
+
+    differing_rules = sorted({
+        rule
+        for result in runs
+        for rule in set(result["outcomes"]) | set(reference_outcomes)
+        if result["outcomes"].get(rule) != reference_outcomes.get(rule)
+    })
+
+    print(
+        f"Configuration: {label}, {args.runs} runs "
+        f"(+{args.warmup} warm-up), profile {args.profile}"
+    )
+    print(f"CPU load workers: {worker_count}")
+    print(f"Wall time (s): {summary([r['wall_s'] for r in runs])}")
+    print(f"CPU time (s): {summary([r['cpu_s'] for r in runs])}")
+    print(f"Peak RSS (MB): {summary([r['maxrss_mb'] for r in runs])}")
+    print(f"Scores: {sorted(set(r['score'] for r in runs))}")
+    print(
+        f"Identical rule outcomes: {identical_outcomes}/{len(runs)}"
+    )
+    print(
+        f"Identical findings: {identical_findings}/{len(runs)}"
+    )
+    print(
+        f"Both identical: {identical_both}/{len(runs)}"
+    )
+
+    if differing_rules:
+        print(f"Differing rules: {differing_rules}")
+
+    slowest = sorted(
+        (
+            (st.mean(r["collectors"][name] for r in runs), name)
+            for name in collector_names
+        ),
+        reverse=True
+    )[:4]
+
+    print(
+        "Slowest collectors (mean ms): "
+        + ", ".join(f"{name} {mean:.0f}" for mean, name in slowest)
+    )
     print(f"CSV written to {path}")
 
 
