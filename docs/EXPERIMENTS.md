@@ -359,15 +359,17 @@ The first two rows were measured on the Week 15 VM. The Week 16 rows were measur
 
 ## Non-expert explanation test (Week 12)
 
+**Status: Pending tester session.** The finding list below is prepared for the review.
+
 | Finding | Tester's words for "what is wrong" | "What should you do" | Understood? | Wording change |
 |---|---|---|---|---|
-| 1. (complete during tester session) | | | | |
-| 2. | | | | |
-| 3. | | | | |
-| 4. | | | | |
-| 5. | | | | |
-| 6. | | | | |
-| 7. | | | | |
-| 8. | | | | |
-| 9. | | | | |
-| 10. | | | | |
+| 1. SSH password authentication enabled (`SSH_PASSWORD_AUTH`) | Pending tester session | Pending tester session | Pending | Pending |
+| 2. Reboot required for updates (`REBOOT_REQUIRED`) | Pending tester session | Pending tester session | Pending | Pending |
+| 3. Automatic updates disabled (`AUTO_UPDATES_DISABLED`) | Pending tester session | Pending tester session | Pending | Pending |
+| 4. Unexpected/exposed listening ports (`EXPOSED_PORTS`) | Pending tester session | Pending tester session | Pending | Pending |
+| 5. World-writable files or directories (`WORLD_WRITABLE_ETC`) | Pending tester session | Pending tester session | Pending | Pending |
+| 6. Too many administrator accounts (`TOO_MANY_ADMINS`) | Pending tester session | Pending tester session | Pending | Pending |
+| 7. Firewall incoming policy allows traffic (`FIREWALL_DEFAULT_ALLOW`) | Pending tester session | Pending tester session | Pending | Pending |
+| 8. Account with empty password (`EMPTY_PASSWORD_ACCOUNT`) | Pending tester session | Pending tester session | Pending | Pending |
+| 9. Passwordless sudo rule (`SUDO_NOPASSWD`) | Pending tester session | Pending tester session | Pending | Pending |
+| 10. Security updates pending (`SECURITY_UPDATES_PENDING`) | Pending tester session | Pending tester session | Pending | Pending |
